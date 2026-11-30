@@ -19,6 +19,7 @@ import { useLocation } from "react-router";
 import { IconButton } from "@/components/ui/custom/icon-button";
 import { Morph } from "@/components/Morph";
 import { Reveal } from "@/components/Reveal";
+import { RichText } from "@/components/i18n/RichText";
 import { SOCIAL_LINKS } from "@/config/social";
 import { EASE_OUT } from "@/utils/transitions";
 import { useNavigate } from "@/lib/locale-router";
@@ -325,6 +326,10 @@ const Contact = () => {
                   </Morph>
                 }
               />
+
+              <p className="-mt-2 text-center text-xs text-muted-foreground">
+                <RichText text={t.contact.formNote} linkClassName="link" />
+              </p>
             </form>
           </Card>
         </Reveal>
