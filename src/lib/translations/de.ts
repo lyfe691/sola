@@ -15,7 +15,7 @@ export const de = {
     },
     about: {
       description:
-        "Mehr über meinen Hintergrund, meine Werte und die Werkzeuge, mit denen ich schnelle, saubere und minimalistische Software baue.",
+        "Yanis Sebastian Zürcher — {age}, Zürich. Full-Stack-Entwickler, mein Werdegang, GitHub-Aktivität und wie ich arbeite.",
     },
     projects: {
       description:
@@ -27,7 +27,7 @@ export const de = {
     },
     experience: {
       description:
-        "Zeitleiste von Ausbildung und Rollen mit Verantwortlichkeiten, Erfolgen und Technologien.",
+        "Praktika bei nadlo und in der Gesundheitswelt Zollikerberg, Websites als Freelancer und die WISS-Ausbildung, die 2027 mit dem EFZ in Applikationsentwicklung endet.",
     },
     contact: {
       description: "Kontakt für Projekte, Zusammenarbeit oder Möglichkeiten.",
@@ -38,7 +38,7 @@ export const de = {
     },
     privacy: {
       description:
-        "Datenschutzhinweise zu sola.ysz.life – Hosting, Analytics, Auftragsverarbeiter und Ihre Rechte.",
+        "Was sola.ysz.life verarbeitet und wer es erhält: Hosting, Analytics, das Kontaktformular, Anfragen an Dritte, Browser-Speicher und Ihre Rechte.",
     },
     notFound: {
       description: "Die angeforderte Ressource wurde nicht gefunden.",
@@ -55,7 +55,7 @@ export const de = {
     title: "Zertifikate",
     subtitle:
       "Kurse und Prüfungen, die ich bestanden habe. Öffne ein Zertifikat, um es ganz zu lesen.",
-    certificateAlt: "Zertifikat „{title}“ von {issuer}",
+    certificateAlt: "{title}, ausgestellt von {issuer}",
     empty: "Noch keine Zertifikate veröffentlicht.",
     verify: "Prüfen",
     expired: "Abgelaufen",
@@ -149,11 +149,7 @@ export const de = {
     visitSite: "Website besuchen",
     sourceCode: "Quellcode",
     sourcePrivate: "Der Quellcode ist privat.",
-    sourcePrivateClient:
-      "Für einen Kunden gebaut, der Quellcode ist deshalb privat.",
     linkPrivate: "Die Live-App ist privat.",
-    linkPrivateClient:
-      "Wird firmenintern beim Kunden genutzt, die Live-App ist deshalb privat.",
     demo: "Demo",
     moreProjects: "Weitere Projekte",
     onThisPage: "Auf dieser Seite",
@@ -205,7 +201,7 @@ export const de = {
   },
   index: {
     greeting: "Hallo, ich bin ",
-    description1: "18-jähriger Softwareentwickler aus Zürich, Schweiz.",
+    description1: "{age}-jähriger Softwareentwickler aus Zürich, Schweiz.",
     description2:
       "Ich entwickle skalierbare, schnelle und durchdachte Systeme.",
     description3:
@@ -220,7 +216,7 @@ export const de = {
   experience: {
     title: "Erfahrung",
     subtitle:
-      "Mein beruflicher Werdegang und meine Ausbildung, die meine technische Expertise geprägt haben.",
+      "Zwei Praktika, nebenbei Websites als Freelancer und die vierjährige WISS-Ausbildung, zu der die Praktika gehören.",
     sections: {
       work: "Beruf",
       education: "Ausbildung",
@@ -241,12 +237,12 @@ export const de = {
       company: "nadlo",
       location: "Baden, Schweiz",
       description:
-        "Entwicklung produktiver Webanwendungen über den gesamten Stack – von responsiven, zugänglichen Oberflächen bis zu den APIs und Datenmodellen dahinter. Fokus auf Typsicherheit, Performance und schnelles Ausliefern.",
+        "nadlo ist eine Webagentur in Baden. Dort baue ich das eigene Produkt der Agentur und ihre Kundenprojekte. Das Praktikum ist der praktische Teil meiner WISS-Ausbildung und läuft bis Juli 2027.",
       achievements: [
-        "Full-Stack-Features mit Next.js, React und TypeScript umgesetzt, gestylt mit Tailwind CSS.",
-        "Backend-Services und REST-APIs mit NestJS entwickelt, gestützt auf Supabase (Postgres, Auth und Storage).",
-        "Dienste mit Docker containerisiert und Build-, Test- und Deploy-Pipelines mit GitHub Actions automatisiert.",
-        "Features von der Idee bis zum Deployment verantwortet – mit Fokus auf wartbaren, typsicheren und performanten Code.",
+        "Ura entworfen und gebaut, das eigene Produkt von nadlo: eine Schneemobil-Navigations-App für iPhone und Android, geschrieben in React mit Capacitor und MapLibre, und die Next.js-Website, die sie vorstellt.",
+        "Fleetmap gebaut, eine Live-Karte einer Lieferflotte für ein Lieferunternehmen, auf Next.js, Supabase und MapLibre.",
+        "Einen Game-Server für die Mobile-App eines Kunden gebaut, auf Nakama, mit Docker und GitHub Actions.",
+        "Baue jetzt ein Browsergame für die Weihnachtskampagne von nadlo, mit Next.js, Three.js und Supabase.",
       ],
     },
     freelance: {
@@ -254,45 +250,45 @@ export const de = {
       company: "Selbstständig",
       location: "Zürich, Schweiz",
       description:
-        "Entwicklung moderner Weblösungen – von Landingpages bis zu Full‑Stack‑Features. Fokus auf saubere UX, Performance und wartbaren Code.",
+        "Websites, die ich nebenbei baue, auf Next.js mit einem CMS, damit ihre Inhaber die Inhalte selbst pflegen.",
       achievements: [
-        "Projekte mit React, Next.js, TypeScript, Tailwind CSS umgesetzt.",
-        "Backend‑Features mit Spring Boot und Java; Versionsverwaltung und Automatisierung mit Git.",
+        "perspectas.ch, die Website einer Beratungs- und Recruiting-Firma bei Zürich, auf Next.js und Sanity. Die beiden Partner pflegen jeden Text und jedes Bild selbst.",
+        "worklifesparring.ch, eine zweite Website aus derselben Codebasis wie perspectas.ch.",
+        "Montu, ein Journal über Schweizer Bergtouren, gebaut für einen Kunden. Ein GPX-Upload zeichnet jede Route samt Höhenprofil auf eine Geländekarte von Mapbox.",
       ],
     },
     gz: {
       role: "IAM-Entwickler",
       company: "Gesundheitswelt Zollikerberg",
-      location: "Zollikon, Schweiz",
+      location: "Zollikerberg, Schweiz",
       description:
-        "Als Praktikant im Bereich IAM Engineering unterstütze ich die Wartung und Optimierung der IT-Infrastruktur mit Schwerpunkt auf der Automatisierung von Identity- und Access-Management-Prozessen. Das Unternehmen bietet Gesundheitsdienstleistungen für die Einwohner von Zollikon an.",
+        "Das erste Praktikum meiner WISS-Ausbildung, im Identity and Access Management.",
       achievements: [
-        "Unterstützung bei der Automatisierung von Identity- und Access-Management (IAM)-Abläufen mit PowerShell und Python.",
-        "Mitarbeit bei der Umsetzung interner Verbesserungen der IT-Infrastruktur.",
-        "Beitrag zur Pflege von Active Directory und zur Benutzerverwaltung.",
+        "Abläufe im Identity and Access Management mit PowerShell und Python automatisiert.",
+        "Active Directory gepflegt und Benutzerkonten eingerichtet.",
+        "An Verbesserungen der IT-Infrastruktur mitgearbeitet.",
+        "Den Microsoft-Applied-Skills-Nachweis für Canvas-Apps in Power Apps erworben (Oktober 2025).",
       ],
     },
     wiss: {
-      role: "Student - Informatik",
+      role: "Informatiker EFZ Applikationsentwicklung",
       company: "WISS",
       location: "Zürich, Schweiz",
       description:
-        "Ich bin derzeit Student an der WISS, einer Informatikschule, wo ich eine umfassende Informatikausbildung absolviere. Mein Studium umfasst ein breites Spektrum an Themen, darunter Programmierung, Systemanalyse, Datenbankmanagement, Softwareentwicklung und Projektmanagement. Diese Erfahrung verschafft mir eine breite und solide Grundlage im Bereich der Informatik, bereitet mich auf eine Zukunft in der Softwareentwicklung vor.",
+        "Eine vierjährige Ausbildung, die im Sommer 2027 mit dem EFZ in Applikationsentwicklung endet. Die ersten zwei Jahre waren Vollzeitschule, von August 2023 bis Juli 2025. Die letzten zwei sind Praktika: zuerst in der Gesundheitswelt Zollikerberg, jetzt bei nadlo.",
       achievements: [
-        "Entwicklung von Full-Stack-Webanwendungen mit modernen Technologien",
-        "Zusammenarbeit an Teamprojekten mit agilen Methoden",
+        "ChatApp, ein Echtzeit-Chat mit Räumen, auf Spring Boot, MongoDB und WebSockets, gebaut für ein Schulmodul.",
+        "Ein Docker-Compose-Setup, das MediaWiki, Nextcloud und Gogs nebeneinander betreibt, mit einem Mitschüler gebaut und dokumentiert.",
+        "WISS Forum, ein Forum mit einem Frontend in React und TypeScript und einem Backend auf Spring Boot und MongoDB, gebaut für Schulmodule.",
       ],
     },
     sek: {
       role: "Sek A",
       company: "Lachenzelg",
       location: "Zürich, Schweiz",
-      description:
-        "Erwarb grundlegendes Wissen für meinen technischen Werdegang. Als Abschlussprojekt erstellte ich eine Unreal Engine Umgebung.",
+      description: "Drei Jahre Sekundarschule in Zürich, Sek A.",
       achievements: [
-        "Erstellung einer immersiven 3D-Umgebung mit Unreal Engine",
-        "Entwicklung starker Problemlösungs- und Analysefähigkeiten",
-        "Teilnahme an MINT-orientierten Projekten und Aktivitäten",
+        "Als Abschlussprojekt eine Umgebung in Unreal Engine gebaut.",
       ],
     },
   },
@@ -307,11 +303,23 @@ export const de = {
       oldest: "Älteste",
       name: "Name (A–Z)",
     },
-    kind: {
+    origin: {
       label: "Projektart",
       all: "Alle",
       personal: "Persönlich",
-      commercial: "Kommerziell",
+      work: "Beruflich",
+    },
+    personalProject: "Persönliches Projekt",
+    role: {
+      nadlo: {
+        label: "Bei nadlo gebaut",
+        sourcePrivate: "Bei nadlo gebaut, der Quellcode ist deshalb privat.",
+      },
+      freelance: {
+        label: "Freelance-Projekt",
+        sourcePrivate:
+          "Ein Freelance-Projekt, der Quellcode ist deshalb privat.",
+      },
     },
     empty: "Hier ist noch nichts",
     emptyDescription:
@@ -322,7 +330,7 @@ export const de = {
         title: "Website Code Extractor",
         tagline: "Der Code jeder Website als ein ZIP",
         description:
-          "[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) ist eine Erweiterung für Chrome und Edge, die HTML, CSS, JavaScript und Bilder einer Website als eine ZIP-Datei herunterlädt, samt Ordnerstruktur. Ein Klick, keine Einrichtung. Sie hat rund 6000 Nutzer im Chrome Web Store und funktioniert am besten mit statischen Seiten.",
+          "[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) ist eine Erweiterung für Chrome und Edge, die HTML, CSS, JavaScript und Bilder einer Website als eine ZIP-Datei herunterlädt, samt Ordnerstruktur. Ein Klick, keine Einrichtung. Sie hat rund 7000 Nutzer im Chrome Web Store und funktioniert am besten mit statischen Seiten.",
         overview:
           "Website Code Extractor ist eine Erweiterung für Chrome und Edge mit einer einzigen Schaltfläche, um eine Seite zu speichern und zu studieren, wie sie gebaut ist. Die heruntergeladene ZIP-Datei lässt sich direkt aus dem Ordner öffnen, weil die Stylesheets, Skripte und Bilder, auf die ihr HTML verweist, daneben gespeichert und über ihre neuen Pfade verlinkt sind.",
       },
@@ -372,9 +380,9 @@ export const de = {
       },
       otw: {
         title: "OverTheWire Guide",
-        tagline: "Bandit, Level für Level",
+        tagline: "Bandit, Level 0 bis 14",
         description:
-          "Eine Schritt-für-Schritt-Lösung des Wargames [Bandit von OverTheWire](https://overthewire.org/wargames/bandit/), Level für Level, mit einer kurzen Einführung in die Linux-Befehle, die jedes Level braucht.",
+          "Eine Lösung der ersten fünfzehn Level, 0 bis 14, des Wargames [Bandit von OverTheWire](https://overthewire.org/wargames/bandit/). Jedes Level hat seine Aufgabe und die Lösung, gezeigt als Befehle mit ihrer Ausgabe, und eine Übersicht sagt in einer Zeile, worum es in jedem Level geht.",
       },
       sola: {
         title: "Sola",
@@ -390,7 +398,7 @@ export const de = {
         description:
           "[Kinoa](https://kinoa.to) ist eine kostenlose Streaming-Seite für Filme und Serien. Einen Titel öffnen und direkt auf derselben Seite abspielen, ganz ohne Konto; mit einem Konto kommen ein öffentliches @Handle, eine Watchlist, ein Feed, Nachrichten und Watch-Together-Räume dazu, in denen Freunde der Wiedergabe eines Hosts folgen. Die Titel stammen von TMDB, abgespielt wird in eingebetteten Playern externer Hoster.",
         overview:
-          "Kinoa ist eine kostenlose Seite für Filme und Serien mit einer sozialen Ebene rund um den Player: Profile, ein Feed, Kommentare, Nachrichten und Watch-Together-Räume. Seit November 2025 baue ich sie als Next.js-App auf Supabase, und rund 30'000 Personen nutzen sie jeden Monat.",
+          "Kinoa ist eine kostenlose Seite für Filme und Serien mit einer sozialen Ebene rund um den Player: Profile, ein Feed, Kommentare, Nachrichten und Watch-Together-Räume. Seit November 2025 baue ich sie als Next.js-App auf Supabase, und rund 40'000 Personen nutzen sie jeden Monat.",
       },
       self: {
         title: "Self",
@@ -442,11 +450,11 @@ export const de = {
       },
       ura: {
         title: "Ura",
-        tagline: "Schneemobil-Navigation für Lappland, auch offline",
+        tagline: "Schneemobil-Navigation für Finnland, auch offline",
         description:
-          "Ura ist Schneemobil-Navigation für Finnisch-Lappland, für iOS und Android. Die App hat rund 2900 Routen und 3500 Orte wie Tankstellen, Cafés und Hütten auf dem Gerät und funktioniert darum auch ohne Empfang. Sie zeigt, ob man auf einer Route ist, und wenn nicht, wie weit die nächste entfernt ist.",
+          "Ura ist Schneemobil-Navigation für Finnland, für iOS und Android. Die App hat rund 2900 Routen und 3500 Orte wie Tankstellen, Cafés und Hütten auf dem Gerät und funktioniert darum auch ohne Empfang. Sie zeigt, ob man auf einer Route ist, und wenn nicht, wie weit die nächste entfernt ist.",
         overview:
-          "Ich habe Ura für einen Kunden entworfen und gebaut: die Fahrer-App für iPhone und Android und ura-app.com, die Website, die sie vorstellt. Die App ist in React und TypeScript geschrieben und läuft über Capacitor auf iPhone und Android, ihre Karte zeichnet MapLibre.",
+          "Ich habe Ura bei nadlo entworfen und gebaut: die Fahrer-App für iPhone und Android und ura-app.com, die Website, die sie vorstellt. Die App ist in React und TypeScript geschrieben und läuft über Capacitor auf iPhone und Android, ihre Karte zeichnet MapLibre.",
       },
       montu: {
         title: "Montu",
@@ -455,7 +463,7 @@ export const de = {
         description:
           "[Montu](https://montu.ch) ist ein Bergtourenjournal auf Deutsch, gebaut für einen Kunden, der die Touren selbst schreibt und fotografiert. Er lädt eine GPX-Datei hoch, und die Seite zeichnet die Route auf einer Geländekarte samt Höhenprofil. Touren, Fotos und alle übrigen Texte pflegt er im CMS, eine neue Tour braucht also keinen Entwickler.",
         overview:
-          "Montu ist ein Journal über Schweizer Bergtouren auf Deutsch, von sommerlichen Überschreitungen bis zu Ski- und Splitboardtouren, geschrieben und fotografiert von dem Freund, für den ich es gebaut habe. Jede Tourenseite ist sein Bericht über den Tag, mit Route, Zahlen und An- und Rückreise daneben für alle, die ihm folgen möchten.",
+          "Montu ist ein Journal über Schweizer Bergtouren auf Deutsch, von sommerlichen Überschreitungen bis zu Ski- und Splitboardtouren. Mein Kunde schreibt die Touren selbst und macht auch die Fotos. Jede Tourenseite ist sein Bericht über den Tag, mit Route, Zahlen und An- und Rückreise daneben für alle, die ihm folgen möchten.",
       },
       qr: {
         title: "QR",
@@ -474,12 +482,12 @@ export const de = {
           "Vault ist eine OpenID-Connect-Sandbox, die auf einem einzigen Rechner läuft, mit Keycloak und seiner Datenbank in Docker. Alles, was Keycloak braucht, vom Realm bis zum Demo-Benutzer, ist in Terraform geschrieben, sodass ein einziges terraform apply das ganze Identitäts-Setup aus dem Nichts neu aufbaut.",
       },
       fleetmap: {
-        title: "fleetmap",
+        title: "Fleetmap",
         tagline: "Vom Handy im Lieferwagen auf den Büro-Bildschirm",
         description:
-          "fleetmap ist eine Live-Karte einer Lieferflotte. Das Handy jedes Lieferwagens meldet seine Position, und ein Bildschirm im Büro zeigt jeden Wagen in Bewegung, mit Stopps, ETA und Verspätung. Jeder Tag der letzten 30 Tage lässt sich aus der aufgezeichneten Strecke wieder abspielen. Gebaut mit Next.js, Supabase und MapLibre.",
+          "Fleetmap ist eine Live-Karte einer Lieferflotte. Das Handy jedes Lieferwagens meldet seine Position, und ein Bildschirm im Büro zeigt jeden Wagen in Bewegung, mit Stopps, ETA und Verspätung. Jeder Tag der letzten 30 Tage lässt sich aus der aufgezeichneten Strecke wieder abspielen. Gebaut mit Next.js, Supabase und MapLibre.",
         overview:
-          "Ich habe fleetmap für ein Lieferunternehmen in der Schweiz gebaut, als Bildschirm, den das Büro an der Wand hängen hat. Es ist eine Next.js-App auf Supabase; die Karte zeichnet MapLibre, die Strassenrouten und Ankunftszeiten berechnet OSRM.",
+          "Ich habe Fleetmap bei nadlo für ein Lieferunternehmen in der Schweiz gebaut, als Bildschirm für die Wand seines Büros. Es ist eine Next.js-App auf Supabase; die Karte zeichnet MapLibre, die Strassenrouten und Ankunftszeiten berechnet OSRM.",
       },
     },
   },
@@ -514,9 +522,9 @@ export const de = {
     title: "Wie diese Website entstanden ist",
     lede: "In alten Büchern verrät die letzte Seite, wie das Ganze gemacht wurde. Das hier ist diese Seite.",
     built:
-      "Es ist eine [React](https://react.dev)-App in [TypeScript](https://www.typescriptlang.org), gebaut mit [Vite](https://vite.dev), damit der Weg vom Speichern zum Bildschirm unsichtbar bleibt. Farbe und Raum kommen von [Tailwind CSS](https://tailwindcss.com) und [shadcn/ui](https://ui.shadcn.com) — Tokens, keine Rohpalette. Was sich bewegt, ist [Motion](https://motion.dev) für die Oberfläche und [GSAP](https://gsap.com) für die Himmel; zwei Uhren, damit ein Knopf sich nie bei einem Hintergrund bedient.",
+      "Es ist eine [React](https://react.dev)-App in [TypeScript](https://www.typescriptlang.org), gebaut mit [Vite](https://vite.dev), damit der Weg vom Speichern zum Bildschirm unsichtbar bleibt. Farbe und Raum kommen von [Tailwind CSS](https://tailwindcss.com) und [shadcn/ui](https://ui.shadcn.com) — Tokens, keine Rohpalette. Was sich in der Oberfläche bewegt, ist [Motion](https://motion.dev), und [GSAP](https://gsap.com) faltet den Titel einer Projektseite. Die Hintergründe sind WebGL-Shader, die meisten auf [three.js](https://threejs.org).",
     faces:
-      "Die Schriften sind [Geist](https://vercel.com/font) zum Lesen, [Mona Sans](https://github.com/mona-sans) im breiten Schnitt für die Namen, [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) für Code und [Shippori Mincho B1](https://fonts.google.com/specimen/Shippori+Mincho+B1) für Tinte wie diese. Japanisch und Koreanisch sind in [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) und [Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR) gesetzt. Sie lebt auf [Vercel](https://vercel.com); der Quelltext liegt auf [GitHub](https://github.com/lyfe691/sola).",
+      "Die Schriften sind [Geist](https://vercel.com/font) zum Lesen, [Mona Sans](https://github.com/github/mona-sans) im breiten Schnitt für die Namen, [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) für Code und [Shippori Mincho B1](https://fonts.google.com/specimen/Shippori+Mincho+B1) für Tinte wie diese. Japanisch und Koreanisch sind in den Schriften gesetzt, die ein Apple-Gerät mitbringt, und überall sonst in [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) und [Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR). Sie lebt auf [Vercel](https://vercel.com); der Quelltext liegt auf [GitHub](https://github.com/lyfe691/sola).",
     close: "Von Hand gesetzt in Zürich. Danke fürs Vorbeischauen.",
     back: "Zurück",
   },
@@ -555,7 +563,7 @@ export const de = {
   about: {
     title: "Über mich",
     intro:
-      "Ich bin Yanis Sebastian Zürcher, 18, Softwareentwickler aus Zürich. Zwei Jahre Informatik an der [WISS](https://www.wiss.ch). Das dazugehörige Praktikum mache ich bei [nadlo](https://nadlo.ch), bis Juli 2027.",
+      "Ich bin Yanis Sebastian Zürcher, {age}, Softwareentwickler aus Zürich. Zwei Jahre Informatik an der [WISS](https://www.wiss.ch). Das dazugehörige Praktikum mache ich bei [nadlo](https://nadlo.ch), bis Juli 2027.",
     hobbies:
       "Ich arbeite full-stack, aber UI und Design sind das, woran ich Spass habe. Ich mag es, rauszufinden, wie etwas aussehen und sich anfühlen soll — das ist der Teil der Arbeit, mit dem ich wirklich Zeit verbringen will.",
     philosophy: {
@@ -656,13 +664,15 @@ export const de = {
       "Haben Sie eine Frage oder möchten Sie zusammenarbeiten? Kontaktieren Sie mich!",
     formTitle: "Nachricht senden",
     reachOut: "Oder erreiche mich direkt",
+    formNote:
+      "Versand über [Formspree](https://formspree.io) · [Datenschutzerklärung](/privacy)",
     expectations: {
       title: "Was Sie erwartet",
       items: [
         "Eine Antwort innerhalb von ein, zwei Tagen",
         "Ein klares, unverbindliches Gespräch über Ihre Idee",
         "Ehrliche Einschätzung zu Umfang, Zeitplan und Passung",
-        "Deine Daten bleiben privat – einfach eine direkte Antwort",
+        "Ihre Angaben werden nur für die Antwort verwendet",
       ],
     },
     nameLabel: "Name",

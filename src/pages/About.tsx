@@ -27,6 +27,7 @@ import { githubContributionsQuery } from "@/lib/github-contributions";
 import { userActivityQuery } from "@/lib/github-activity";
 import { GITHUB_USER } from "@/lib/github";
 import { whenIdle } from "@/lib/idle";
+import { fillAge } from "@/lib/age";
 import { cn } from "@/lib/utils";
 import { Link } from "@/lib/locale-router";
 
@@ -38,8 +39,8 @@ const ParticleImage = lazy(() =>
 
 const PORTRAIT_PARTICLES = 120_000;
 const PORTRAIT_PARTICLES_COARSE = 56_000;
-// newest first, extending itself each January (2025 = first year with data)
-const FIRST_CONTRIBUTION_YEAR = 2025;
+// newest first, extending itself each January (the account dates from March 2024)
+const FIRST_CONTRIBUTION_YEAR = 2024;
 const CONTRIBUTION_YEARS = Array.from(
   { length: new Date().getFullYear() - FIRST_CONTRIBUTION_YEAR + 1 },
   (_, i) => new Date().getFullYear() - i,
@@ -239,7 +240,7 @@ const About = () => {
 
   return (
     <div className="flex w-full flex-col">
-      <meta name="description" content={t.seo.about.description} />
+      <meta name="description" content={fillAge(t.seo.about.description)} />
 
       <div className="mb-16 grid grid-cols-1 items-center gap-10 md:mb-24 md:grid-cols-12">
         <div className="flex flex-col gap-5 md:col-span-7">
@@ -250,7 +251,7 @@ const About = () => {
             as="p"
             className="max-w-xl text-base leading-relaxed text-foreground/75 sm:text-lg"
           >
-            <RichText text={about.intro} previewExternal />
+            <RichText text={fillAge(about.intro)} previewExternal />
           </Reveal>
           <Reveal
             as="p"

@@ -14,7 +14,8 @@ export const ja = {
         "スケーラブルで高速、丁寧に設計されたシステムに注力。インフラ、アイデンティティ、UI などの領域で活動。",
     },
     about: {
-      description: "背景、価値観、使用ツールなど、私について詳しく紹介します。",
+      description:
+        "Yanis Sebastian Zürcher — {age} 歳、チューリッヒ。フルスタック開発者。経歴、GitHub のアクティビティ、仕事の進め方。",
     },
     projects: {
       description:
@@ -25,7 +26,8 @@ export const ja = {
         "React、TypeScript、Spring Boot、Docker などの技術スタック。",
     },
     experience: {
-      description: "学歴と職歴のタイムライン。責務、実績、使用技術を記載。",
+      description:
+        "nadlo と Gesundheitswelt Zollikerberg でのインターンシップ、フリーランスで制作したウェブサイト、そして 2027 年にアプリケーション開発の EFZ で修了する WISS の課程。",
     },
     contact: {
       description: "案件、コラボレーション等のご連絡はこちらから。",
@@ -35,7 +37,8 @@ export const ja = {
         "ウェブサイト、ウェブアプリ、そしてそれを支えるバックエンドを、チューリッヒで作っています。",
     },
     privacy: {
-      description: "ホスティング、分析、処理者、ユーザーの権利に関する詳細。",
+      description:
+        "sola.ysz.life が処理する情報と、その受け取り手について。ホスティング、分析、お問い合わせフォーム、第三者へのリクエスト、ブラウザのストレージ、ユーザーの権利。",
     },
     notFound: {
       description: "要求されたリソースは見つかりませんでした。",
@@ -52,7 +55,7 @@ export const ja = {
     title: "認定・資格",
     subtitle:
       "修了したコースと合格した試験です。証明書を開くと全文を読めます。",
-    certificateAlt: "{issuer}の証明書「{title}」",
+    certificateAlt: "{title}（{issuer} 発行）",
     empty: "公開中の認定はまだありません。",
     verify: "検証",
     expired: "有効期限切れ",
@@ -145,11 +148,7 @@ export const ja = {
     visitSite: "サイトを見る",
     sourceCode: "ソースコード",
     sourcePrivate: "ソースコードは非公開です。",
-    sourcePrivateClient:
-      "クライアント向けに制作したため、ソースコードは非公開です。",
     linkPrivate: "ライブアプリは非公開です。",
-    linkPrivateClient:
-      "クライアントの社内で使われているため、ライブアプリは非公開です。",
     demo: "デモ",
     moreProjects: "他のプロジェクト",
     onThisPage: "目次",
@@ -201,7 +200,7 @@ export const ja = {
   },
   index: {
     greeting: "こんにちは、私は ",
-    description1: "スイス・チューリッヒ在住、18歳のソフトウェア開発者。",
+    description1: "スイス・チューリッヒ在住、{age}歳のソフトウェア開発者。",
     description2: "スケーラブルで高速、考え抜かれたシステムを構築します。",
     description3: "インフラ、認証、インターフェースに取り組んでいます。",
     description4: "構造・明瞭さ・精度に重点を置いています。",
@@ -213,7 +212,8 @@ export const ja = {
   },
   experience: {
     title: "経験",
-    subtitle: "私の技術的専門知識を形成してきた職業経験と教育経験です。",
+    subtitle:
+      "2 つのインターンシップ、そのかたわらで制作しているフリーランスのウェブサイト、そしてインターンシップを含む 4 年間の WISS の課程です。",
     sections: {
       work: "職務",
       education: "学歴",
@@ -234,12 +234,12 @@ export const ja = {
       company: "nadlo",
       location: "スイス、バーデン",
       description:
-        "フロントからバックまで、本番運用の Web アプリケーションを開発。レスポンシブでアクセシブルな UI と、それを支える API・データモデルを設計し、型安全性・性能・スピーディーなリリースを重視。",
+        "nadlo はバーデンにあるウェブ制作会社です。ここで、同社の自社プロダクトとクライアント案件を作っています。このインターンシップは WISS の課程の実務にあたる部分で、2027 年 7 月まで続きます。",
       achievements: [
-        "Next.js / React / TypeScript でフルスタック機能を開発し、Tailwind CSS でスタイリング。",
-        "NestJS でバックエンドサービスと REST API を構築し、Supabase（Postgres・認証・ストレージ）を活用。",
-        "Docker でサービスをコンテナ化し、GitHub Actions でビルド・テスト・デプロイのパイプラインを自動化。",
-        "企画からデプロイまで機能を一貫して担当し、保守性・型安全性・性能を重視。",
+        "nadlo の自社プロダクト Ura を設計・制作しました。iPhone と Android 向けのスノーモービル用ナビアプリで、React、Capacitor、MapLibre で書いています。それを紹介する Next.js のウェブサイトも作りました。",
+        "ある配送会社のために、配送車両のライブマップ Fleetmap を Next.js、Supabase、MapLibre で制作しました。",
+        "クライアントのモバイルアプリ向けのゲームサーバーを、Nakama 上に Docker と GitHub Actions を使って構築しました。",
+        "現在は、nadlo のクリスマスキャンペーン向けのブラウザゲームを Next.js、Three.js、Supabase で制作しています。",
       ],
     },
     freelance: {
@@ -247,45 +247,45 @@ export const ja = {
       company: "フリーランス",
       location: "スイス、チューリッヒ",
       description:
-        "ランディングからフルスタック機能まで、モダンな Web ソリューションを提供。クリーンなUX、性能、保守性を重視。",
+        "かたわらで制作しているウェブサイトです。Next.js と CMS で作るので、内容は持ち主が自分で編集できます。",
       achievements: [
-        "React / Next.js / TypeScript / Tailwind CSS を用いた制作・運用。",
-        "Spring Boot と Java によるバックエンド機能、Git によるバージョン管理。",
+        "perspectas.ch：チューリッヒ近郊のコンサルティング・採用支援会社のウェブサイトで、Next.js と Sanity で作りました。2 人のパートナーが、すべてのテキストと画像を自分たちで編集しています。",
+        "worklifesparring.ch：perspectas.ch と同じコードベースで作った 2 つ目のサイトです。",
+        "Montu：スイスの山行記録サイトで、クライアントのために制作しました。GPX をアップロードすると、各ルートが標高プロファイルとともに Mapbox の地形図に描かれます。",
       ],
     },
     gz: {
       role: "IAM デベロッパー",
       company: "Gesundheitswelt Zollikerberg",
-      location: "スイス、ツォリコン",
+      location: "スイス、ツォリカーベルク",
       description:
-        "IAMエンジニアリングのインターンとして、ITインフラの保守・最適化に取り組み、特にIDおよびアクセス管理（IAM）プロセスの自動化に焦点を当てています。この企業はツォリコンの住民に医療サービスを提供しています。",
+        "WISS の課程で最初のインターンシップで、ID およびアクセス管理（IAM）に携わりました。",
       achievements: [
-        "PowerShellとPythonを使用してIAMワークフローの自動化を支援。",
-        "社内のITインフラ改善の導入に参加。",
-        "Active Directoryの保守やユーザー管理業務をサポート。",
+        "PowerShell と Python で、ID およびアクセス管理（IAM）のワークフローを自動化しました。",
+        "Active Directory の保守と、ユーザーアカウントのプロビジョニングを行いました。",
+        "IT インフラの改善に取り組みました。",
+        "Power Apps のキャンバスアプリの作成と管理について、Microsoft Applied Skills の資格を取得しました（2025 年 10 月）。",
       ],
     },
     wiss: {
-      role: "学生 - コンピュータサイエンス",
+      role: "Informatiker EFZ（アプリケーション開発）",
       company: "WISS",
       location: "スイス、チューリッヒ",
       description:
-        "現在、WISSというコンピュータサイエンス学校で包括的な情報技術教育を受けています。プログラミング、システム分析、データベース管理、ソフトウェア開発、プロジェクト管理など、幅広い分野を学んでいます。この経験は、ソフトウェアエンジニアリングの将来に向けて、広範な基盤を提供しています。",
+        "2027 年夏にアプリケーション開発の EFZ で修了する、4 年間の課程です。最初の 2 年間は全日制の学校で、2023 年 8 月から 2025 年 7 月まででした。残りの 2 年間はインターンシップで、最初は Gesundheitswelt Zollikerberg、現在は nadlo です。",
       achievements: [
-        "最新技術を使用したフルスタックWebアプリケーションの開発",
-        "アジャイル手法を用いたチームプロジェクトでの協働",
+        "ChatApp：ルームのあるリアルタイムチャットで、Spring Boot、MongoDB、WebSocket を使い、学校のモジュールで制作しました。",
+        "MediaWiki、Nextcloud、Gogs を並べて動かす Docker Compose の構成で、クラスメートと一緒に構築し、ドキュメントにまとめました。",
+        "WISS Forum：フロントエンドが React と TypeScript、バックエンドが Spring Boot と MongoDB のフォーラムで、学校のモジュールで制作しました。",
       ],
     },
     sek: {
       role: "Sek A",
       company: "Lachenzelg",
       location: "スイス、チューリッヒ",
-      description:
-        "技術的な道のりの基礎知識を習得。最終プロジェクトとしてUnreal Engineの環境を作成しました。",
+      description: "チューリッヒでの 3 年間の中等学校で、Sek A レベルです。",
       achievements: [
-        "Unreal Engineを使用した没入型3D環境の作成",
-        "強力な問題解決力と分析スキルの開発",
-        "MINT重点プロジェクトや活動への参加",
+        "最終プロジェクトとして、Unreal Engine で環境を制作しました。",
       ],
     },
   },
@@ -300,11 +300,23 @@ export const ja = {
       oldest: "古い順",
       name: "名前（A–Z）",
     },
-    kind: {
+    origin: {
       label: "プロジェクトの種類",
       all: "すべて",
       personal: "個人",
-      commercial: "商用",
+      work: "仕事",
+    },
+    personalProject: "個人プロジェクト",
+    role: {
+      nadlo: {
+        label: "nadlo で制作",
+        sourcePrivate: "nadlo で制作したため、ソースコードは非公開です。",
+      },
+      freelance: {
+        label: "フリーランスのプロジェクト",
+        sourcePrivate:
+          "フリーランスのプロジェクトのため、ソースコードは非公開です。",
+      },
     },
     empty: "まだ何もありません",
     emptyDescription:
@@ -315,7 +327,7 @@ export const ja = {
         title: "ウェブサイトコード抽出ツール",
         tagline: "どんなサイトのコードも ZIP ひとつに",
         description:
-          "[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) は、Web サイトの HTML、CSS、JavaScript、画像をフォルダ構成を保ったまま 1 つの ZIP ファイルとしてダウンロードする Chrome / Edge 拡張機能です。ワンクリックで、設定は不要です。Chrome ウェブストアで約 6000 人のユーザーがいて、静的なサイトでもっともよく動作します。",
+          "[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) は、Web サイトの HTML、CSS、JavaScript、画像をフォルダ構成を保ったまま 1 つの ZIP ファイルとしてダウンロードする Chrome / Edge 拡張機能です。ワンクリックで、設定は不要です。Chrome ウェブストアで約 7000 人のユーザーがいて、静的なサイトでもっともよく動作します。",
         overview:
           "Website Code Extractor は、ページがどう作られているかを調べるために保存する、ボタン 1 つの Chrome と Edge の拡張機能です。ダウンロードした ZIP は、フォルダからそのまま開けます。HTML が参照するスタイルシート、スクリプト、画像が、その隣に保存され、新しいパスでリンクされているからです。",
       },
@@ -365,9 +377,9 @@ export const ja = {
       },
       otw: {
         title: "OverTheWireガイド",
-        tagline: "Banditをレベルごとに攻略",
+        tagline: "Banditのレベル0〜14を攻略",
         description:
-          "[OverTheWire の Bandit](https://overthewire.org/wargames/bandit/) というウォーゲームを、レベルごとに解説した攻略ガイドです。各レベルで必要になる Linux コマンドの簡単な紹介もついています。",
+          "[OverTheWire の Bandit](https://overthewire.org/wargames/bandit/) というウォーゲームの最初の 15 レベル（0〜14）を解説した攻略ガイドです。各レベルに課題と解答があり、解答はコマンドとその出力で示しています。概要では、各レベルの内容を 1 行でまとめています。",
       },
       sola: {
         title: "Sola",
@@ -383,7 +395,7 @@ export const ja = {
         description:
           "[Kinoa](https://kinoa.to) は映画とドラマの無料ストリーミングサイトです。作品を開けば同じページでそのまま再生でき、アカウントは不要です。アカウントを作ると、公開 @ハンドルのプロフィール、ウォッチリスト、フィード、メッセージ、そしてホストの再生に全員が合わせて観る Watch Together ルームが使えます。作品情報は TMDB から取得し、動画は外部ホスターの埋め込みプレーヤーで再生されます。",
         overview:
-          "Kinoa は、映画とドラマを無料で観られるサイトで、プレーヤーの周りにソーシャルな層があります。プロフィール、フィード、コメント、メッセージ、そして Watch Together ルームです。2025 年 11 月から、Supabase 上の Next.js アプリとして作っていて、月に約 3 万人が使っています。",
+          "Kinoa は、映画とドラマを無料で観られるサイトで、プレーヤーの周りにソーシャルな層があります。プロフィール、フィード、コメント、メッセージ、そして Watch Together ルームです。2025 年 11 月から、Supabase 上の Next.js アプリとして作っていて、月に約 4 万人が使っています。",
       },
       self: {
         title: "Self",
@@ -435,11 +447,11 @@ export const ja = {
       },
       ura: {
         title: "Ura",
-        tagline: "オフラインでも使えるラップランドのスノーモービル・ナビ",
+        tagline: "オフラインでも使えるフィンランドのスノーモービル・ナビ",
         description:
-          "Ura はフィンランド・ラップランド向けのスノーモービル用ナビで、iOS と Android に対応しています。約 2900 本のルートと、給油所・カフェ・山小屋など約 3500 か所を端末に保存するので、電波の届かない場所でも使えます。いまルート上にいるかどうか、外れているときは最寄りのルートまでの距離を教えてくれます。",
+          "Ura はフィンランド向けのスノーモービル用ナビで、iOS と Android に対応しています。約 2900 本のルートと、給油所・カフェ・山小屋など約 3500 か所を端末に保存するので、電波の届かない場所でも使えます。いまルート上にいるかどうか、外れているときは最寄りのルートまでの距離を教えてくれます。",
         overview:
-          "Ura は、クライアントのために私が設計して作りました。iPhone と Android 向けのライダー用アプリと、それを紹介するウェブサイトの ura-app.com です。アプリは React と TypeScript で書かれ、Capacitor を通して両方のスマートフォンで動き、地図は MapLibre で描画されます。",
+          "Ura は、私が nadlo で設計・制作しました。iPhone と Android 向けのライダー用アプリと、それを紹介するウェブサイトの ura-app.com です。アプリは React と TypeScript で書かれ、Capacitor を通して両方のスマートフォンで動き、地図は MapLibre で描画されます。",
       },
       montu: {
         title: "Montu",
@@ -447,7 +459,7 @@ export const ja = {
         description:
           "[Montu](https://montu.ch) はドイツ語の山行記録サイトで、自分でツアーを書き写真を撮るクライアントのために制作しました。GPX ファイルをアップロードすると、ページが地形図上のルートと標高プロファイルを描きます。ツアーも写真もその他のテキストも CMS で編集できるので、新しいツアーの公開に開発者は必要ありません。",
         overview:
-          "Montu は、スイスの山行をドイツ語でまとめた記録で、夏の縦走から山スキーやスプリットボードのツアーまで、私がサイトを作った友人が、文章も写真も手がけています。各ツアーのページはその日についての彼の記録で、あとに続きたい人のために、ルート、数値、行きと帰りの道のりが添えられています。",
+          "Montu は、スイスの山行をドイツ語でまとめた記録で、夏の縦走から山スキーやスプリットボードのツアーまでを収めています。文章も写真も、クライアント自身が手がけています。各ツアーのページはその日についての彼の記録で、あとに続きたい人のために、ルート、数値、行きと帰りの道のりが添えられています。",
       },
       qr: {
         title: "QR",
@@ -466,12 +478,12 @@ export const ja = {
           "Vault は、1 台のマシンで動く OpenID Connect のサンドボックスで、Keycloak とそのデータベースは Docker で動きます。レルムからデモユーザーまで、Keycloak に必要なものはすべて Terraform で書かれているので、terraform apply 1 回で、ID 管理の構成全体を何もないところから作り直せます。",
       },
       fleetmap: {
-        title: "fleetmap",
+        title: "Fleetmap",
         tagline: "配送車のGPSを事務所のモニターへ",
         description:
-          "fleetmap は配送車両のライブマップです。各車両のスマートフォンが位置を送信し、オフィスの画面に全車両の動きが停車地・ETA・遅延とともに表示されます。過去30日間の任意の日を、記録された走行データから再生できます。Next.js、Supabase、MapLibre で構築しました。",
+          "Fleetmap は配送車両のライブマップです。各車両のスマートフォンが位置を送信し、オフィスの画面に全車両の動きが停車地・ETA・遅延とともに表示されます。過去30日間の任意の日を、記録された走行データから再生できます。Next.js、Supabase、MapLibre で構築しました。",
         overview:
-          "fleetmap は、スイスのある配送会社のために、そのオフィスが壁に掛けている画面として私が作りました。Supabase 上で動く Next.js のアプリで、マップは MapLibre で描画し、道路のルートと到着時刻は OSRM で算出しています。",
+          "Fleetmap は、スイスのある配送会社のために、オフィスの壁に掛ける画面として私が nadlo で作りました。Supabase 上で動く Next.js のアプリで、マップは MapLibre で描画し、道路のルートと到着時刻は OSRM で算出しています。",
       },
     },
   },
@@ -506,9 +518,9 @@ export const ja = {
     title: "このサイトができるまで",
     lede: "本の巻末には、どう作られたかを記した奥付があります。ここは、このサイトの奥付です。",
     built:
-      "[React](https://react.dev) と [TypeScript](https://www.typescriptlang.org) のアプリで、保存から画面までの距離を消すために [Vite](https://vite.dev) で組んでいます。色と余白は [Tailwind CSS](https://tailwindcss.com) と [shadcn/ui](https://ui.shadcn.com) — トークンだけ、生のパレットは使いません。動くものは、界面が [Motion](https://motion.dev)、空が [GSAP](https://gsap.com)。時計は二つ。ボタンが背景の拍を借りないように。",
+      "[React](https://react.dev) と [TypeScript](https://www.typescriptlang.org) のアプリで、保存から画面までの距離を消すために [Vite](https://vite.dev) で組んでいます。色と余白は [Tailwind CSS](https://tailwindcss.com) と [shadcn/ui](https://ui.shadcn.com) — トークンだけ、生のパレットは使いません。界面で動くものは [Motion](https://motion.dev)、プロジェクトの詳細ページで題字を折るのは [GSAP](https://gsap.com)。背景は WebGL のシェーダーで、その多くは [three.js](https://threejs.org) の上にあります。",
     faces:
-      "書体は、本文が [Geist](https://vercel.com/font)、名前が字幅を広げた [Mona Sans](https://github.com/mona-sans)、コードが [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono)、そしてこの頁の墨が [Shippori Mincho B1](https://fonts.google.com/specimen/Shippori+Mincho+B1)。日本語は [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP)、韓国語は [Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR)。住まいは [Vercel](https://vercel.com)。源は [GitHub](https://github.com/lyfe691/sola)。",
+      "書体は、本文が [Geist](https://vercel.com/font)、名前が字幅を広げた [Mona Sans](https://github.com/github/mona-sans)、コードが [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono)、そしてこの頁の墨が [Shippori Mincho B1](https://fonts.google.com/specimen/Shippori+Mincho+B1)。日本語と韓国語は、Apple の端末ならそこに備わる書体、それ以外は [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) と [Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR)。住まいは [Vercel](https://vercel.com)。源は [GitHub](https://github.com/lyfe691/sola)。",
     close: "チューリッヒにて、手組み。ご覧いただきありがとうございます。",
     back: "戻る",
   },
@@ -547,7 +559,7 @@ export const ja = {
   about: {
     title: "私について",
     intro:
-      "ヤニス・セバスチャン・ズルヒャー（Yanis Sebastian Zürcher）。18歳、チューリッヒ在住のソフトウェア開発者です。[WISS](https://www.wiss.ch)でコンピュータサイエンスを2年間学びました。その一環として、[nadlo](https://nadlo.ch)でインターンシップをしており、2027年7月まで続きます。",
+      "ヤニス・セバスチャン・ズルヒャー（Yanis Sebastian Zürcher）。{age}歳、チューリッヒ在住のソフトウェア開発者です。[WISS](https://www.wiss.ch)でコンピュータサイエンスを2年間学びました。その一環として、[nadlo](https://nadlo.ch)でインターンシップをしており、2027年7月まで続きます。",
     hobbies:
       "フルスタックで仕事をしています。でも楽しいのはUIとデザインです。見た目と使い心地を考えるのが好きで、仕事のなかで本当に時間を使いたいのはそこです。",
     philosophy: {
@@ -647,13 +659,15 @@ export const ja = {
       "ご質問や協力のご提案などございましたら、お気軽にご連絡ください。",
     formTitle: "メッセージを送る",
     reachOut: "直接連絡する",
+    formNote:
+      "[Formspree](https://formspree.io) で送信 · [プライバシーポリシー](/privacy)",
     expectations: {
       title: "期待できること",
       items: [
         "1〜2日以内の返信",
         "あなたのアイデアについての気軽で明確な会話",
         "範囲・スケジュール・相性についての率直な意見",
-        "あなたの情報は非公開 — 直接お返事するだけです",
+        "いただいた情報は返信のためだけに使います",
       ],
     },
     nameLabel: "お名前",

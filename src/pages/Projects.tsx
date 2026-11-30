@@ -59,8 +59,10 @@ import {
 } from "@/components/painted-cover/PaintedCover";
 import {
   PROJECTS,
-  type ProjectKind,
+  projectOrigin,
+  sourcePrivateReason,
   type ProjectMeta,
+  type ProjectOrigin,
 } from "@/config/projects";
 import { Link } from "@/lib/locale-router";
 
@@ -72,8 +74,8 @@ interface Project extends ProjectMeta {
   dateLabel: string;
 }
 
-/** The kind tabs: every project, or one kind. */
-type KindFilter = "all" | ProjectKind;
+/** The origin tabs: every project, or one origin. */
+type OriginFilter = "all" | ProjectOrigin;
 
 type SortOptionItem = {
   value: ProjectSortOption;
@@ -167,11 +169,7 @@ const ProjectActions = ({
           {!project.github && project.sourcePrivate && (
             <PrivateLinkButton
               label={t.projects.viewGithub}
-              reason={
-                project.kind === "commercial"
-                  ? t.common.sourcePrivateClient
-                  : t.common.sourcePrivate
-              }
+              reason={sourcePrivateReason(project, t)}
               icon={<GithubLogoIcon className="size-4" aria-hidden="true" />}
               variant="default"
               className="flex-1"
@@ -180,11 +178,7 @@ const ProjectActions = ({
           {!project.link && project.linkPrivate && (
             <PrivateLinkButton
               label={t.projects.visitProject}
-              reason={
-                project.kind === "commercial"
-                  ? t.common.linkPrivateClient
-                  : t.common.linkPrivate
-              }
+              reason={t.common.linkPrivate}
               icon={<ArrowUpRightIcon className="size-4" aria-hidden="true" />}
               variant="default"
               className="flex-1"
@@ -262,7 +256,7 @@ ProjectCard.displayName = "ProjectCard";
 
 const Projects = () => {
   const [sortBy, setSortBy] = useState<ProjectSortOption>("featured");
-  const [kind, setKind] = useState<KindFilter>("all");
+  const [origin, setOrigin] = useState<OriginFilter>("all");
   // set by the first re-sort or filter: from then on every card is shown
   // outright, so a swap never lands a card that is still waiting to reveal
   const [settled, setSettled] = useState(false);
@@ -270,12 +264,12 @@ const Projects = () => {
   const t = useTranslation();
 
   const sortOptions = useMemo(() => buildSortOptions(t), [t]);
-  const kindOptions = useMemo(
+  const originOptions = useMemo(
     () =>
       [
-        { value: "all", label: t.projects.kind.all },
-        { value: "personal", label: t.projects.kind.personal },
-        { value: "commercial", label: t.projects.kind.commercial },
+        { value: "all", label: t.projects.origin.all },
+        { value: "personal", label: t.projects.origin.personal },
+        { value: "work", label: t.projects.origin.work },
       ] as const,
     [t],
   );
@@ -284,11 +278,11 @@ const Projects = () => {
   const projects = useMemo(
     () =>
       sortProjects(
-        all.filter((p) => kind === "all" || p.kind === kind),
+        all.filter((p) => origin === "all" || projectOrigin(p) === origin),
         sortBy,
         INTL_LOCALE[language],
       ),
-    [all, kind, sortBy, language],
+    [all, origin, sortBy, language],
   );
   const gridRef = useRef<HTMLDivElement>(null);
   const gridSwap = useGridSwap(gridRef);
@@ -307,16 +301,16 @@ const Projects = () => {
       </Reveal>
       <Reveal className="mb-8 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-center sm:justify-between">
         <Tabs
-          value={kind}
-          onValueChange={(value: KindFilter) => swap(() => setKind(value))}
+          value={origin}
+          onValueChange={(value: OriginFilter) => swap(() => setOrigin(value))}
         >
           {/* spans the row on phones with equal tabs, like the sort
                 select under it; content-sized from sm up */}
           <TabsList
-            aria-label={t.projects.kind.label}
+            aria-label={t.projects.origin.label}
             className="w-full sm:w-fit"
           >
-            {kindOptions.map(({ value, label }) => (
+            {originOptions.map(({ value, label }) => (
               <TabsTrigger key={value} value={value} className="flex-1">
                 {label}
               </TabsTrigger>

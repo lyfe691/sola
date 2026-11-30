@@ -29,6 +29,7 @@ import { ogImageUrl } from "../src/config/og-cards.ts";
 import { projectPagesConfig } from "../src/config/project-deep-dive.ts";
 import { PROJECTS } from "../src/config/projects.ts";
 import { OWNER, ROLE, SITE_URL } from "../src/config/site.ts";
+import { fillAge } from "../src/lib/age.ts";
 import { localize } from "../src/lib/locale.ts";
 import { de } from "../src/lib/translations/de.ts";
 import { en, type Translation } from "../src/lib/translations/en.ts";
@@ -103,7 +104,7 @@ interface StaticEntry {
 const STATIC_PAGES: Record<string, StaticEntry> = {
   "/about": {
     label: (t) => t.about.title,
-    description: (t) => t.seo.about.description,
+    description: (t) => fillAge(t.seo.about.description),
   },
   "/projects": {
     label: (t) => t.projects.title,

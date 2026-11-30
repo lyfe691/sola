@@ -24,7 +24,11 @@ import {
   projectPagesConfig,
   type ProjectPageConfig,
 } from "../src/config/project-deep-dive.ts";
-import { PROJECTS, type ProjectMeta } from "../src/config/projects.ts";
+import {
+  PROJECTS,
+  projectTypeLabel,
+  type ProjectMeta,
+} from "../src/config/projects.ts";
 import { OWNER, ROLE, SITE_URL } from "../src/config/site.ts";
 import { OFFERINGS } from "../src/config/services.ts";
 import { SKILL_GROUPS } from "../src/config/skills.ts";
@@ -34,6 +38,7 @@ import {
   type TerminalSessionKey,
 } from "../src/config/terminal-sessions.ts";
 import { testimonials } from "../src/config/testimonials.ts";
+import { fillAge } from "../src/lib/age.ts";
 import { formatProjectDate } from "../src/lib/dates.ts";
 import { EDUCATION, resolveEntries, WORK } from "../src/lib/experience.ts";
 import { en as t } from "../src/lib/translations/en.ts";
@@ -239,7 +244,7 @@ function deepDive(slug: string, project: ProjectPageConfig): string {
     deepDiveUrl(slug),
     `> ${copy.tagline}`,
     list([
-      `Type: ${t.projects.kind[project.kind]} project`,
+      `Type: ${projectTypeLabel(project, t)}`,
       `Period: ${period(project)}`,
       ...whereToSee(project),
       `Stack: ${project.technologies.join(", ")}`,
@@ -259,9 +264,12 @@ const PAGES: Record<string, () => string> = {
       OWNER,
       `${SITE_URL}/`,
       `> ${ROLE}`,
-      [i.description1, i.description2, i.description3, i.description4].join(
-        " ",
-      ),
+      [
+        fillAge(i.description1),
+        i.description2,
+        i.description3,
+        i.description4,
+      ].join(" "),
       `## On this site`,
       list(
         Object.entries(MARKDOWN_TITLES).map(
@@ -285,7 +293,7 @@ const PAGES: Record<string, () => string> = {
     return doc(
       a.title,
       `${SITE_URL}/about`,
-      links(a.intro),
+      links(fillAge(a.intro)),
       links(a.hobbies),
       `## ${a.philosophy.title}`,
       list([
@@ -417,7 +425,7 @@ const PAGES: Record<string, () => string> = {
           `> ${copy.tagline}`,
           links(copy.description),
           list([
-            `Type: ${t.projects.kind[project.kind]} project`,
+            `Type: ${projectTypeLabel(project, t)}`,
             `Period: ${period(project)}`,
             ...whereToSee(project),
             ...(project.slug && project.deepDive
@@ -439,7 +447,7 @@ const MARKDOWN_TITLES: Record<string, () => string> = {
   "/projects": () => t.projects.title,
 };
 const SEO_LINES: Record<string, () => string> = {
-  "/about": () => t.seo.about.description,
+  "/about": () => fillAge(t.seo.about.description),
   "/experience": () => t.seo.experience.description,
   "/skills": () => t.seo.skills.description,
   "/services": () => t.seo.services.description,

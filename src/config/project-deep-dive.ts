@@ -26,7 +26,7 @@ export interface ProjectPageConfig {
     demo?: string;
   };
   art: ProjectArt;
-  kind: ProjectMeta["kind"];
+  role?: ProjectMeta["role"];
   /** Private repository: a disabled source button instead of a link. */
   sourcePrivate: boolean;
   /** Private live app: a disabled visit button instead of a link. */
@@ -57,7 +57,7 @@ function toPageConfig(project: ProjectWithDeepDive): ProjectPageConfig {
       demo: project.deepDive.demo,
     },
     art: project.art,
-    kind: project.kind,
+    role: project.role,
     sourcePrivate: Boolean(project.sourcePrivate),
     linkPrivate: Boolean(project.linkPrivate),
   };

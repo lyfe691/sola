@@ -179,7 +179,10 @@ describe("page Markdown", () => {
     for (const [slug, project] of Object.entries(projectPagesConfig)) {
       const md = pageMarkdown(`/projects/${slug}`)!;
       expect(md).toContain(`# ${en.projects.list[project.i18nKey].title}\n`);
-      expect(md).toContain(`- Type: ${en.projects.kind[project.kind]} project`);
+      const type = project.role
+        ? en.projects.role[project.role].label
+        : en.projects.personalProject;
+      expect(md, slug).toContain(`- Type: ${type}\n`);
       if (project.linkPrivate) expect(md).toContain("- Live: private");
       else if (project.links.live)
         expect(md).toContain(`- Live: ${project.links.live}`);
@@ -200,6 +203,29 @@ describe("page Markdown", () => {
   });
 });
 
+describe("a project's type", () => {
+  it("says where it was built, on its page and in the list", () => {
+    const type = {
+      kinoa: "Personal project",
+      ura: "Built at nadlo",
+      fleetmap: "Built at nadlo",
+      montu: "Freelance project",
+      perspectas: "Freelance project",
+    };
+    const list = pageMarkdown("/projects")!;
+    for (const [slug, label] of Object.entries(type)) {
+      expect(pageMarkdown(`/projects/${slug}`), slug).toContain(
+        `- Type: ${label}\n`,
+      );
+      const title = en.projects.list[projectPagesConfig[slug].i18nKey].title;
+      const entry = list.slice(list.indexOf(`## ${title}\n`));
+      expect(entry.slice(0, entry.indexOf("\n## ", 1)), slug).toContain(
+        `- Type: ${label}\n`,
+      );
+    }
+  });
+});
+
 describe("llms-full.txt", () => {
   const full = llmsFull();
 
@@ -209,6 +235,11 @@ describe("llms-full.txt", () => {
     expect(docs[0]).toBe(pageMarkdown("/")!.trimEnd());
     for (const path of WITH_MARKDOWN)
       expect(docs, path).toContain(pageMarkdown(path)!.trimEnd());
+  });
+
+  it("states my age as a number", () => {
+    expect(en.about.intro).toContain("{age}");
+    expect(full).not.toContain("{age}");
   });
 });
 

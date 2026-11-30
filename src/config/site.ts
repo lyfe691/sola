@@ -21,3 +21,6 @@ export const ROLE = "Software Developer in Zürich";
 /** The link-preview cards' letterhead: the job, and where. */
 export const JOB = "Software developer";
 export const LOCATION = "Zürich, Switzerland";
+
+/** The age a page states is counted from this (`src/lib/age.ts`). */
+export const BIRTH_DATE = "2008-03-11";

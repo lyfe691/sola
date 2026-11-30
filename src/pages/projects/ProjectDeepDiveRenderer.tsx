@@ -42,6 +42,7 @@ import {
   projectPagesConfig,
   type ProjectPageConfig,
 } from "@/config/project-deep-dive";
+import { sourcePrivateReason } from "@/config/projects";
 import { formatProjectDate, INTL_LOCALE } from "@/lib/dates";
 import { useLanguage, useTranslation } from "@/lib/language-provider";
 import { plainText } from "@/lib/plain-text";
@@ -73,7 +74,7 @@ interface LinkAction {
 }
 
 function getLinkActions(
-  { links, sourcePrivate, linkPrivate, kind }: ProjectPageConfig,
+  { links, sourcePrivate, linkPrivate, role }: ProjectPageConfig,
   t: Translation,
 ): LinkAction[] {
   const actions: LinkAction[] = [];
@@ -91,10 +92,7 @@ function getLinkActions(
       label: t.common.visitSite,
       Icon: ArrowSquareOutIcon,
       variant: "default",
-      disabledReason:
-        kind === "commercial"
-          ? t.common.linkPrivateClient
-          : t.common.linkPrivate,
+      disabledReason: t.common.linkPrivate,
     });
   }
   if (links.github) {
@@ -110,10 +108,7 @@ function getLinkActions(
       label: t.common.sourceCode,
       Icon: GithubLogoIcon,
       variant: "outline",
-      disabledReason:
-        kind === "commercial"
-          ? t.common.sourcePrivateClient
-          : t.common.sourcePrivate,
+      disabledReason: sourcePrivateReason({ role }, t),
     });
   }
   if (links.demo) {

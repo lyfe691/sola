@@ -7,6 +7,7 @@
  */
 
 import type { ProjectDate } from "@/lib/dates";
+import type { WorkKey } from "@/lib/experience";
 import type { Translation } from "@/lib/translations";
 import type { ProjectArt } from "@/components/painted-cover/presets";
 
@@ -14,8 +15,12 @@ export type { ProjectArt };
 
 export type ProjectI18nKey = keyof Translation["projects"]["list"];
 
+/** The Experience work entry a project was built in: one that has its
+ *  strings in projects.role. */
+export type ProjectRole = WorkKey & keyof Translation["projects"]["role"];
+
 /** Which tab of the projects page a project belongs to. */
-export type ProjectKind = "personal" | "commercial";
+export type ProjectOrigin = "personal" | "work";
 
 /** Its overview is page copy: projects.list.<key>.overview in the dictionaries. */
 export interface ProjectDeepDiveMeta {
@@ -31,20 +36,34 @@ export interface ProjectMeta {
   /** The repository exists but is private: the UI shows a disabled source
    *  button with a tooltip instead of a link that would 404. */
   sourcePrivate?: boolean;
-  /** The live app exists but is not public (it runs inside a client's
-   *  company): a disabled visit button with a tooltip instead of a link. */
+  /** The live app exists but is not public: a disabled visit button with a
+   *  tooltip instead of a link. */
   linkPrivate?: boolean;
   technologies: string[];
   date: ProjectDate;
   priority: number;
   /** Painted cover art: a named preset plus a seed that rotates its flow field. */
   art: ProjectArt;
-  kind: ProjectKind;
+  /** Built in this role; a personal project has none. */
+  role?: ProjectRole;
   /** present = project has a deep-dive page at /projects/<slug> */
   slug?: string;
   /** Long-form page content lives in src/content/projects/<mdxPath>.mdx */
   deepDive?: ProjectDeepDiveMeta;
 }
+
+type Built = Pick<ProjectMeta, "role">;
+
+export const projectOrigin = ({ role }: Built): ProjectOrigin =>
+  role ? "work" : "personal";
+
+/** "Personal project", or where it was built. */
+export const projectTypeLabel = ({ role }: Built, t: Translation): string =>
+  role ? t.projects.role[role].label : t.projects.personalProject;
+
+/** Why a private repository is private. */
+export const sourcePrivateReason = ({ role }: Built, t: Translation): string =>
+  role ? t.projects.role[role].sourcePrivate : t.common.sourcePrivate;
 
 export const PROJECTS: ProjectMeta[] = [
   {
@@ -64,11 +83,9 @@ export const PROJECTS: ProjectMeta[] = [
     ],
     date: {
       start: "2026-06",
-      end: "2026-10",
     },
     priority: 7,
     art: { preset: "irises", seed: 0 },
-    kind: "personal",
     slug: "magi",
     deepDive: {},
   },
@@ -96,7 +113,6 @@ export const PROJECTS: ProjectMeta[] = [
     },
     priority: 1,
     art: { preset: "caramel", seed: 0 },
-    kind: "personal",
     sourcePrivate: true,
     slug: "kinoa",
     deepDive: {},
@@ -130,7 +146,6 @@ export const PROJECTS: ProjectMeta[] = [
     },
     priority: 2,
     art: { preset: "night", seed: 0 },
-    kind: "personal",
     slug: "sola",
     deepDive: {},
   },
@@ -153,12 +168,11 @@ export const PROJECTS: ProjectMeta[] = [
       "Three.js",
     ],
     date: {
-      start: "2026-03",
-      end: "2026-04",
+      start: "2026-02",
+      end: "2026-03",
     },
     priority: 8,
     art: { preset: "almond", seed: 0 },
-    kind: "personal",
     slug: "luma",
     deepDive: {},
   },
@@ -183,7 +197,6 @@ export const PROJECTS: ProjectMeta[] = [
     },
     priority: 9,
     art: { preset: "cobalt", seed: 0 },
-    kind: "personal",
     slug: "applicare",
     deepDive: {},
   },
@@ -205,7 +218,6 @@ export const PROJECTS: ProjectMeta[] = [
     },
     priority: 10,
     art: { preset: "midnight", seed: 3 },
-    kind: "personal",
     slug: "self",
     deepDive: {},
   },
@@ -215,12 +227,9 @@ export const PROJECTS: ProjectMeta[] = [
     link: "https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm",
     github: "https://github.com/lyfe691/Website-Code-Extractor",
     technologies: ["Chrome Extension", "JSZip", "HTML", "CSS", "JavaScript"],
-    date: {
-      start: "2024-08",
-    },
+    date: { start: "2024-08" },
     priority: 12,
     art: { preset: "wheat", seed: 1 },
-    kind: "personal",
     slug: "code-extractor",
     deepDive: {},
   },
@@ -242,7 +251,6 @@ export const PROJECTS: ProjectMeta[] = [
     },
     priority: 13,
     art: { preset: "almond", seed: 5 },
-    kind: "personal",
     slug: "thoughts",
     deepDive: {},
   },
@@ -266,7 +274,6 @@ export const PROJECTS: ProjectMeta[] = [
     },
     priority: 14,
     art: { preset: "moss", seed: 0 },
-    kind: "personal",
     slug: "taco",
     deepDive: {},
   },
@@ -292,15 +299,14 @@ export const PROJECTS: ProjectMeta[] = [
     },
     priority: 16,
     art: { preset: "slate", seed: 5 },
-    kind: "personal",
   },
   {
     id: "chatapp",
     i18nKey: "chatapp",
     github: "https://github.com/lyfe691/chatapp",
     technologies: [
-      "React",
       "Spring Boot",
+      "Thymeleaf",
       "MongoDB",
       "Java",
       "JavaScript",
@@ -308,10 +314,10 @@ export const PROJECTS: ProjectMeta[] = [
     ],
     date: {
       start: "2024-09",
+      end: "2024-10",
     },
     priority: 17,
     art: { preset: "irises", seed: 1 },
-    kind: "personal",
   },
   {
     id: "vm-detector",
@@ -323,7 +329,6 @@ export const PROJECTS: ProjectMeta[] = [
     },
     priority: 18,
     art: { preset: "slate", seed: 1 },
-    kind: "personal",
   },
   {
     id: "view-counter",
@@ -335,7 +340,6 @@ export const PROJECTS: ProjectMeta[] = [
     },
     priority: 19,
     art: { preset: "starry", seed: 0 },
-    kind: "personal",
   },
   {
     id: "docker-service",
@@ -344,10 +348,10 @@ export const PROJECTS: ProjectMeta[] = [
     technologies: ["Docker", "Teamwork", "Documentation", "MySQL"],
     date: {
       start: "2024-06",
+      end: "2024-07",
     },
     priority: 20,
     art: { preset: "irises", seed: 6 },
-    kind: "personal",
   },
   {
     id: "phishing",
@@ -355,11 +359,11 @@ export const PROJECTS: ProjectMeta[] = [
     github: "https://github.com/lyfe691/phishing-website-tutorial",
     technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Tutorial"],
     date: {
-      start: "2024-04",
+      start: "2024-03",
+      end: "2024-04",
     },
     priority: 21,
     art: { preset: "poison", seed: 0 },
-    kind: "personal",
   },
   {
     id: "otw",
@@ -377,7 +381,6 @@ export const PROJECTS: ProjectMeta[] = [
     },
     priority: 22,
     art: { preset: "slate", seed: 2 },
-    kind: "personal",
   },
   {
     id: "perspectas",
@@ -394,10 +397,10 @@ export const PROJECTS: ProjectMeta[] = [
       "SEO",
       "Base UI",
     ],
-    date: { start: "2026-09" },
+    date: { start: "2026-09", end: "2026-11" },
     priority: 5,
     art: { preset: "wheat", seed: 3 },
-    kind: "commercial",
+    role: "freelance",
     sourcePrivate: true,
     slug: "perspectas",
     deepDive: {},
@@ -414,7 +417,6 @@ export const PROJECTS: ProjectMeta[] = [
       "Supabase",
       "Capacitor",
       "MapLibre",
-      "Vercel",
       "Base UI",
       "shadcn/ui",
       "Motion",
@@ -426,7 +428,7 @@ export const PROJECTS: ProjectMeta[] = [
     date: { start: "2026-08", end: "2026-10" },
     priority: 4,
     art: { preset: "night", seed: 2 },
-    kind: "commercial",
+    role: "nadlo",
     sourcePrivate: true,
     slug: "ura",
     deepDive: {},
@@ -450,7 +452,7 @@ export const PROJECTS: ProjectMeta[] = [
     date: { start: "2026-03", end: "2026-04" },
     priority: 6,
     art: { preset: "moss", seed: 2 },
-    kind: "commercial",
+    role: "freelance",
     sourcePrivate: true,
     slug: "montu",
     deepDive: {},
@@ -459,6 +461,7 @@ export const PROJECTS: ProjectMeta[] = [
     id: "qr",
     i18nKey: "qr",
     link: "https://qr.ysz.life",
+    github: "https://github.com/lyfe691/qr",
     technologies: [
       "Next.js App Router",
       "React",
@@ -472,8 +475,6 @@ export const PROJECTS: ProjectMeta[] = [
     date: { start: "2026-04" },
     priority: 11,
     art: { preset: "slate", seed: 3 },
-    kind: "personal",
-    sourcePrivate: true,
     slug: "qr",
     deepDive: {},
   },
@@ -497,7 +498,6 @@ export const PROJECTS: ProjectMeta[] = [
     date: { start: "2025-05" },
     priority: 15,
     art: { preset: "midnight", seed: 1 },
-    kind: "personal",
     slug: "vault",
     deepDive: {},
   },
@@ -520,10 +520,10 @@ export const PROJECTS: ProjectMeta[] = [
       "Vitest",
       "Bash",
     ],
-    date: { start: "2026-06", end: "2026-10" },
+    date: { start: "2026-06", end: "2026-09" },
     priority: 3,
     art: { preset: "almond", seed: 7 },
-    kind: "commercial",
+    role: "nadlo",
     sourcePrivate: true,
     linkPrivate: true,
     slug: "fleetmap",

@@ -15,7 +15,7 @@
 import type { Language } from "@/config/languages";
 import { LANGUAGES } from "@/config/languages";
 import { MAIN_NAVIGATION, FOOTER_NAVIGATION } from "@/config/navigation";
-import { PROJECTS, type ProjectArt } from "@/config/projects";
+import { PROJECTS, projectTypeLabel, type ProjectArt } from "@/config/projects";
 import { OFFERINGS } from "@/config/services";
 import {
   SKILL_GROUPS,
@@ -26,6 +26,7 @@ import {
 import { getAllCertifications } from "@/config/certifications";
 import { THEMES, type Theme } from "@/config/themes";
 import { buildBackgroundOptions } from "@/components/backgrounds/registry";
+import { fillAge } from "@/lib/age";
 import { EDUCATION, WORK, resolveEntries } from "@/lib/experience";
 import {
   formatMonthYear,
@@ -146,11 +147,12 @@ export function buildSiteDocs(
     title: t.certifications.title,
   });
   for (const page of pages) {
+    const description = seo[page.key]?.description;
     docs.push({
       kind: "page",
       id: `page:${page.path}`,
       title: page.title,
-      body: seo[page.key]?.description,
+      body: description && fillAge(description),
       to: page.path,
       boost: 2,
     });
@@ -173,7 +175,7 @@ export function buildSiteDocs(
       art: project.art,
       facts: [
         formatProjectDate(locale, project.date, t.common.present),
-        t.projects.kind[project.kind],
+        projectTypeLabel(project, t),
       ],
       technologies: project.technologies,
       boost: 2,

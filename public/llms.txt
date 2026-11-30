@@ -1,8 +1,8 @@
 # Yanis Sebastian Zürcher
 
-> Yanis Sebastian Zürcher is a software developer based in Zürich, Switzerland, specializing in full-stack development, web applications, and modern technologies.
+> Yanis Sebastian Zürcher is a software developer in Zürich, Switzerland, who builds web apps, mobile apps and websites, mostly in TypeScript, React and Next.js.
 
-Studied computer science at WISS and still attends for the general-education part (Allgemeinbildung) of the program, working an internship at Nadlo (React, Next.js, NestJS, Supabase), and taking on freelance/contract web development (React, Next.js, Spring Boot) on the side. Has a background in identity & access management and cybersecurity from a prior IAM internship. Personal projects mostly run on React/Next.js/TypeScript on the frontend with Supabase/PostgreSQL for data, Spring Boot or Rust where a project calls for it, and a long-running interest in offensive security (OSINT, Kali Linux, Burp Suite). Content is available in English, German, Spanish, Japanese, Korean, and Chinese via a language switcher; the URLs below serve the English version.
+In a four-year programme at WISS that ends with the EFZ in application development (Informatiker EFZ Applikationsentwicklung) in summer 2027: two years of full-time school (August 2023 to July 2025), then two years of internships. The first internship was as an IAM developer at Gesundheitswelt Zollikerberg (August 2025 to March 2026: PowerShell, Python, Active Directory). The current one is at nadlo, a web agency in Baden (since May 2026: React, Next.js, Supabase, Capacitor, MapLibre). Builds freelance websites on the side (Next.js, Sanity). Personal projects mostly run on React/Next.js/TypeScript on the frontend with Supabase/PostgreSQL for data, Spring Boot or Rust where a project calls for it, and a long-running interest in offensive security (OSINT, Kali Linux, Burp Suite). Content is available in English, German, Spanish, Japanese, Korean, and Chinese via a language switcher; the URLs below serve the English version.
 
 The pages run as a JavaScript app, so their HTML carries no text until it boots. The links below point to each page's Markdown version (the same URL with `.md`; home is `index.html.md`), and [llms-full.txt](https://sola.ysz.life/llms-full.txt) holds all of them in one file.
 
@@ -25,10 +25,10 @@ Ordered by current relevance. Each has its own deep-dive page.
 
 - [Kinoa](https://sola.ysz.life/projects/kinoa.md): Free streaming site for films and series, no subscription — Next.js App Router, Supabase, PostgreSQL.
 - [Sola](https://sola.ysz.life/projects/sola.md): This portfolio site — React (Vite), TypeScript, Tailwind CSS, shadcn/ui, Three.js.
-- [fleetmap](https://sola.ysz.life/projects/fleetmap.md): Live map of a delivery fleet for an office screen, showing each van's stops, ETA and delay, with any past day replayable from its recorded track. Client work, not publicly accessible — Next.js, Supabase, MapLibre, OSRM.
-- [Ura](https://sola.ysz.life/projects/ura.md): Snowmobile navigation app for Finnish Lapland on iOS and Android. It works without signal and shows whether you are on a route or how far the nearest one is. Client work — React, Capacitor, MapLibre.
-- [perspectas.ch](https://sola.ysz.life/projects/perspectas.md): Website of perspectas gmbh, a consulting and recruiting firm near Zürich, whose two partners edit every text and image themselves in a CMS. Client work — Next.js, Sanity, Tailwind CSS.
-- [Montu](https://sola.ysz.life/projects/montu.md): Journal of Swiss mountain tours in German, built for the client who writes and photographs them. A GPX upload draws each route on a terrain map with its elevation profile — Next.js, Sanity, Mapbox.
+- [Fleetmap](https://sola.ysz.life/projects/fleetmap.md): Live map of a delivery fleet for an office screen, showing each van's stops, ETA and delay, with any of the last 30 days replayable from its recorded track. Built at nadlo, not publicly accessible — Next.js, Supabase, MapLibre, OSRM.
+- [Ura](https://sola.ysz.life/projects/ura.md): Snowmobile navigation app for Finland on iOS and Android. It works without signal and shows whether you are on a route or how far the nearest one is. Built at nadlo — React, Capacitor, MapLibre.
+- [perspectas.ch](https://sola.ysz.life/projects/perspectas.md): Website of perspectas gmbh, a consulting and recruiting firm near Zürich, whose two partners edit every text and image themselves in a CMS. Freelance — Next.js, Sanity, Tailwind CSS.
+- [Montu](https://sola.ysz.life/projects/montu.md): Journal of Swiss mountain tours in German, built for a client who writes and photographs them. A GPX upload draws each route on a terrain map with its elevation profile. Freelance — Next.js, Sanity, Mapbox.
 - [magi](https://sola.ysz.life/projects/magi.md): Fast, asynchronous TCP/UDP port scanner written in Rust with tokio.
 - [Luma](https://sola.ysz.life/projects/luma.md): Multi-model, bring-your-own-key AI chat platform — Next.js 16, Vercel AI SDK, Supabase.
 - [AppliCare](https://sola.ysz.life/projects/applicare.md): Job application tracking system — React (Vite), Spring Boot, MongoDB.

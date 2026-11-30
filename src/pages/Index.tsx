@@ -17,6 +17,7 @@ import {
   SOCIAL_ORDER_HERO,
   type SocialId,
 } from "@/config/social";
+import { fillAge } from "@/lib/age";
 import { cn } from "@/lib/utils";
 import { Link } from "@/lib/locale-router";
 import { Reveal } from "@/components/Reveal";
@@ -62,7 +63,7 @@ const Index = () => {
   const t = useTranslation();
 
   const descriptions = [
-    t.index.description1,
+    fillAge(t.index.description1),
     t.index.description2,
     t.index.description3,
     t.index.description4,

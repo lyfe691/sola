@@ -11,6 +11,7 @@ import { describe, expect, it } from "vitest";
 import { LANGUAGES, type Language } from "../src/config/languages.ts";
 import { OG_CARDS, ogCard, ogHash } from "../src/config/og-cards.ts";
 import { OWNER } from "../src/config/site.ts";
+import { fillAge } from "../src/lib/age.ts";
 import { localize } from "../src/lib/locale.ts";
 import { projectPagesConfig } from "../src/config/project-deep-dive.ts";
 import { en } from "../src/lib/translations/en.ts";
@@ -126,7 +127,15 @@ describe("pages", () => {
     expect(byPath("/privacy").title).toBe(
       "Privacy Policy • Yanis Sebastian Zürcher",
     );
-    expect(byPath("/about").description).toBe(en.seo.about.description);
+    expect(byPath("/about").description).toBe(
+      fillAge(en.seo.about.description),
+    );
+  });
+
+  it("fills the age a description states", () => {
+    expect(en.seo.about.description).toContain("{age}");
+    for (const page of EVERY)
+      expect(page.description, page.path ?? "404").not.toContain("{age}");
   });
 
   it("keeps only the colophon out of the index", () => {
@@ -473,7 +482,9 @@ describe("languages", () => {
     for (const code of LANGS) {
       const t = DICTIONARIES[code];
       expect(at(code, "/about").title).toBe(`${t.about.title} • ${OWNER}`);
-      expect(at(code, "/about").description).toBe(t.seo.about.description);
+      expect(at(code, "/about").description).toBe(
+        fillAge(t.seo.about.description),
+      );
       expect(at(code, "/projects/kinoa").title).toBe(
         `${t.projects.list.kinoa.title} • ${OWNER}`,
       );

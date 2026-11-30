@@ -3,6 +3,7 @@
  */
 
 import { describe, expect, it } from "vitest";
+import { fillAge } from "@/lib/age";
 import { formatProjectDate } from "@/lib/dates";
 import { en } from "@/lib/translations/en";
 import { OG_CARDS, ogCard, ogHash, ogImageUrl, type OgCard } from "./og-cards";
@@ -38,9 +39,11 @@ describe("OG_CARDS", () => {
         tagline: copy.tagline.replace(/\.$/, ""),
       } satisfies Partial<OgCard>);
       const [type, period, where] = card.cells;
-      expect(type).toEqual([
+      expect(type, slug).toEqual([
         "Type",
-        `${en.projects.kind[project.kind]} project`,
+        project.role
+          ? en.projects.role[project.role].label
+          : en.projects.personalProject,
       ]);
       expect(period[1].replace(" – ", " - ")).toBe(
         formatProjectDate("en-US", project.date, en.common.present),
@@ -56,6 +59,15 @@ describe("OG_CARDS", () => {
     }
   });
 
+  it("says where a project was built", () => {
+    const type = (slug: string) => ogCard(slug)!.cells[0][1];
+    expect(type("kinoa")).toBe("Personal project");
+    expect(type("ura")).toBe("Built at nadlo");
+    expect(type("fleetmap")).toBe("Built at nadlo");
+    expect(type("montu")).toBe("Freelance project");
+    expect(type("perspectas")).toBe("Freelance project");
+  });
+
   it("leads home with what I do and gives pages the same letterhead", () => {
     expect(ogCard("home")).toMatchObject({ title: ROLE, path: HOST });
     expect(ogCard("about")?.tagline).toBe("Software developer based in Zürich");
@@ -64,7 +76,9 @@ describe("OG_CARDS", () => {
       ["Based in", LOCATION],
       ["Site", HOST],
     ]);
-    expect(JSON.stringify(OG_CARDS)).not.toContain(en.seo.about.description);
+    expect(JSON.stringify(OG_CARDS)).not.toContain(
+      fillAge(en.seo.about.description),
+    );
   });
 
   it("answers only its own keys", () => {

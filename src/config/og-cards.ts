@@ -24,6 +24,7 @@ import {
   projectPagesConfig,
   type ProjectPageConfig,
 } from "./project-deep-dive.ts";
+import { projectTypeLabel } from "./projects.ts";
 import { JOB, LOCATION, ROLE, SITE_URL } from "./site.ts";
 
 /** Bump when the card's look changes: every card then gets a new URL. */
@@ -139,7 +140,7 @@ function build(): Record<string, OgCard> {
       title: copy.title,
       tagline: bare(copy.tagline),
       cells: [
-        ["Type", `${t.projects.kind[project.kind]} project`],
+        ["Type", projectTypeLabel(project, t)],
         [
           "Period",
           // a range takes an en dash

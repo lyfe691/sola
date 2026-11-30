@@ -15,7 +15,7 @@ export const zh = {
     },
     about: {
       description:
-        "了解我的背景、价值观，以及用于构建快速、干净、极简软件的工具。",
+        "Yanis Sebastian Zürcher — {age} 岁，苏黎世。全栈开发者，我的背景、GitHub 动态，以及我的工作方式。",
     },
     projects: {
       description: "精选项目合集：全栈、前端、后端与工具。",
@@ -24,7 +24,8 @@ export const zh = {
       description: "技术与工具：React、TypeScript、Spring Boot、Docker 等。",
     },
     experience: {
-      description: "教育与岗位时间线，包含职责、成就与使用技术。",
+      description:
+        "在 nadlo 和 Gesundheitswelt Zollikerberg 的实习、业余接的自由职业网站，以及 2027 年以应用开发方向 EFZ 结业的 WISS 课程。",
     },
     contact: {
       description: "关于项目、合作或机会，欢迎联系。",
@@ -33,7 +34,8 @@ export const zh = {
       description: "网站、Web 应用以及背后的后端，在苏黎世完成。",
     },
     privacy: {
-      description: "关于托管、分析、数据处理方与您的权利的隐私信息。",
+      description:
+        "sola.ysz.life 处理哪些数据、交给谁：托管、分析、联系表单、第三方请求、浏览器存储，以及您的权利。",
     },
     notFound: {
       description: "未找到请求的资源。",
@@ -48,7 +50,7 @@ export const zh = {
   certifications: {
     title: "证书",
     subtitle: "我完成的课程和通过的考试。打开证书即可查看全文。",
-    certificateAlt: "{issuer} 颁发的“{title}”证书",
+    certificateAlt: "{title}，由 {issuer} 颁发",
     empty: "尚未发布任何证书。",
     verify: "验证",
     expired: "已过期",
@@ -140,9 +142,7 @@ export const zh = {
     visitSite: "访问网站",
     sourceCode: "源代码",
     sourcePrivate: "源代码未公开。",
-    sourcePrivateClient: "这是为客户开发的项目，源代码未公开。",
     linkPrivate: "线上应用未公开。",
-    linkPrivateClient: "该应用在客户公司内部使用，因此线上版本未公开。",
     demo: "演示",
     moreProjects: "更多项目",
     onThisPage: "本页内容",
@@ -194,7 +194,7 @@ export const zh = {
   },
   index: {
     greeting: "你好，我是 ",
-    description1: "来自瑞士苏黎世的18岁软件开发者。",
+    description1: "来自瑞士苏黎世的{age}岁软件开发者。",
     description2: "构建可扩展、高速、结构清晰的系统。",
     description3: "涉及基础设施、身份管理和界面设计。",
     description4: "注重结构、清晰性和精确性。",
@@ -206,7 +206,8 @@ export const zh = {
   },
   experience: {
     title: "经验",
-    subtitle: "塑造我技术专长的职业历程和教育经历。",
+    subtitle:
+      "两段实习、业余接的自由职业网站，以及包含这两段实习的四年制 WISS 课程。",
     sections: {
       work: "工作",
       education: "教育",
@@ -227,12 +228,12 @@ export const zh = {
       company: "nadlo",
       location: "巴登, 瑞士",
       description:
-        "在整个技术栈上构建生产级 Web 应用，从响应式、可访问的界面到支撑它们的 API 与数据模型，注重类型安全、性能与快速交付。",
+        "nadlo 是巴登的一家网站开发公司。我在那里开发它自己的产品和客户项目。这段实习是我 WISS 课程的实践部分，持续到 2027 年 7 月。",
       achievements: [
-        "使用 Next.js、React、TypeScript 开发全栈功能，并以 Tailwind CSS 进行样式设计。",
-        "使用 NestJS 构建后端服务与 REST API，依托 Supabase（Postgres、认证与存储）。",
-        "使用 Docker 将服务容器化，并通过 GitHub Actions 自动化构建、测试与部署流程。",
-        "负责从概念到部署的完整功能，注重可维护、强类型与高性能的代码。",
+        "设计并开发了 nadlo 自己的产品 Ura：面向 iPhone 和 Android 的雪地摩托导航应用，用 React、Capacitor 和 MapLibre 编写，以及介绍它的 Next.js 网站。",
+        "为一家配送公司开发了 Fleetmap，一张配送车队的实时地图，基于 Next.js、Supabase 和 MapLibre。",
+        "为一位客户的手机应用开发了游戏服务器，基于 Nakama，并用到 Docker 和 GitHub Actions。",
+        "目前正在为 nadlo 的圣诞活动开发一款浏览器游戏，使用 Next.js、Three.js 和 Supabase。",
       ],
     },
     freelance: {
@@ -240,46 +241,43 @@ export const zh = {
       company: "自由职业",
       location: "苏黎世, 瑞士",
       description:
-        "为客户交付现代化 Web 方案，从落地页到全栈功能，注重清晰体验、性能与可维护性。",
+        "业余时间开发的网站，基于 Next.js 和 CMS，网站主人可以自己编辑内容。",
       achievements: [
-        "使用 React、Next.js、TypeScript、Tailwind CSS 构建与交付项目。",
-        "以 Spring Boot 与 Java 实现后端功能；使用 Git 进行版本管理与自动化。",
+        "perspectas.ch，苏黎世附近一家咨询与招聘公司的网站，基于 Next.js 和 Sanity。两位合伙人自己编辑所有文字和图片。",
+        "worklifesparring.ch，与 perspectas.ch 在同一套代码库里开发的第二个网站。",
+        "Montu，一份瑞士登山路线日志，为一位客户而做。上传 GPX 文件后，每条路线连同海拔剖面都会画在 Mapbox 地形图上。",
       ],
     },
     gz: {
       role: "IAM 开发工程师",
       company: "Gesundheitswelt Zollikerberg",
-      location: "瑞士，佐利孔",
-      description:
-        "作为IAM工程实习生，我协助维护和优化公司的IT基础设施，重点在于自动化身份与访问管理流程。该公司为佐利孔居民提供医疗服务。",
+      location: "瑞士，Zollikerberg",
+      description: "我 WISS 课程中的第一段实习，从事身份与访问管理工作。",
       achievements: [
-        "使用PowerShell和Python协助自动化IAM工作流程。",
-        "参与公司内部IT基础设施优化的实施。",
-        "协助维护Active Directory并处理用户管理任务。",
+        "用 PowerShell 和 Python 将身份与访问管理的工作流程自动化。",
+        "维护 Active Directory，并开通用户账号。",
+        "参与了 IT 基础设施的改进。",
+        "获得 Microsoft Applied Skills 认证：在 Power Apps 中创建和管理画布应用（2025 年 10 月）。",
       ],
     },
     wiss: {
-      role: "学生 - 计算机科学",
+      role: "Informatiker EFZ（应用程序开发）",
       company: "WISS",
       location: "瑞士，苏黎世",
       description:
-        "我目前在WISS计算机科学学校就读，接受全面的计算机科学教育。我的学习涵盖广泛的领域，包括编程、系统分析、数据库管理、软件开发和项目管理。这些经验为我在计算机科学领域打下了坚实的基础，为我未来在软件工程领域的发展做好准备。",
+        "四年制课程，2027 年夏天以应用开发方向的 EFZ 结业。前两年是全日制上课，从 2023 年 8 月到 2025 年 7 月。后两年是实习：先在 Gesundheitswelt Zollikerberg，现在在 nadlo。",
       achievements: [
-        "使用现代技术开发全栈Web应用",
-        "使用敏捷方法论参与团队项目协作",
+        "ChatApp，一个带聊天室的实时聊天应用，基于 Spring Boot、MongoDB 和 WebSocket，为学校的一个模块而做。",
+        "一套 Docker Compose 配置，让 MediaWiki、Nextcloud 和 Gogs 并排运行，与一位同学共同搭建并撰写文档。",
+        "WISS Forum，一个论坛，前端用 React 和 TypeScript，后端用 Spring Boot 和 MongoDB，为学校的模块而做。",
       ],
     },
     sek: {
       role: "Sek A",
       company: "Lachenzelg",
       location: "瑞士，苏黎世",
-      description:
-        "获得了技术发展道路上的基础知识。作为最终项目，我创建了一个虚幻引擎环境。",
-      achievements: [
-        "使用虚幻引擎创建沉浸式3D环境",
-        "培养了强大的问题解决和分析能力",
-        "参与MINT相关项目和活动",
-      ],
+      description: "在苏黎世读了三年中学，Sek A 级别。",
+      achievements: ["毕业项目是用虚幻引擎搭建的一个场景。"],
     },
   },
   projects: {
@@ -293,11 +291,22 @@ export const zh = {
       oldest: "最早",
       name: "名称（A–Z）",
     },
-    kind: {
+    origin: {
       label: "项目类型",
       all: "全部",
       personal: "个人",
-      commercial: "商业",
+      work: "工作",
+    },
+    personalProject: "个人项目",
+    role: {
+      nadlo: {
+        label: "在 nadlo 开发",
+        sourcePrivate: "这是在 nadlo 开发的项目，源代码未公开。",
+      },
+      freelance: {
+        label: "自由职业项目",
+        sourcePrivate: "这是自由职业项目，源代码未公开。",
+      },
     },
     empty: "暂无内容",
     emptyDescription: "此类项目上线后将显示在这里。",
@@ -307,7 +316,7 @@ export const zh = {
         title: "网站代码提取器",
         tagline: "把任何网站的代码打包成一个 ZIP",
         description:
-          "[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) 是一款 Chrome 和 Edge 扩展，可以把网站的 HTML、CSS、JavaScript 和图片连同目录结构一起下载为一个 ZIP 文件。一键完成，无需设置。它在 Chrome 应用商店有约 6000 名用户，对静态网站效果最好。",
+          "[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) 是一款 Chrome 和 Edge 扩展，可以把网站的 HTML、CSS、JavaScript 和图片连同目录结构一起下载为一个 ZIP 文件。一键完成，无需设置。它在 Chrome 应用商店有约 7000 名用户，对静态网站效果最好。",
         overview:
           "Website Code Extractor 是一款只有一个按钮的 Chrome 和 Edge 扩展，用来保存页面，以便研究它是怎么搭起来的。它下载的 ZIP 可以直接从文件夹里打开，因为页面 HTML 引用的样式表、脚本和图片都保存在它旁边，并以新的路径链接。",
       },
@@ -357,9 +366,9 @@ export const zh = {
       },
       otw: {
         title: "OverTheWire指南",
-        tagline: "Bandit，逐关攻略",
+        tagline: "Bandit，第 0 至 14 关",
         description:
-          "[OverTheWire 的 Bandit](https://overthewire.org/wargames/bandit/) 战争游戏的逐关攻略，并简要介绍每一关用到的 Linux 命令。",
+          "[OverTheWire 的 Bandit](https://overthewire.org/wargames/bandit/) 战争游戏前十五关（第 0 至 14 关）的攻略。每一关都有任务和解法，解法以命令及其输出的形式给出，另有一份总览用一句话说明每一关讲什么。",
       },
       sola: {
         title: "Sola",
@@ -375,7 +384,7 @@ export const zh = {
         description:
           "[Kinoa](https://kinoa.to) 是一个免费的电影和剧集流媒体网站。打开一部作品，在同一页面直接播放，无需账号；注册账号后还有公开的 @用户名主页、片单、动态、私信，以及跟随房主播放进度一起观看的 Watch Together 房间。作品信息来自 TMDB，视频由第三方托管站点的嵌入式播放器播放。",
         overview:
-          "Kinoa 是一个免费观看电影和剧集的网站，围绕播放器有一层社交功能：个人主页、动态、评论、私信和 Watch Together 房间。我从 2025 年 11 月开始做它，它是一个建在 Supabase 上的 Next.js 应用，每月约有 30000 人使用。",
+          "Kinoa 是一个免费观看电影和剧集的网站，围绕播放器有一层社交功能：个人主页、动态、评论、私信和 Watch Together 房间。我从 2025 年 11 月开始做它，它是一个建在 Supabase 上的 Next.js 应用，每月约有 40000 人使用。",
       },
       self: {
         title: "Self",
@@ -427,19 +436,19 @@ export const zh = {
       },
       ura: {
         title: "Ura",
-        tagline: "拉普兰雪地摩托导航，离线也能用",
+        tagline: "芬兰雪地摩托导航，离线也能用",
         description:
-          "Ura 是面向芬兰拉普兰的雪地摩托导航，支持 iOS 和 Android。它把约 2900 条路线和约 3500 个地点（加油站、咖啡馆、小屋等）存在手机里，没有信号也能用。它会告诉你是否在路线上；不在的话，离最近的路线还有多远。",
+          "Ura 是面向芬兰的雪地摩托导航，支持 iOS 和 Android。它把约 2900 条路线和约 3500 个地点（加油站、咖啡馆、小屋等）存在手机里，没有信号也能用。它会告诉你是否在路线上；不在的话，离最近的路线还有多远。",
         overview:
-          "Ura 是我为一位客户设计并开发的：面向 iPhone 和 Android 的骑手应用，以及介绍它的网站 ura-app.com。应用用 React 和 TypeScript 编写，通过 Capacitor 在两种手机上运行，地图由 MapLibre 绘制。",
+          "Ura 是我在 nadlo 设计并开发的：面向 iPhone 和 Android 的骑手应用，以及介绍它的网站 ura-app.com。应用用 React 和 TypeScript 编写，通过 Capacitor 在两种手机上运行，地图由 MapLibre 绘制。",
       },
       montu: {
         title: "Montu",
         tagline: "由GPX绘出地图与海拔的登山日志",
         description:
-          "[Montu](https://montu.ch) 是一个用德语撰写的登山日志网站，为一位自己写路线、自己拍照的客户而做。他上传一个 GPX 文件，页面就会在地形图上画出路线和海拔剖面。路线、照片和其他所有文字都在 CMS 里编辑，发布新路线不需要开发者。",
+          "[Montu](https://montu.ch) 是一个用德语撰写的登山日志网站，为一位客户而做，路线由他自己写，照片也由他自己拍。他上传一个 GPX 文件，页面就会在地形图上画出路线和海拔剖面。路线、照片和其他所有文字都在 CMS 里编辑，发布新路线不需要开发者。",
         overview:
-          "Montu 是一份用德语写成的瑞士登山路线日志，从夏季的山间穿越到滑雪和分板滑雪路线，由我为之开发网站的那位朋友撰写并拍摄。每条路线的页面都是他对那一天的记述，旁边附上线路、数据以及去程和返程的走法，供想跟着走的人参考。",
+          "Montu 是一份用德语写成的瑞士登山路线日志，从夏季的山间穿越到滑雪和分板滑雪路线。路线由客户自己撰写，照片也由他自己拍摄。每条路线的页面都是他对那一天的记述，旁边附上线路、数据以及去程和返程的走法，供想跟着走的人参考。",
       },
       qr: {
         title: "QR",
@@ -458,12 +467,12 @@ export const zh = {
           "Vault 是一个在一台机器上运行的 OpenID Connect 沙盒，Keycloak 及其数据库跑在 Docker 里。Keycloak 需要的一切，从 realm 到演示用户，都写在 Terraform 里，所以一条 terraform apply 就能从零重建整套身份配置。",
       },
       fleetmap: {
-        title: "fleetmap",
+        title: "Fleetmap",
         tagline: "货车GPS实时投送到办公室大屏",
         description:
-          "fleetmap 是一张配送车队的实时地图。每辆货车的手机上报位置，办公室的大屏显示每辆车的移动，以及停靠点、ETA 和延误情况。最近 30 天内任何一天的行程都可以根据记录的轨迹回放。使用 Next.js、Supabase 和 MapLibre 构建。",
+          "Fleetmap 是一张配送车队的实时地图。每辆货车的手机上报位置，办公室的大屏显示每辆车的移动，以及停靠点、ETA 和延误情况。最近 30 天内任何一天的行程都可以根据记录的轨迹回放。使用 Next.js、Supabase 和 MapLibre 构建。",
         overview:
-          "我为瑞士的一家配送公司做了 fleetmap，作为它办公室挂在墙上的那块屏幕。它是一个基于 Supabase 的 Next.js 应用，地图由 MapLibre 绘制，道路路线和到达时间由 OSRM 计算。",
+          "我在 nadlo 为瑞士的一家配送公司做了 Fleetmap，作为给其办公室墙面准备的屏幕。它是一个基于 Supabase 的 Next.js 应用，地图由 MapLibre 绘制，道路路线和到达时间由 OSRM 计算。",
       },
     },
   },
@@ -500,9 +509,9 @@ export const zh = {
     title: "這個網站是怎麼造出來的",
     lede: "旧书的最后一页，往往写着这本书是如何做成的。这里就是那一页。",
     built:
-      "这是用 [React](https://react.dev) 和 [TypeScript](https://www.typescriptlang.org) 写的，用 [Vite](https://vite.dev) 搭建，好让保存到上屏的距离看不见。颜色和留白来自 [Tailwind CSS](https://tailwindcss.com) 和 [shadcn/ui](https://ui.shadcn.com) — 只用 token，不用生的色板。动的东西，界面是 [Motion](https://motion.dev)，天是 [GSAP](https://gsap.com)。两套时钟，按钮不向背景借拍子。",
+      "这是用 [React](https://react.dev) 和 [TypeScript](https://www.typescriptlang.org) 写的，用 [Vite](https://vite.dev) 搭建，好让保存到上屏的距离看不见。颜色和留白来自 [Tailwind CSS](https://tailwindcss.com) 和 [shadcn/ui](https://ui.shadcn.com) — 只用 token，不用生的色板。界面里动的东西是 [Motion](https://motion.dev)，项目详情页的标题由 [GSAP](https://gsap.com) 折叠。背景是 WebGL 着色器，大多基于 [three.js](https://threejs.org)。",
     faces:
-      "字体是阅读用的 [Geist](https://vercel.com/font)，名字用的加宽 [Mona Sans](https://github.com/mona-sans)，代码用的 [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono)，这一页的墨是 [Shippori Mincho B1](https://fonts.google.com/specimen/Shippori+Mincho+B1)。日文和韩文分别是 [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) 和 [Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR)。住在 [Vercel](https://vercel.com)；源码在 [GitHub](https://github.com/lyfe691/sola)。",
+      "字体是阅读用的 [Geist](https://vercel.com/font)，名字用的加宽 [Mona Sans](https://github.com/github/mona-sans)，代码用的 [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono)，这一页的墨是 [Shippori Mincho B1](https://fonts.google.com/specimen/Shippori+Mincho+B1)。日文和韩文在 Apple 设备上用系统自带的字体，其他地方分别是 [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) 和 [Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR)。住在 [Vercel](https://vercel.com)；源码在 [GitHub](https://github.com/lyfe691/sola)。",
     close: "于苏黎世手工排版。感谢到访。",
     back: "返回",
   },
@@ -540,7 +549,7 @@ export const zh = {
   about: {
     title: "关于",
     intro:
-      "我是 Yanis Sebastian Zürcher，18 岁，住在苏黎世的软件开发者。在 [WISS](https://www.wiss.ch) 学了两年计算机科学。作为同一课程的一部分，我现在在 [nadlo](https://nadlo.ch) 实习，做到 2027 年 7 月。",
+      "我是 Yanis Sebastian Zürcher，{age} 岁，住在苏黎世的软件开发者。在 [WISS](https://www.wiss.ch) 学了两年计算机科学。作为同一课程的一部分，我现在在 [nadlo](https://nadlo.ch) 实习，做到 2027 年 7 月。",
     hobbies:
       "我做全栈，但喜欢的是 UI 和设计。喜欢琢磨东西该长什么样、用起来该是什么感觉——工作里我真正想花时间的就是这块。",
     philosophy: {
@@ -637,13 +646,15 @@ export const zh = {
     description: "有问题或想一起合作？随时联系我！",
     formTitle: "发送消息",
     reachOut: "或直接联系我",
+    formNote:
+      "通过 [Formspree](https://formspree.io) 发送 · [隐私政策](/privacy)",
     expectations: {
       title: "您可以期待",
       items: [
         "一两天内回复",
         "就您的想法进行清晰、无压力的交流",
         "关于范围、时间和契合度的坦诚意见",
-        "您的信息将保密 — 只会直接回复",
+        "您的信息只用于回复",
       ],
     },
     nameLabel: "姓名",

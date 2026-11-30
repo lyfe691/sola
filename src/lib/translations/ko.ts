@@ -15,7 +15,7 @@ export const ko = {
     },
     about: {
       description:
-        "빠르고 깨끗하며 최소한의 소프트웨어를 구축하는 데 사용하는 배경, 가치 및 도구에 대해 자세히 알아보세요.",
+        "Yanis Sebastian Zürcher — {age}세, 취리히. 풀스택 개발자. 경력, GitHub 활동, 일하는 방식.",
     },
     projects: {
       description:
@@ -27,7 +27,7 @@ export const ko = {
     },
     experience: {
       description:
-        "책임, 성과 및 기술을 강조하는 교육 및 역할의 타임라인입니다.",
+        "nadlo와 Gesundheitswelt Zollikerberg에서의 인턴십, 프리랜서 웹사이트 작업, 그리고 2027년 애플리케이션 개발 EFZ로 마무리되는 WISS 과정입니다.",
     },
     contact: {
       description: "프로젝트, 협업 또는 기회에 대해 문의하세요.",
@@ -38,7 +38,7 @@ export const ko = {
     },
     privacy: {
       description:
-        "호스팅, 분석, 프로세서 및 귀하의 권리를 다루는 sola.ysz.life의 개인정보 보호 세부정보입니다.",
+        "sola.ysz.life가 처리하는 정보와 그 정보를 받는 곳: 호스팅, 분석, 문의 양식, 제3자 요청, 브라우저 저장소, 그리고 귀하의 권리.",
     },
     notFound: {
       description: "요청한 리소스를 찾을 수 없습니다.",
@@ -54,7 +54,7 @@ export const ko = {
     title: "인증",
     subtitle:
       "수료한 과정과 합격한 시험입니다. 인증서를 열면 전체 내용을 볼 수 있습니다.",
-    certificateAlt: "{issuer}의 {title} 인증서",
+    certificateAlt: "{title}, {issuer} 발급",
     empty: "아직 공개된 인증이 없습니다.",
     verify: "확인",
     expired: "만료됨",
@@ -147,11 +147,7 @@ export const ko = {
     visitSite: "사이트 방문",
     sourceCode: "소스 코드",
     sourcePrivate: "소스 코드는 비공개입니다.",
-    sourcePrivateClient:
-      "클라이언트를 위해 제작한 프로젝트라 소스 코드는 비공개입니다.",
     linkPrivate: "라이브 앱은 비공개입니다.",
-    linkPrivateClient:
-      "클라이언트 회사 내부에서 사용되기 때문에 라이브 앱은 비공개입니다.",
     demo: "Demo",
     moreProjects: "더 많은 프로젝트",
     onThisPage: "목차",
@@ -203,7 +199,7 @@ export const ko = {
   },
   index: {
     greeting: "안녕하세요, 저는 ",
-    description1: "스위스 취리히에 거주하는 18세 소프트웨어 개발자입니다.",
+    description1: "스위스 취리히에 거주하는 {age}세 소프트웨어 개발자입니다.",
     description2:
       "저는 확장 가능하고 빠르며 신중하게 설계된 시스템을 구축합니다.",
     description3: "인프라, ID, 인터페이스 전반에 걸쳐 작업합니다.",
@@ -216,7 +212,8 @@ export const ko = {
   },
   experience: {
     title: "경력",
-    subtitle: "나의 기술 전문성을 형성한 나의 직업적 여정과 교육 경험.",
+    subtitle:
+      "두 번의 인턴십, 틈틈이 만든 프리랜서 웹사이트, 그리고 그 인턴십이 속한 4년제 WISS 과정입니다.",
     sections: {
       work: "경력",
       education: "교육",
@@ -237,12 +234,12 @@ export const ko = {
       company: "nadlo",
       location: "바덴, 스위스",
       description:
-        "전체 스택에 걸쳐 프로덕션 웹 애플리케이션을 구축합니다. 타입 안정성, 성능 및 빠른 출시에 중점을 두고 이를 지원하는 API 및 데이터 모델과 함께 응답성이 뛰어나고 접근 가능한 인터페이스를 설계합니다.",
+        "nadlo는 바덴에 있는 웹 에이전시입니다. 이곳에서 nadlo의 자체 제품과 클라이언트 프로젝트를 만듭니다. 이 인턴십은 WISS 과정의 실무 부분이며 2027년 7월까지 이어집니다.",
       achievements: [
-        "Tailwind CSS로 스타일이 지정된 Next.js, React 및 TypeScript를 사용하여 엔드투엔드 풀 스택 기능을 개발했습니다.",
-        "Supabase(Postgres, 인증 및 스토리지)가 지원하는 NestJS를 사용하여 백엔드 서비스와 REST API를 설계하고 구축했습니다.",
-        "Docker로 서비스를 컨테이너화하고 GitHub Actions로 파이프라인 빌드, 테스트, 배포를 자동화했습니다.",
-        "유지 관리가 가능하고 형식이 잘 지정되었으며 성능이 뛰어난 코드에 중점을 두고 개념부터 배포까지 기능을 책임집니다.",
+        "nadlo의 자체 제품인 Ura를 설계하고 만들었습니다. React, Capacitor, MapLibre로 작성한 iPhone·Android용 스노모빌 내비게이션 앱과, 앱을 소개하는 Next.js 웹사이트입니다.",
+        "한 배송 회사를 위해 배송 차량의 실시간 지도인 Fleetmap을 Next.js, Supabase, MapLibre로 만들었습니다.",
+        "클라이언트의 모바일 앱을 위한 게임 서버를 Nakama 위에 Docker와 GitHub Actions로 구축했습니다.",
+        "지금은 nadlo의 크리스마스 캠페인을 위한 브라우저 게임을 Next.js, Three.js, Supabase로 만들고 있습니다.",
       ],
     },
     freelance: {
@@ -250,46 +247,44 @@ export const ko = {
       company: "자영업자",
       location: "취리히, 스위스",
       description:
-        "깔끔한 UX, 성능, 유지 관리 가능한 코드에 중점을 두고 랜딩 페이지부터 풀 스택 기능까지 클라이언트를 위한 최신 웹 솔루션을 제공합니다.",
+        "본업 외에 제가 만드는 웹사이트입니다. Next.js와 CMS로 만들어 운영자가 콘텐츠를 직접 편집합니다.",
       achievements: [
-        "React, Next.js, TypeScript, Tailwind CSS를 사용하여 프로젝트를 구축하고 출시했습니다.",
-        "Spring Boot 및 Java를 사용하여 백엔드 기능을 구현했습니다. Git으로 버전화하고 자동화했습니다.",
+        "perspectas.ch: 취리히 근교에 있는 컨설팅·채용 회사의 웹사이트로, Next.js와 Sanity로 만들었습니다. 두 파트너가 모든 글과 이미지를 직접 편집합니다.",
+        "worklifesparring.ch: perspectas.ch와 같은 코드베이스로 만든 두 번째 사이트입니다.",
+        "Montu: 스위스 산악 투어를 기록하는 사이트로, 클라이언트를 위해 만들었습니다. GPX 파일을 올리면 Mapbox 지형도 위에 경로와 고도 프로필이 그려집니다.",
       ],
     },
     gz: {
       role: "IAM 개발자",
       company: "Gesundheitswelt Zollikerberg",
-      location: "촐리콘, 스위스",
+      location: "촐리커베르크, 스위스",
       description:
-        "IAM 엔지니어링 인턴으로서 저는 ID 및 액세스 관리 프로세스 자동화에 중점을 두고 IT 인프라의 유지 관리 및 최적화에 기여하고 있습니다. 이 회사는 Zollikon 주민들에게 의료 서비스를 제공합니다.",
+        "WISS 과정의 첫 번째 인턴십으로, ID 및 액세스 관리 업무를 했습니다.",
       achievements: [
-        "PowerShell 및 Python을 사용하여 IAM(ID 및 액세스 관리) 워크플로 자동화를 지원합니다.",
-        "내부 IT 인프라 개선 구현에 참여했습니다.",
-        "Active Directory 유지 관리 및 사용자 프로비저닝 작업에 기여했습니다.",
+        "PowerShell과 Python으로 ID 및 액세스 관리 워크플로를 자동화했습니다.",
+        "Active Directory를 유지 관리하고 사용자 계정을 프로비저닝했습니다.",
+        "IT 인프라 개선 작업에 참여했습니다.",
+        "Power Apps 캔버스 앱 생성 및 관리로 Microsoft Applied Skills 자격을 취득했습니다(2025년 10월).",
       ],
     },
     wiss: {
-      role: "학생 - 컴퓨터 공학",
+      role: "Informatiker EFZ (애플리케이션 개발)",
       company: "WISS",
       location: "취리히, 스위스",
       description:
-        "저는 현재 컴퓨터 과학 학교인 WISS에 재학 중이며 종합적인 컴퓨터 과학 교육을 받고 있습니다. 제가 공부하는 분야는 프로그래밍, 시스템 분석, 데이터베이스 관리, 소프트웨어 개발, 프로젝트 관리 등 광범위한 테마입니다. 이 경험은 저에게 컴퓨터 과학 분야에서 광범위하고 탄탄한 기반을 제공하고 소프트웨어 엔지니어링 분야의 미래를 준비할 수 있게 해주었습니다.",
+        "2027년 여름 애플리케이션 개발 EFZ로 마무리되는 4년 과정입니다. 처음 2년은 2023년 8월부터 2025년 7월까지 전일제 학교 수업이었습니다. 나머지 2년은 인턴십으로, 먼저 Gesundheitswelt Zollikerberg에서 했고 지금은 nadlo에서 하고 있습니다.",
       achievements: [
-        "최신 기술을 사용하여 풀스택 웹 애플리케이션 개발",
-        "애자일 방법론을 사용하여 팀 프로젝트에 협력했습니다.",
+        "ChatApp: 채팅방이 있는 실시간 채팅으로, 학교 모듈 과제로 Spring Boot, MongoDB, WebSocket을 써서 만들었습니다.",
+        "MediaWiki, Nextcloud, Gogs를 나란히 실행하는 Docker Compose 구성으로, 같은 반 친구와 함께 만들고 문서화했습니다.",
+        "WISS Forum: React와 TypeScript 프런트엔드, Spring Boot와 MongoDB 백엔드로 이루어진 포럼으로, 학교 모듈 과제로 만들었습니다.",
       ],
     },
     sek: {
       role: "Sek A",
       company: "Lachenzelg",
       location: "취리히, 스위스",
-      description:
-        "기술 여정을 위한 기본 지식을 수집했습니다. 최종 프로젝트로 언리얼 엔진 환경을 만들었습니다.",
-      achievements: [
-        "Unreal Engine을 사용하여 몰입형 3D 환경 구축",
-        "강력한 문제 해결 및 분석 기술 개발",
-        "MINT 중심 프로젝트 및 활동 참여",
-      ],
+      description: "취리히에서 Sek A 과정으로 다닌 3년간의 중등학교입니다.",
+      achievements: ["최종 프로젝트로 Unreal Engine 환경을 만들었습니다."],
     },
   },
   projects: {
@@ -303,11 +298,22 @@ export const ko = {
       oldest: "오래된순",
       name: "이름(A~Z)",
     },
-    kind: {
+    origin: {
       label: "프로젝트 유형",
       all: "전체",
       personal: "개인",
-      commercial: "상업",
+      work: "업무",
+    },
+    personalProject: "개인 프로젝트",
+    role: {
+      nadlo: {
+        label: "nadlo에서 제작",
+        sourcePrivate: "nadlo에서 제작한 프로젝트라 소스 코드는 비공개입니다.",
+      },
+      freelance: {
+        label: "프리랜서 프로젝트",
+        sourcePrivate: "프리랜서 프로젝트라 소스 코드는 비공개입니다.",
+      },
     },
     empty: "아직 항목이 없습니다",
     emptyDescription: "이 유형의 프로젝트는 준비되는 대로 여기에 표시됩니다.",
@@ -317,7 +323,7 @@ export const ko = {
         title: "웹사이트 코드 추출기",
         tagline: "어떤 웹사이트의 코드든 ZIP 하나로",
         description:
-          "[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm)는 웹사이트의 HTML, CSS, JavaScript, 이미지를 폴더 구조 그대로 ZIP 파일 하나로 내려받는 Chrome·Edge 확장 프로그램입니다. 클릭 한 번이면 되고 설정은 필요 없습니다. Chrome 웹 스토어 사용자 약 6,000명이 쓰고 있으며, 정적 사이트에서 가장 잘 동작합니다.",
+          "[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm)는 웹사이트의 HTML, CSS, JavaScript, 이미지를 폴더 구조 그대로 ZIP 파일 하나로 내려받는 Chrome·Edge 확장 프로그램입니다. 클릭 한 번이면 되고 설정은 필요 없습니다. Chrome 웹 스토어 사용자 약 7,000명이 쓰고 있으며, 정적 사이트에서 가장 잘 동작합니다.",
         overview:
           "Website Code Extractor는 페이지가 어떻게 만들어졌는지 공부하려고 저장하는, 버튼 하나짜리 Chrome·Edge 확장 프로그램입니다. 내려받은 ZIP은 폴더에서 바로 열립니다. HTML이 참조하는 스타일시트, 스크립트, 이미지가 그 옆에 저장되고 새 경로로 링크되기 때문입니다.",
       },
@@ -367,9 +373,9 @@ export const ko = {
       },
       otw: {
         title: "OverTheWire 가이드",
-        tagline: "Bandit, 레벨별 공략",
+        tagline: "Bandit, 레벨 0부터 14까지",
         description:
-          "[OverTheWire의 Bandit](https://overthewire.org/wargames/bandit/) 워게임을 레벨별로 풀어 가는 가이드입니다. 각 레벨에 필요한 Linux 명령어에 대한 짧은 소개도 담았습니다.",
+          "[OverTheWire의 Bandit](https://overthewire.org/wargames/bandit/) 워게임의 처음 열다섯 레벨, 0부터 14까지를 풀어 가는 가이드입니다. 레벨마다 과제와 풀이를 명령어와 그 출력으로 보여 주고, 개요에서는 각 레벨이 무엇을 다루는지 한 줄로 알려 줍니다.",
       },
       sola: {
         title: "Sola",
@@ -385,7 +391,7 @@ export const ko = {
         description:
           "[Kinoa](https://kinoa.to)는 영화와 시리즈를 위한 무료 스트리밍 사이트입니다. 작품을 열면 같은 페이지에서 바로 재생할 수 있고 계정도 필요 없습니다. 계정을 만들면 공개 @핸들 프로필, 관심 목록, 피드, 메시지, 그리고 호스트의 재생에 맞춰 함께 보는 Watch Together 방을 쓸 수 있습니다. 작품 정보는 TMDB에서 가져오고, 영상은 외부 호스터의 임베드 플레이어에서 재생됩니다.",
         overview:
-          "Kinoa는 영화와 시리즈를 무료로 볼 수 있는 사이트로, 플레이어를 중심으로 프로필, 피드, 댓글, 메시지, Watch Together 방 같은 소셜 기능이 붙어 있습니다. 2025년 11월부터 제가 Supabase 기반의 Next.js 앱으로 만들어 왔고, 한 달에 약 30,000명이 이용합니다.",
+          "Kinoa는 영화와 시리즈를 무료로 볼 수 있는 사이트로, 플레이어를 중심으로 프로필, 피드, 댓글, 메시지, Watch Together 방 같은 소셜 기능이 붙어 있습니다. 2025년 11월부터 제가 Supabase 기반의 Next.js 앱으로 만들어 왔고, 한 달에 약 40,000명이 이용합니다.",
       },
       self: {
         title: "Self",
@@ -437,11 +443,11 @@ export const ko = {
       },
       ura: {
         title: "Ura",
-        tagline: "오프라인에서도 쓰는 라플란드 스노모빌 내비",
+        tagline: "오프라인에서도 쓰는 핀란드 스노모빌 내비",
         description:
-          "Ura는 핀란드 라플란드를 위한 스노모빌 내비게이션으로, iOS와 Android를 지원합니다. 약 2,900개의 경로와 주유소, 카페, 산장 등 약 3,500곳을 휴대폰에 담아 두기 때문에 신호가 없는 곳에서도 작동합니다. 지금 경로 위에 있는지, 벗어났다면 가장 가까운 경로가 얼마나 떨어져 있는지 알려 줍니다.",
+          "Ura는 핀란드를 위한 스노모빌 내비게이션으로, iOS와 Android를 지원합니다. 약 2,900개의 경로와 주유소, 카페, 산장 등 약 3,500곳을 휴대폰에 담아 두기 때문에 신호가 없는 곳에서도 작동합니다. 지금 경로 위에 있는지, 벗어났다면 가장 가까운 경로가 얼마나 떨어져 있는지 알려 줍니다.",
         overview:
-          "저는 클라이언트를 위해 Ura를 디자인하고 만들었습니다. iPhone과 Android용 라이더 앱, 그리고 앱을 소개하는 웹사이트 ura-app.com입니다. 앱은 React와 TypeScript로 작성했고 Capacitor를 통해 iPhone과 Android 양쪽에서 실행되며, 지도는 MapLibre로 그립니다.",
+          "저는 nadlo에서 Ura를 설계하고 만들었습니다. iPhone과 Android용 라이더 앱, 그리고 앱을 소개하는 웹사이트 ura-app.com입니다. 앱은 React와 TypeScript로 작성했고 Capacitor를 통해 iPhone과 Android 양쪽에서 실행되며, 지도는 MapLibre로 그립니다.",
       },
       montu: {
         title: "Montu",
@@ -449,7 +455,7 @@ export const ko = {
         description:
           "[Montu](https://montu.ch)는 독일어로 쓰인 산행 기록 사이트로, 직접 투어를 쓰고 사진을 찍는 클라이언트를 위해 만들었습니다. GPX 파일을 올리면 페이지가 지형도 위에 경로와 고도 프로필을 그려 줍니다. 투어와 사진, 그 밖의 모든 문구를 CMS에서 편집하므로 새 투어를 올릴 때 개발자가 필요 없습니다.",
         overview:
-          "Montu는 여름 횡단 산행부터 스키와 스플릿보드 투어까지 스위스 산악 투어를 독일어로 기록한 사이트로, 제가 만들어 준 친구가 직접 글을 쓰고 사진을 찍었습니다. 각 투어 페이지는 그가 쓴 하루의 기록이고, 그대로 따라가 보려는 사람을 위해 경로와 수치, 가는 길과 돌아오는 길이 함께 실려 있습니다.",
+          "Montu는 여름 횡단 산행부터 스키와 스플릿보드 투어까지 스위스 산악 투어를 독일어로 기록한 사이트입니다. 클라이언트가 직접 투어를 쓰고 사진을 찍습니다. 각 투어 페이지는 그가 쓴 하루의 기록이고, 그대로 따라가 보려는 사람을 위해 경로와 수치, 가는 길과 돌아오는 길이 함께 실려 있습니다.",
       },
       qr: {
         title: "QR",
@@ -468,12 +474,12 @@ export const ko = {
           "Vault는 한 대의 컴퓨터에서 돌아가는 OpenID Connect 샌드박스로, Keycloak과 그 데이터베이스가 Docker에서 실행됩니다. realm부터 데모 사용자까지 Keycloak에 필요한 모든 것이 Terraform으로 작성되어 있어서, terraform apply 한 번으로 ID 구성 전체를 처음부터 다시 만들 수 있습니다.",
       },
       fleetmap: {
-        title: "fleetmap",
+        title: "Fleetmap",
         tagline: "차량 GPS를 사무실 화면으로 실시간 전송",
         description:
-          "fleetmap은 배송 차량의 실시간 지도입니다. 각 차량의 휴대폰이 위치를 보내면 사무실 화면에 모든 차량의 움직임이 정류지, ETA, 지연과 함께 표시됩니다. 최근 30일 동안의 운행은 기록된 경로로 다시 재생할 수 있습니다. Next.js, Supabase, MapLibre로 만들었습니다.",
+          "Fleetmap은 배송 차량의 실시간 지도입니다. 각 차량의 휴대폰이 위치를 보내면 사무실 화면에 모든 차량의 움직임이 정류지, ETA, 지연과 함께 표시됩니다. 최근 30일 동안의 운행은 기록된 경로로 다시 재생할 수 있습니다. Next.js, Supabase, MapLibre로 만들었습니다.",
         overview:
-          "저는 스위스의 한 배송 회사를 위해, 사무실 벽에 계속 띄워 두는 화면으로 fleetmap을 만들었습니다. Supabase 위에서 동작하는 Next.js 앱이며, 지도는 MapLibre로 그리고 도로 경로와 도착 시각은 OSRM이 계산합니다.",
+          "저는 nadlo에서 스위스의 한 배송 회사를 위해, 사무실 벽에 걸어 둘 화면으로 Fleetmap을 만들었습니다. Supabase 위에서 동작하는 Next.js 앱이며, 지도는 MapLibre로 그리고 도로 경로와 도착 시각은 OSRM이 계산합니다.",
       },
     },
   },
@@ -508,9 +514,9 @@ export const ko = {
     title: "이 웹사이트는 어떻게 만들어졌나요",
     lede: "오래된 책에서는 마지막 페이지에 그 물건이 어떻게 만들어졌는지 알려줍니다. 이것이 바로 그 페이지입니다.",
     built:
-      "[React](https://react.dev)와 [TypeScript](https://www.typescriptlang.org)로 만든 앱이고, 저장에서 화면까지의 거리가 보이지 않게 [Vite](https://vite.dev)로 짓습니다. 색과 여백은 [Tailwind CSS](https://tailwindcss.com)와 [shadcn/ui](https://ui.shadcn.com) — 토큰만, 날것의 팔레트는 쓰지 않습니다. 움직이는 것은 인터페이스가 [Motion](https://motion.dev), 하늘이 [GSAP](https://gsap.com). 시계는 둘입니다. 버튼이 배경의 박자를 빌려 쓰지 않게.",
+      "[React](https://react.dev)와 [TypeScript](https://www.typescriptlang.org)로 만든 앱이고, 저장에서 화면까지의 거리가 보이지 않게 [Vite](https://vite.dev)로 짓습니다. 색과 여백은 [Tailwind CSS](https://tailwindcss.com)와 [shadcn/ui](https://ui.shadcn.com) — 토큰만, 날것의 팔레트는 쓰지 않습니다. 인터페이스에서 움직이는 것은 [Motion](https://motion.dev)이고, [GSAP](https://gsap.com)은 프로젝트 상세 페이지의 제목을 접습니다. 배경은 WebGL 셰이더이고, 대부분 [three.js](https://threejs.org) 위에서 돌아갑니다.",
     faces:
-      "글자는 본문에 [Geist](https://vercel.com/font), 이름에 너비를 넓힌 [Mona Sans](https://github.com/mona-sans), 코드에 [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), 그리고 이런 먹색에 [Shippori Mincho B1](https://fonts.google.com/specimen/Shippori+Mincho+B1). 한국어는 [Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR), 일본어는 [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP)로 짭니다. [Vercel](https://vercel.com)에 살고, 원본은 [GitHub](https://github.com/lyfe691/sola)에 있습니다.",
+      "글자는 본문에 [Geist](https://vercel.com/font), 이름에 너비를 넓힌 [Mona Sans](https://github.com/github/mona-sans), 코드에 [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), 그리고 이런 먹색에 [Shippori Mincho B1](https://fonts.google.com/specimen/Shippori+Mincho+B1). 한국어와 일본어는 Apple 기기에서는 기기에 들어 있는 글꼴로, 그 밖의 모든 곳에서는 [Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR)과 [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP)로 짭니다. [Vercel](https://vercel.com)에 살고, 원본은 [GitHub](https://github.com/lyfe691/sola)에 있습니다.",
     close: "취리히에서 손으로 짰습니다. 들러주셔서 감사합니다.",
     back: "돌아가기",
   },
@@ -549,7 +555,7 @@ export const ko = {
   about: {
     title: "소개",
     intro:
-      "저는 Yanis Sebastian Zürcher, 18살, 취리히에 사는 소프트웨어 개발자입니다. [WISS](https://www.wiss.ch)에서 컴퓨터 과학을 2년 공부했습니다. 그 과정의 일환으로 [nadlo](https://nadlo.ch)에서 인턴십 중이고, 2027년 7월까지입니다.",
+      "저는 Yanis Sebastian Zürcher, {age}살, 취리히에 사는 소프트웨어 개발자입니다. [WISS](https://www.wiss.ch)에서 컴퓨터 과학을 2년 공부했습니다. 그 과정의 일환으로 [nadlo](https://nadlo.ch)에서 인턴십 중이고, 2027년 7월까지입니다.",
     hobbies:
       "풀스택으로 일합니다. 하지만 즐거운 건 UI와 디자인입니다. 어떻게 보여야 하고 어떻게 쓰여야 하는지를 정하는 게 좋고, 일에서 진짜 시간을 쓰고 싶은 부분이 거기입니다.",
     philosophy: {
@@ -648,13 +654,15 @@ export const ko = {
     description: "질문이 있거나 함께 일하고 싶나요? 언제든지 문의하세요!",
     formTitle: "메시지 보내기",
     reachOut: "아니면 저한테 직접 연락주세요",
+    formNote:
+      "[Formspree](https://formspree.io)로 전송 · [개인 정보 보호 정책](/privacy)",
     expectations: {
       title: "무엇을 기대해야 할까요?",
       items: [
         "하루 이틀 안에 답변이 옵니다",
         "아이디어에 대한 명확하고 부담 없는 대화",
         "범위, 일정, 적합성에 대한 솔직한 의견",
-        "귀하의 세부 정보는 비공개로 유지됩니다. 직접적인 답변만 가능합니다.",
+        "보내 주신 정보는 답장하는 데에만 사용됩니다",
       ],
     },
     nameLabel: "이름",

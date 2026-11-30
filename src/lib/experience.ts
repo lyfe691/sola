@@ -48,7 +48,11 @@ export interface ExperienceEntry extends ExperienceFact, ExperienceCopy {
   period: string;
 }
 
-export const WORK: ExperienceFact[] = [
+// keeps each key's literal, so WorkKey can only name an entry below
+const entries = <K extends string>(facts: (ExperienceFact & { key: K })[]) =>
+  facts;
+
+export const WORK = entries([
   {
     key: "nadlo",
     companyLink: "https://nadlo.ch",
@@ -61,30 +65,32 @@ export const WORK: ExperienceFact[] = [
       "TypeScript",
       "React",
       "Next.js",
-      "NestJS",
+      "Vite",
       "Tailwind CSS",
       "Supabase",
+      "Capacitor",
+      "MapLibre",
+      "Three.js",
+      "Nakama",
       "Docker",
       "GitHub Actions",
-      "Git",
     ],
   },
   {
     key: "freelance",
     companyLink: "https://sola.ysz.life/services",
     logo: "/experience/freelance.png",
-    start: { year: 2025, month: 7 },
+    start: { year: 2026, month: 1 },
     end: "present",
     locationType: "remote",
     employmentType: "part_time",
     technologies: [
-      "React",
       "Next.js",
+      "React",
       "TypeScript",
       "Tailwind CSS",
-      "Spring Boot",
-      "Java",
-      "Git",
+      "Sanity",
+      "Mapbox",
     ],
   },
   {
@@ -95,17 +101,11 @@ export const WORK: ExperienceFact[] = [
     end: { year: 2026, month: 3 },
     locationType: "hybrid",
     employmentType: "internship",
-    technologies: [
-      "Identity & Access Management (IAM)",
-      "Python",
-      "Powershell",
-      "Git",
-      "Automation",
-      "Active Directory",
-      "Teamwork",
-    ],
+    technologies: ["PowerShell", "Python", "Active Directory", "Power Apps"],
   },
-];
+]);
+
+export type WorkKey = (typeof WORK)[number]["key"];
 
 export const EDUCATION: ExperienceFact[] = [
   {
@@ -117,18 +117,14 @@ export const EDUCATION: ExperienceFact[] = [
     locationType: "onsite",
     employmentType: "full_time",
     technologies: [
-      "React",
-      "TypeScript",
-      "JavaScript",
-      "Project Management",
-      "Teamwork",
       "Java",
       "Spring Boot",
       "MongoDB",
+      "React",
+      "TypeScript",
+      "JavaScript",
       "Docker",
       "Git",
-      "Linux",
-      "Figma",
     ],
   },
   {
@@ -139,7 +135,7 @@ export const EDUCATION: ExperienceFact[] = [
     end: { year: 2023, month: 7 },
     locationType: "onsite",
     employmentType: "full_time",
-    technologies: ["MINT", "English", "German", "French", "Office 365"],
+    technologies: ["Unreal Engine"],
   },
 ];
 
