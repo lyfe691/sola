@@ -89,7 +89,9 @@ function DiffLineRow({
       <td className="w-full -indent-4 pr-4 pl-4 align-top wrap-break-word whitespace-pre-wrap">
         <span
           className={cn(
-            "inline-block w-4 select-none",
+            // an inline-block inherits the cell's hanging indent: without
+            // indent-0 its glyph is drawn a column left, over the line number
+            "inline-block w-4 indent-0 select-none",
             line.type === "add" && "text-muted-foreground",
             line.type === "del" && "text-destructive",
           )}
