@@ -1,15 +1,15 @@
-export const source = "8629e3ed8b3b";
+export const source = "b78dd6397dff";
 
 # Eine Live-Karte einer Lieferflotte, gemacht für den Fernseher im Büro
 
-fleetmap ist der Bildschirm, den ein Lieferunternehmen in der Schweiz auf einem Fernseher in seinem Büro laufen lässt. Jeder Lieferwagen ist auf der Karte und bewegt sich, während er fährt. So sieht jede Person im Raum, wo er gerade ist, wohin er als Nächstes fährt und ob er in Verzug ist. Ich habe fleetmap für das Unternehmen gebaut.
+Fleetmap ist eine Live-Karte einer Lieferflotte, gemacht für einen Fernseher im Büro des Unternehmens. Sie zeigt jeden Lieferwagen auf der Karte und bewegt ihn, während er fährt. So sieht jede Person im Raum, wo er gerade ist, wohin er als Nächstes fährt und ob er in Verzug ist. Ich habe Fleetmap für ein Lieferunternehmen in der Schweiz gebaut, bei nadlo, der Webagentur, bei der ich mein Praktikum mache.
 
 Die Konsole selbst ist intern, deshalb stammt alles auf dieser Seite aus einer Kopie mit Demodaten: drei Lieferwagen auf erfundenen Touren durch Basel, Bern und Zürich.
 
 <ProjectImage
   src="/projects/fleetmap/live.webp"
   video="/projects/fleetmap/live.mp4"
-  alt="Die fleetmap-Konsole: eine Seitenleiste, eine Liste mit drei Lieferwagen und eine Karte der Nordschweiz; ein Tippen auf Van Zürich in der Liste lässt die Karte nach Zürich fliegen, wo die Route des Lieferwagens für den Tag mit nummerierten Halten eingezeichnet ist und der Lieferwagen ihr folgt"
+  alt="Die Fleetmap-Konsole: eine Seitenleiste, eine Liste mit drei Lieferwagen und eine Karte der Nordschweiz; ein Tippen auf Van Zürich in der Liste lässt die Karte nach Zürich fliegen, wo die Route des Lieferwagens für den Tag mit nummerierten Halten eingezeichnet ist und der Lieferwagen ihr folgt"
   caption="Einen Lieferwagen auf der Live-Karte auswählen."
   size="full"
 />
@@ -27,7 +27,7 @@ Jeder Lieferwagen auf der Karte zeigt in seine Fahrtrichtung und gleitet von ein
 
 Die fünf Minuten Spielraum sorgen dafür, dass ein bisschen Verkehr auf der Karte noch keinen Alarm auslöst.
 
-Die Liste neben der Karte hat für jeden Lieferwagen eine Kachel mit der Zeit bis zum nächsten Halt und der Zahl der verbleibenden Halte. Niemand muss etwas eintippen, damit sie aktuell bleibt: Die Telefone der Fahrer senden ihre Positionen, und die Halte jedes Lieferwagens für den Tag kommen automatisch herein.
+Die Liste neben der Karte hat für jeden Lieferwagen eine Kachel mit der Zeit bis zum nächsten Halt und der Zahl der verbleibenden Halte. Damit sie aktuell bleibt, wird nichts eingetippt: Die Konsole holt die Position jedes Lieferwagens vom Telefon seines Fahrers und seine Halte für den Tag aus dem Tourenplanungssystem des Unternehmens.
 
 <ProjectImage
   src="/projects/fleetmap/map.webp"

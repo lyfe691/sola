@@ -1,4 +1,4 @@
-export const source = "56d1b382d4a4";
+export const source = "e467f3abed8a";
 
 # Un sitio de escritura con libro de visitas
 
@@ -14,7 +14,7 @@ export const source = "56d1b382d4a4";
 
 ## Páginas y entradas
 
-Los enlaces están a la izquierda del texto, en cursiva con serifa y en minúsculas, y en una pantalla ancha se quedan en su sitio mientras te desplazas. Al pasar de una página a otra hay un fundido cruzado. En un teléfono, los enlaces pasan a una fila sobre el texto.
+La maquetación y el funcionamiento de las entradas vienen con la plantilla de Shu Ding; las entradas, el libro de visitas y el verso de la página «not found» son míos. Los enlaces están a la izquierda del texto, en cursiva con serifa y en minúsculas, y en una pantalla ancha se quedan en su sitio mientras te desplazas. Al pasar de una página a otra hay un fundido cruzado. En un teléfono, los enlaces pasan a una fila sobre el texto.
 
 Cada entrada es un archivo MDX del repositorio que exporta su título, fecha y descripción. La lista muestra las entradas de la más reciente a la más antigua, con cada título unido a su fecha por una fila de puntos. El código de una entrada lo resalta Shiki en el servidor, así que los colores llegan como HTML ya terminado, y el título de una imagen se convierte en una nota al margen a su lado en una pantalla ancha.
 
@@ -40,7 +40,7 @@ Cualquiera puede firmar el libro de visitas con un nombre opcional y un mensaje 
 
 ## Cómo está hecho
 
-Thoughts es una aplicación de Next.js en Vercel. Las entradas se compilan desde MDX y se renderizan como páginas estáticas en el momento de la compilación. El libro de visitas es una sola tabla de Postgres, que un único route handler lee y escribe mediante `@vercel/postgres`.
+Thoughts es una aplicación de Next.js en Vercel. Las entradas se compilan desde MDX y se renderizan como páginas estáticas en el momento de la compilación. El libro de visitas es una sola tabla de Postgres, que dos route handlers leen y escriben mediante `@vercel/postgres`, uno para los visitantes y otro para la página de administración.
 
 ### Firmar el libro de visitas
 

@@ -1,8 +1,8 @@
-export const source = "c3f81bfa87ad";
+export const source = "621ca7316540";
 
 # Eine Browser-Erweiterung, die eine Seite samt ihren Dateien als ZIP speichert
 
-[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) ist eine Erweiterung für Chrome und Edge, die die Seite im aktuellen Tab als eine ZIP-Datei herunterlädt. Das Archiv enthält das HTML und jedes Stylesheet, jedes Skript und jedes Bild, auf die das HTML verweist, in Ordnern, die die Server spiegeln, von denen sie stammen, und die Links im HTML sind so umgeschrieben, dass sie auf die gespeicherten Kopien zeigen. Ich habe die Erweiterung im August 2024 gebaut, um zu studieren, wie andere Websites aufgebaut sind, und laut Chrome Web Store wird sie heute von rund 6000 Personen genutzt.
+[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) ist eine Erweiterung für Chrome und Edge, die die Seite im aktuellen Tab als eine ZIP-Datei herunterlädt. Das Archiv enthält das HTML und jedes Stylesheet, jedes Skript und jedes Bild, auf die das HTML verweist, in Ordnern, die die Server spiegeln, von denen sie stammen, und die Links im HTML sind so umgeschrieben, dass sie auf die gespeicherten Kopien zeigen. Ich habe die Erweiterung im August 2024 gebaut, um zu studieren, wie andere Websites aufgebaut sind, und laut Chrome Web Store wird sie heute von rund 7000 Personen genutzt.
 
 <BrowserWindow
   url="htmx.org"
@@ -14,18 +14,18 @@ export const source = "c3f81bfa87ad";
 
 ## Eine Seite speichern
 
-Das Popup hat eine einzige Schaltfläche. Ein Klick darauf liest die Seite im aktiven Tab, holt jede Datei, auf die die Seite verweist, und packt alles in eine ZIP-Datei, die nach der Website benannt ist, hier `htmx.org.zip`; danach fragt Chrome, wo sie gespeichert werden soll. Bei htmx.org dauerte es weniger als eine Sekunde, das Archiv zu bauen.
+Das Popup hat eine einzige Schaltfläche. Ein Klick darauf liest die Seite im aktiven Tab, holt jede Datei, auf die die Seite verweist, und packt alles in eine ZIP-Datei, die nach der Website benannt ist, mit Bindestrichen statt Punkten, hier `htmx-org.zip`; danach fragt Chrome, wo sie gespeichert werden soll. Bei htmx.org dauerte es weniger als eine Sekunde, das Archiv zu bauen.
 
 Seiten, auf denen sich kein Skript ausführen lässt, etwa `chrome://`-Seiten und `edge://`-Seiten, `about:`-Seiten und die Seiten anderer Erweiterungen, zeigen stattdessen im Popup einen Fehler.
 
 ## Was das Archiv enthält
 
-Die ZIP-Datei öffnet sich zu einem Ordner, der nach der Website benannt ist, mit `index.html` zuoberst. Jede andere Datei liegt unter einem Ordner, der nach ihrem Server benannt ist, gefolgt vom eigenen Pfad dieses Servers. Stylesheet, Skripte und Bilder von htmx.org landen unter `htmx.org/htmx.org/`, das Skript für den GitHub-Star-Button unter `buttons.github.io/`, sodass die Dateien zweier Server mit gleichem Namen nicht kollidieren können. Die Kopie von htmx.org umfasste 53 Dateien und 2.4 MB, und der Atom-Feed der Website war eine davon: Die Seite verlinkt ihn über ein `<link>`-Tag, das die Erweiterung wie ein Stylesheet einsammelt.
+Die ZIP-Datei öffnet sich zu einem Ordner mit demselben Namen, mit `index.html` zuoberst. Jede andere Datei liegt unter einem Ordner, der nach ihrem Server benannt ist, wieder mit Bindestrichen statt Punkten, gefolgt vom eigenen Pfad dieses Servers. Stylesheet, Skripte und Bilder von htmx.org landen unter `htmx-org/htmx-org/`, das Skript für den GitHub-Star-Button unter `buttons-github-io/`, sodass die Dateien zweier Server mit gleichem Namen nicht kollidieren können. Die Bindestriche sind wegen macOS da: Der Finder stellt einen Ordner, dessen Name auf `.app` endet, wie es bei einer Website auf `vercel.app` der Fall wäre, als Programm dar und verbirgt, was darin liegt. Die Kopie von htmx.org umfasste 53 Dateien und 2.4 MB, und der Atom-Feed der Website war eine davon: Die Seite verlinkt ihn über ein `<link>`-Tag, das die Erweiterung wie ein Stylesheet einsammelt.
 
 <ProjectImage
   src="/projects/code-extractor/zip-contents.webp"
   alt="Der Inhalt von htmx.org.zip, 53 Dateien und 2.4 MB: ein Ordner htmx.org mit index.html, ein Ordner buttons.github.io mit buttons.js und ein zweiter Ordner htmx.org mit atom.xml, favicon.svg, css/site.css, 44 Bildern und vier Skripten"
-  caption="Was die ZIP-Datei für htmx.org enthält."
+  caption="Was die ZIP-Datei für htmx.org enthält, aus der Zeit vor Version 1.4, als die Namen ihre Punkte noch behielten."
   size="full"
 />
 
@@ -73,7 +73,7 @@ Zurück im Popup macht `DOMParser` aus dem HTML ein Dokument, das inaktiv bleibt
                   url = new URL(url, baseUrl).href;
               }
               const urlObject = new URL(url);
-              let path = urlObject.hostname + urlObject.pathname;
+              let path = toFolderName(urlObject.hostname) + urlObject.pathname;
               path = path.startsWith('/') ? path.slice(1) : path;
               path = path.replace(/\\/\\//g, '/');
               resources.push({ url, path });
@@ -87,25 +87,25 @@ Zurück im Popup macht `DOMParser` aus dem HTML ein Dokument, das inaktiv bleibt
   highlight="16,19,22-23"
 />
 
-Jeder Verweis wird zuerst gegen die Adresse des Tabs aufgelöst, sodass jede Schreibweise zu einer vollständigen URL wird. Hostname und Pfad dieser URL erfüllen dann zwei Aufgaben: Sie sind der Pfad der Datei im Archiv, und sie ersetzen den Wert des Attributs im HTML. Für eine Seite unter `https://example.com/blog/post.html`:
+Jeder Verweis wird zuerst gegen die Adresse des Tabs aufgelöst, sodass jede Schreibweise zu einer vollständigen URL wird. Der Hostname, dessen Punkte `toFolderName` zu Bindestrichen macht, und der Pfad dieser URL erfüllen dann zwei Aufgaben: Sie sind der Pfad der Datei im Archiv, und sie ersetzen den Wert des Attributs im HTML. Für eine Seite unter `https://example.com/blog/post.html`:
 
 | Auf der Seite geschrieben  | Aufgelöst zu                       | Gespeichert und verlinkt als |
 | -------------------------- | ---------------------------------- | ---------------------------- |
-| `/css/site.css`            | `https://example.com/css/site.css` | `example.com/css/site.css`   |
-| `../img/logo.png`          | `https://example.com/img/logo.png` | `example.com/img/logo.png`   |
-| `//cdn.example.com/lib.js` | `https://cdn.example.com/lib.js`   | `cdn.example.com/lib.js`     |
-| `/app.js?v=3`              | `https://example.com/app.js?v=3`   | `example.com/app.js`         |
+| `/css/site.css`            | `https://example.com/css/site.css` | `example-com/css/site.css`   |
+| `../img/logo.png`          | `https://example.com/img/logo.png` | `example-com/img/logo.png`   |
+| `//cdn.example.com/lib.js` | `https://cdn.example.com/lib.js`   | `cdn-example-com/lib.js`     |
+| `/app.js?v=3`              | `https://example.com/app.js?v=3`   | `example-com/app.js`         |
 
 Das gespeicherte `index.html` liegt zuoberst im Ordner der Website, sodass der neue relative Pfad zur gespeicherten Datei führt. Query-Strings fallen dabei weg, denn ein `?v=3` zum Umgehen des Caches gehört nicht zu einem Dateinamen.
 
-Zwei Tags von htmx.org, zuerst so, wie der Server sie geschickt hat, dann so, wie sie im gespeicherten `index.html` stehen, wo `XMLSerializer` sie im XHTML-Stil zurückschreibt:
+Zwei Tags von htmx.org, zuerst so, wie der Server sie geschickt hat, dann so, wie sie im gespeicherten `index.html` stehen. Das Dokument wird mit `outerHTML` zurückgeschrieben, die Tags bleiben also HTML, und ein Attribut ohne Wert bekommt einen leeren:
 
 ```text
 <link rel="stylesheet" href="/css/site.css">
 <script async defer src="https://buttons.github.io/buttons.js"></script>
 
-<link rel="stylesheet" href="htmx.org/css/site.css" />
-<script async="" defer="" src="buttons.github.io/buttons.js"></script>
+<link rel="stylesheet" href="htmx-org/css/site.css">
+<script async="" defer="" src="buttons-github-io/buttons.js"></script>
 ```
 
 ### Dateien von anderen Servern holen

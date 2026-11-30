@@ -1,4 +1,4 @@
-export const source = "56d1b382d4a4";
+export const source = "e467f3abed8a";
 
 # Eine Schreibseite mit Gästebuch
 
@@ -14,7 +14,7 @@ Auf [Thoughts](https://thoughts.ysz.life) schreibe ich das auf, was auf keine Pr
 
 ## Seiten und Beiträge
 
-Die Links stehen links vom Text in kleingeschriebener, kursiver Serifenschrift, und auf einem breiten Bildschirm bleiben sie beim Scrollen an ihrem Platz. Beim Wechsel zwischen den Seiten wird übergeblendet. Auf dem Handy rücken die Links in eine Reihe über dem Text.
+Das Layout und die Art, wie Beiträge funktionieren, stammen aus Shu Dings Vorlage; die Beiträge, das Gästebuch und der Vers für Adressen, die es nicht gibt, sind von mir. Die Links stehen links vom Text in kleingeschriebener, kursiver Serifenschrift, und auf einem breiten Bildschirm bleiben sie beim Scrollen an ihrem Platz. Beim Wechsel zwischen den Seiten wird übergeblendet. Auf dem Handy rücken die Links in eine Reihe über dem Text.
 
 Jeder Beitrag ist eine MDX-Datei im Repository, die ihren Titel, ihr Datum und ihre Beschreibung exportiert. Die Liste zeigt die Beiträge mit dem neuesten zuerst, wobei jeder Titel durch eine Punktreihe mit seinem Datum verbunden ist. Code in einem Beitrag wird auf dem Server von Shiki hervorgehoben, die Farben kommen also als fertiges HTML an, und der Titel eines Bildes wird auf einem breiten Bildschirm zu einer Randnotiz neben ihm.
 
@@ -40,7 +40,7 @@ Jede Person kann sich ohne Konto ins Gästebuch eintragen, mit einem optionalen 
 
 ## So ist es gebaut
 
-Thoughts ist eine Next.js-App auf Vercel. Die Beiträge werden aus MDX kompiliert und beim Build als statische Seiten gerendert. Das Gästebuch ist eine einzige Postgres-Tabelle, die ein einziger Route-Handler über `@vercel/postgres` liest und schreibt.
+Thoughts ist eine Next.js-App auf Vercel. Die Beiträge werden aus MDX kompiliert und beim Build als statische Seiten gerendert. Das Gästebuch ist eine einzige Postgres-Tabelle, die zwei Route-Handler über `@vercel/postgres` lesen und schreiben, einer für Besucher und einer für die Admin-Seite.
 
 ### Ins Gästebuch eintragen
 

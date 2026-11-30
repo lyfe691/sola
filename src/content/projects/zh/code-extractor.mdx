@@ -1,8 +1,8 @@
-export const source = "c3f81bfa87ad";
+export const source = "621ca7316540";
 
 # 把页面及其文件保存为 ZIP 的浏览器扩展
 
-[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) 是一款 Chrome 和 Edge 扩展，可以把当前标签页里的页面下载为一个 ZIP 文件。压缩包里有 HTML，以及它引用的每一个样式表、脚本和图片，文件夹结构对应它们各自来自的服务器，HTML 里的链接也被改写为指向这些保存下来的副本。我在 2024 年 8 月做了它，用来研究其他网站是怎么搭起来的，据 Chrome 应用商店显示，现在约有 6000 人在使用它。
+[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) 是一款 Chrome 和 Edge 扩展，可以把当前标签页里的页面下载为一个 ZIP 文件。压缩包里有 HTML，以及它引用的每一个样式表、脚本和图片，文件夹结构对应它们各自来自的服务器，HTML 里的链接也被改写为指向这些保存下来的副本。我在 2024 年 8 月做了它，用来研究其他网站是怎么搭起来的，据 Chrome 应用商店显示，现在约有 7000 人在使用它。
 
 <BrowserWindow
   url="htmx.org"
@@ -14,18 +14,18 @@ export const source = "c3f81bfa87ad";
 
 ## 保存页面
 
-弹窗里只有一个按钮。点击它，就会读取当前标签页里的页面，获取页面链接到的每一个文件，把所有内容打包成一个以网站命名的 ZIP，这里是 `htmx.org.zip`，然后 Chrome 会询问保存到哪里。在 htmx.org 上，生成压缩包用了不到一秒。
+弹窗里只有一个按钮。点击它，就会读取当前标签页里的页面，获取页面链接到的每一个文件，把所有内容打包成一个以网站命名、并把名字里的点换成连字符的 ZIP，这里是 `htmx-org.zip`，然后 Chrome 会询问保存到哪里。在 htmx.org 上，生成压缩包用了不到一秒。
 
 无法执行脚本的页面，例如 `chrome://` 和 `edge://` 页面、`about:` 页面以及其他扩展的页面，弹窗里会显示错误。
 
 ## 压缩包里有什么
 
-打开这个 ZIP，里面是一个以网站命名的文件夹，`index.html` 在最上层。其他每个文件都放在以其来源服务器命名的文件夹下，后面接着该服务器自己的路径。htmx.org 的样式表、脚本和图片落在 `htmx.org/htmx.org/` 下，它的 GitHub 星标按钮的脚本落在 `buttons.github.io/` 下，所以两个服务器上同名的文件不会冲突。htmx.org 的这份副本包含 53 个文件，共 2.4 MB，网站的 Atom 订阅源也是其中之一：页面通过一个 `<link>` 标签链接了它，扩展会像收集样式表一样把它收集起来。
+打开这个 ZIP，里面是一个同名的文件夹，`index.html` 在最上层。其他每个文件都放在以其来源服务器命名的文件夹下，名字里同样用连字符代替点，后面接着该服务器自己的路径。htmx.org 的样式表、脚本和图片落在 `htmx-org/htmx-org/` 下，它的 GitHub 星标按钮的脚本落在 `buttons-github-io/` 下，所以两个服务器上同名的文件不会冲突。用连字符是为了 macOS：名字以 `.app` 结尾的文件夹，比如 `vercel.app` 上的网站会得到的那种，Finder 会把它显示为一个应用程序，并隐藏里面的内容。htmx.org 的这份副本包含 53 个文件，共 2.4 MB，网站的 Atom 订阅源也是其中之一：页面通过一个 `<link>` 标签链接了它，扩展会像收集样式表一样把它收集起来。
 
 <ProjectImage
   src="/projects/code-extractor/zip-contents.webp"
   alt="htmx.org.zip 的内容，53 个文件，2.4 MB：一个 htmx.org 文件夹，里面有 index.html；一个 buttons.github.io 文件夹，里面有 buttons.js；以及第二个 htmx.org 文件夹，里面有 atom.xml、favicon.svg、css/site.css、44 张图片和四个脚本"
-  caption="htmx.org 的 ZIP 里有什么。"
+  caption="htmx.org 的 ZIP 里有什么，这是 1.4 版之前的样子，那时名字还保留着点。"
   size="full"
 />
 
@@ -73,7 +73,7 @@ export const source = "c3f81bfa87ad";
                   url = new URL(url, baseUrl).href;
               }
               const urlObject = new URL(url);
-              let path = urlObject.hostname + urlObject.pathname;
+              let path = toFolderName(urlObject.hostname) + urlObject.pathname;
               path = path.startsWith('/') ? path.slice(1) : path;
               path = path.replace(/\\/\\//g, '/');
               resources.push({ url, path });
@@ -87,25 +87,25 @@ export const source = "c3f81bfa87ad";
   highlight="16,19,22-23"
 />
 
-每处引用都会先按标签页的地址解析，所以不管原来怎么写，都会变成完整的 URL。这个 URL 的主机名和路径随后承担两项工作：它们是文件在压缩包里的路径，也会替换 HTML 里属性的值。以位于 `https://example.com/blog/post.html` 的页面为例：
+每处引用都会先按标签页的地址解析，所以不管原来怎么写，都会变成完整的 URL。这个 URL 的主机名（其中的点已由 `toFolderName` 换成连字符）和路径随后承担两项工作：它们是文件在压缩包里的路径，也会替换 HTML 里属性的值。以位于 `https://example.com/blog/post.html` 的页面为例：
 
 | 页面里的写法               | 解析为                             | 保存并链接为               |
 | -------------------------- | ---------------------------------- | -------------------------- |
-| `/css/site.css`            | `https://example.com/css/site.css` | `example.com/css/site.css` |
-| `../img/logo.png`          | `https://example.com/img/logo.png` | `example.com/img/logo.png` |
-| `//cdn.example.com/lib.js` | `https://cdn.example.com/lib.js`   | `cdn.example.com/lib.js`   |
-| `/app.js?v=3`              | `https://example.com/app.js?v=3`   | `example.com/app.js`       |
+| `/css/site.css`            | `https://example.com/css/site.css` | `example-com/css/site.css` |
+| `../img/logo.png`          | `https://example.com/img/logo.png` | `example-com/img/logo.png` |
+| `//cdn.example.com/lib.js` | `https://cdn.example.com/lib.js`   | `cdn-example-com/lib.js`   |
+| `/app.js?v=3`              | `https://example.com/app.js?v=3`   | `example-com/app.js`       |
 
 保存下来的 `index.html` 位于网站文件夹的最上层，所以新的相对路径能指向保存下来的文件。查询字符串会在这个过程中被丢弃，因为用来强制刷新缓存的 `?v=3` 并不属于文件名。
 
-htmx.org 里的两个标签，先是服务器发来时的样子，然后是它们在保存下来的 `index.html` 里的样子，其中 `XMLSerializer` 会把它们以 XHTML 的风格写回：
+htmx.org 里的两个标签，先是服务器发来时的样子，然后是它们在保存下来的 `index.html` 里的样子。文档是用 `outerHTML` 写回的，所以这些标签仍然是 HTML，没有值的属性会得到一个空值：
 
 ```text
 <link rel="stylesheet" href="/css/site.css">
 <script async defer src="https://buttons.github.io/buttons.js"></script>
 
-<link rel="stylesheet" href="htmx.org/css/site.css" />
-<script async="" defer="" src="buttons.github.io/buttons.js"></script>
+<link rel="stylesheet" href="htmx-org/css/site.css">
+<script async="" defer="" src="buttons-github-io/buttons.js"></script>
 ```
 
 ### 从其他服务器获取

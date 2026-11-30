@@ -1,18 +1,18 @@
-export const source = "5dbf209f6aed";
+export const source = "92d2ba6843ae";
 
 # Kostenlose Filme und Serien und ein Ort, um sie gemeinsam zu schauen
 
-[Kinoa](https://kinoa.to) ist eine kostenlose Seite zum Schauen von Filmen und Serien, mit einer sozialen Ebene rund um den Player: Profile, ein Feed, Kommentare, Nachrichten und Räume zum gemeinsamen Schauen. Angefangen hat es mit einem Suchfeld und einem Player, alles Weitere kam Release für Release dazu.
+[Kinoa](https://kinoa.to) ist eine kostenlose Seite zum Schauen von Filmen und Serien, mit einer sozialen Ebene rund um den Player: Profile, ein Feed, Kommentare, Nachrichten und Räume zum gemeinsamen Schauen. Angefangen hat es mit einer Suche, ein paar Reihen mit Titeln und einem Player, alles Weitere kam Release für Release dazu.
 
 | Personen pro Monat | Konten    | Online seit   |
 | ------------------ | --------- | ------------- |
-| Rund 30'000        | Rund 1000 | November 2025 |
+| Rund 40'000        | Rund 1100 | November 2025 |
 
 <BrowserWindow
   url="kinoa.to"
   src="/projects/kinoa/hero.webp"
   video="/projects/kinoa/hero.mp4"
-  alt="Die Startseite von Kinoa im dunklen Design: Die Eingabe von spirited in die Suchleiste unter der Überschrift What do you want to watch? bringt Spirited Away und vier weitere Ergebnisse hervor, die Pfeiltasten bewegen eine Markierung die Liste hinunter, und wird das Feld geleert, bekommt das kleine weisse Wesen am Rand der Leiste feuchte Augen"
+  alt="Die Startseite von Kinoa im dunklen Design: Die Eingabe von spirited in die Suchleiste unter der Überschrift bringt Spirited Away und vier weitere Ergebnisse hervor, die Pfeiltasten bewegen eine Markierung die Liste hinunter, und wird das Feld geleert, bekommt das kleine weisse Wesen am Rand der Leiste feuchte Augen"
   caption="Die Suche antwortet schon beim Tippen."
 />
 
@@ -154,17 +154,6 @@ Rund um den Player sitzt ein kleines soziales Netzwerk:
   size="full"
 />
 
-## Sport
-
-Der Sport-Hub beginnt mit allem, was gerade live läuft, und dem, was als Nächstes startet, quer durch Fussball, Basketball, Motorsport und mehr. Jedes Spiel hat eine eigene Seite mit dem Spielstand oder der Anstosszeit über einem einzigen Player, der zwischen Streams wechseln kann.
-
-<ProjectImage
-  src="/projects/kinoa/sports.webp"
-  alt="Der Sport-Hub: Kategorie-Chips von All und Fussball bis Cricket, dann Live now mit Spielkacheln, jede als Live markiert"
-  caption="Sport, angeführt von dem, was live läuft."
-  size="full"
-/>
-
 ## In Ihrer Sprache
 
 Kinoa übernimmt die Sprache aus dem Browser, bis Sie selbst eine wählen, und jeder Text der Oberfläche ist übersetzt. Bei Arabisch und Hebräisch wird das ganze Layout gespiegelt, von rechts nach links. Titel, Inhaltsangaben und Genres kommen in der Sprache des Besuchers, wo immer The Movie Database (TMDB) sie hat, und Zahlen und Laufzeiten stehen so, wie diese Sprache sie schreibt. So sieht der Anfang der Seite zu Your Name in fünf Sprachen aus:
@@ -302,7 +291,7 @@ Englisch ist die Quelle für jeden Text. Eine Prüfung in der CI, `pnpm check:i1
       src: "/projects/kinoa/home-desktop.webp",
       frame: "browser",
       url: "kinoa.to",
-      alt: "Die Startseite von Kinoa im hellen Design: die Überschrift What do you want to watch? über der Suchleiste, über deren Rand das Wesen späht",
+      alt: "Die Startseite von Kinoa im hellen Design: die Überschrift über der Suchleiste, über deren Rand das Wesen späht",
       caption: "Die Startseite im hellen Design.",
     },
     {

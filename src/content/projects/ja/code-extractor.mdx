@@ -1,8 +1,8 @@
-export const source = "c3f81bfa87ad";
+export const source = "621ca7316540";
 
 # ページとそのファイルを ZIP として保存するブラウザー拡張機能
 
-[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) は、現在のタブのページを 1 つの ZIP ファイルとしてダウンロードする、Chrome と Edge の拡張機能です。アーカイブには、HTML と、それが参照するすべてのスタイルシート、スクリプト、画像が入り、取得元のサーバーを写したフォルダ構成になっていて、HTML のリンクは保存したコピーを指すように書き換えられます。ほかのサイトがどう作られているかを調べるために、2024 年 8 月に作りました。Chrome ウェブストアによると、現在は約 6000 人が使っています。
+[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) は、現在のタブのページを 1 つの ZIP ファイルとしてダウンロードする、Chrome と Edge の拡張機能です。アーカイブには、HTML と、それが参照するすべてのスタイルシート、スクリプト、画像が入り、取得元のサーバーを写したフォルダ構成になっていて、HTML のリンクは保存したコピーを指すように書き換えられます。ほかのサイトがどう作られているかを調べるために、2024 年 8 月に作りました。Chrome ウェブストアによると、現在は約 7000 人が使っています。
 
 <BrowserWindow
   url="htmx.org"
@@ -14,18 +14,18 @@ export const source = "c3f81bfa87ad";
 
 ## ページを保存する
 
-ポップアップにあるボタンは 1 つです。クリックすると、アクティブなタブのページを読み取り、ページがリンクしているすべてのファイルを取得して、サイト名を付けた ZIP（ここでは `htmx.org.zip`）にまとめ、そのあと Chrome が保存先を尋ねます。htmx.org では、アーカイブの作成は 1 秒足らずでした。
+ポップアップにあるボタンは 1 つです。クリックすると、アクティブなタブのページを読み取り、ページがリンクしているすべてのファイルを取得して、サイト名のドットをダッシュに変えた名前の ZIP（ここでは `htmx-org.zip`）にまとめ、そのあと Chrome が保存先を尋ねます。htmx.org では、アーカイブの作成は 1 秒足らずでした。
 
 スクリプトを実行できないページ、たとえば `chrome://` や `edge://` のページ、`about:` のページ、ほかの拡張機能のページでは、代わりにポップアップにエラーが表示されます。
 
 ## アーカイブの中身
 
-ZIP を開くと、サイト名のフォルダが 1 つあり、その最上位に `index.html` があります。それ以外のファイルはすべて、取得元のサーバー名のフォルダの下に、そのサーバー自身のパスに沿って置かれます。htmx.org のスタイルシート、スクリプト、画像は `htmx.org/htmx.org/` の下に、GitHub のスターボタンのスクリプトは `buttons.github.io/` の下に入るので、2 つのサーバーに同じ名前のファイルがあっても衝突しません。保存した htmx.org のコピーは 53 ファイル、2.4 MB で、サイトの Atom フィードもその 1 つでした。ページが `<link>` タグでリンクしているもので、拡張機能はこれをスタイルシートと同じように集めます。
+ZIP を開くと、同じ名前のフォルダが 1 つあり、その最上位に `index.html` があります。それ以外のファイルはすべて、取得元のサーバー名を、ここでもドットをダッシュに変えて付けたフォルダの下に、そのサーバー自身のパスに沿って置かれます。htmx.org のスタイルシート、スクリプト、画像は `htmx-org/htmx-org/` の下に、GitHub のスターボタンのスクリプトは `buttons-github-io/` の下に入るので、2 つのサーバーに同じ名前のファイルがあっても衝突しません。ダッシュにしているのは macOS のためです。Finder は、`vercel.app` 上のサイトのように名前が `.app` で終わるフォルダを、アプリケーションとして表示し、中身を隠してしまいます。保存した htmx.org のコピーは 53 ファイル、2.4 MB で、サイトの Atom フィードもその 1 つでした。ページが `<link>` タグでリンクしているもので、拡張機能はこれをスタイルシートと同じように集めます。
 
 <ProjectImage
   src="/projects/code-extractor/zip-contents.webp"
   alt="htmx.org.zip の中身、53 ファイルで 2.4 MB：index.html が入った htmx.org フォルダ、buttons.js が入った buttons.github.io フォルダ、そして、atom.xml、favicon.svg、css/site.css、44 個の画像、4 つのスクリプトが入った 2 つ目の htmx.org フォルダ"
-  caption="htmx.org の ZIP の中身。"
+  caption="htmx.org の ZIP の中身。名前にドットが残っていた、バージョン 1.4 より前のもの。"
   size="full"
 />
 
@@ -73,7 +73,7 @@ ZIP を開くと、サイト名のフォルダが 1 つあり、その最上位�
                   url = new URL(url, baseUrl).href;
               }
               const urlObject = new URL(url);
-              let path = urlObject.hostname + urlObject.pathname;
+              let path = toFolderName(urlObject.hostname) + urlObject.pathname;
               path = path.startsWith('/') ? path.slice(1) : path;
               path = path.replace(/\\/\\//g, '/');
               resources.push({ url, path });
@@ -87,25 +87,25 @@ ZIP を開くと、サイト名のフォルダが 1 つあり、その最上位�
   highlight="16,19,22-23"
 />
 
-どの参照も、まずタブのアドレスを基準に解決されるので、どんな書き方でも完全な URL になります。その URL のホスト名とパスは、そのあと 2 つの役目を果たします。アーカイブの中でのファイルのパスになり、HTML の中の属性の値に置き換わります。`https://example.com/blog/post.html` にあるページの場合は次のようになります：
+どの参照も、まずタブのアドレスを基準に解決されるので、どんな書き方でも完全な URL になります。その URL のホスト名（`toFolderName` がドットをダッシュに変えたもの）とパスは、そのあと 2 つの役目を果たします。アーカイブの中でのファイルのパスになり、HTML の中の属性の値に置き換わります。`https://example.com/blog/post.html` にあるページの場合は次のようになります：
 
 | ページでの書き方           | 解決後                             | 保存先とリンク先           |
 | -------------------------- | ---------------------------------- | -------------------------- |
-| `/css/site.css`            | `https://example.com/css/site.css` | `example.com/css/site.css` |
-| `../img/logo.png`          | `https://example.com/img/logo.png` | `example.com/img/logo.png` |
-| `//cdn.example.com/lib.js` | `https://cdn.example.com/lib.js`   | `cdn.example.com/lib.js`   |
-| `/app.js?v=3`              | `https://example.com/app.js?v=3`   | `example.com/app.js`       |
+| `/css/site.css`            | `https://example.com/css/site.css` | `example-com/css/site.css` |
+| `../img/logo.png`          | `https://example.com/img/logo.png` | `example-com/img/logo.png` |
+| `//cdn.example.com/lib.js` | `https://cdn.example.com/lib.js`   | `cdn-example-com/lib.js`   |
+| `/app.js?v=3`              | `https://example.com/app.js?v=3`   | `example-com/app.js`       |
 
 保存した `index.html` はサイトのフォルダの最上位にあるので、新しい相対パスは、保存したファイルにたどり着きます。途中でクエリ文字列は取り除かれます。キャッシュを回避するための `?v=3` は、ファイル名の一部ではないからです。
 
-htmx.org の 2 つのタグを、サーバーが送ってきたままの形と、保存した `index.html` での形で示します。保存後は `XMLSerializer` が XHTML の書式で書き戻しています：
+htmx.org の 2 つのタグを、サーバーが送ってきたままの形と、保存した `index.html` での形で示します。ドキュメントは `outerHTML` で書き戻されるので、タグは HTML のままで、値のない属性には空の値が付きます：
 
 ```text
 <link rel="stylesheet" href="/css/site.css">
 <script async defer src="https://buttons.github.io/buttons.js"></script>
 
-<link rel="stylesheet" href="htmx.org/css/site.css" />
-<script async="" defer="" src="buttons.github.io/buttons.js"></script>
+<link rel="stylesheet" href="htmx-org/css/site.css">
+<script async="" defer="" src="buttons-github-io/buttons.js"></script>
 ```
 
 ### 別のサーバーから取得する

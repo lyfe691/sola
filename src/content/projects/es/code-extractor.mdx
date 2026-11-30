@@ -1,8 +1,8 @@
-export const source = "c3f81bfa87ad";
+export const source = "621ca7316540";
 
 # Una extensión de navegador que guarda una página y sus archivos como un ZIP
 
-[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) es una extensión de Chrome y Edge que descarga la página de la pestaña actual como un único archivo ZIP. El ZIP contiene el HTML y todas las hojas de estilo, scripts e imágenes a los que hace referencia, en carpetas que reproducen los servidores de los que vienen, y los enlaces del HTML se reescriben para apuntar a las copias guardadas. La construí en agosto de 2024 para estudiar cómo están hechos otros sitios, y ahora la usan unas 6000 personas, según la Chrome Web Store.
+[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) es una extensión de Chrome y Edge que descarga la página de la pestaña actual como un único archivo ZIP. El ZIP contiene el HTML y todas las hojas de estilo, scripts e imágenes a los que hace referencia, en carpetas que reproducen los servidores de los que vienen, y los enlaces del HTML se reescriben para apuntar a las copias guardadas. La construí en agosto de 2024 para estudiar cómo están hechos otros sitios, y ahora la usan unas 7000 personas, según la Chrome Web Store.
 
 <BrowserWindow
   url="htmx.org"
@@ -14,18 +14,18 @@ export const source = "c3f81bfa87ad";
 
 ## Guardar una página
 
-El popup tiene un solo botón. Al pulsarlo, lee la página de la pestaña activa, descarga cada archivo al que enlaza la página y lo empaqueta todo en un ZIP con el nombre del sitio, aquí `htmx.org.zip`, y Chrome pregunta entonces dónde guardarlo. En htmx.org, construir el ZIP tardó menos de un segundo.
+El popup tiene un solo botón. Al pulsarlo, lee la página de la pestaña activa, descarga cada archivo al que enlaza la página y lo empaqueta todo en un ZIP con el nombre del sitio con sus puntos convertidos en guiones, aquí `htmx-org.zip`, y Chrome pregunta entonces dónde guardarlo. En htmx.org, construir el ZIP tardó menos de un segundo.
 
 Las páginas que no admiten scripts, como las páginas `chrome://` y `edge://`, las páginas `about:` y las de otras extensiones, muestran en su lugar un error en el popup.
 
 ## Qué contiene el ZIP
 
-El ZIP se abre en una carpeta con el nombre del sitio, con `index.html` en lo más alto. Cada uno de los demás archivos está bajo una carpeta con el nombre del servidor del que vino, seguida de la propia ruta de ese servidor. La hoja de estilo, los scripts y las imágenes de htmx.org quedan bajo `htmx.org/htmx.org/`, y el script de su botón de estrellas de GitHub bajo `buttons.github.io/`, de modo que los archivos de dos servidores con el mismo nombre no pueden chocar. La copia de htmx.org contenía 53 archivos y 2,4 MB, y el feed Atom del sitio era uno de ellos: la página lo enlaza desde una etiqueta `<link>`, que la extensión recoge igual que una hoja de estilo.
+El ZIP se abre en una carpeta con el mismo nombre, con `index.html` en lo más alto. Cada uno de los demás archivos está bajo una carpeta con el nombre del servidor del que vino, de nuevo con guiones en lugar de puntos, seguida de la propia ruta de ese servidor. La hoja de estilo, los scripts y las imágenes de htmx.org quedan bajo `htmx-org/htmx-org/`, y el script de su botón de estrellas de GitHub bajo `buttons-github-io/`, de modo que los archivos de dos servidores con el mismo nombre no pueden chocar. Los guiones están ahí por macOS: el Finder muestra como una aplicación una carpeta cuyo nombre termina en `.app`, como pasaría con un sitio en `vercel.app`, y oculta lo que hay dentro. La copia de htmx.org contenía 53 archivos y 2,4 MB, y el feed Atom del sitio era uno de ellos: la página lo enlaza desde una etiqueta `<link>`, que la extensión recoge igual que una hoja de estilo.
 
 <ProjectImage
   src="/projects/code-extractor/zip-contents.webp"
   alt="El contenido de htmx.org.zip, 53 archivos y 2,4 MB: una carpeta htmx.org con index.html, una carpeta buttons.github.io con buttons.js y una segunda carpeta htmx.org con atom.xml, favicon.svg, css/site.css, 44 imágenes y cuatro scripts"
-  caption="Lo que contiene el ZIP de htmx.org."
+  caption="Lo que contiene el ZIP de htmx.org, de antes de la versión 1.4, cuando los nombres conservaban sus puntos."
   size="full"
 />
 
@@ -73,7 +73,7 @@ De vuelta en el popup, `DOMParser` convierte el HTML en un documento que permane
                   url = new URL(url, baseUrl).href;
               }
               const urlObject = new URL(url);
-              let path = urlObject.hostname + urlObject.pathname;
+              let path = toFolderName(urlObject.hostname) + urlObject.pathname;
               path = path.startsWith('/') ? path.slice(1) : path;
               path = path.replace(/\\/\\//g, '/');
               resources.push({ url, path });
@@ -87,25 +87,25 @@ De vuelta en el popup, `DOMParser` convierte el HTML en un documento que permane
   highlight="16,19,22-23"
 />
 
-Cada referencia se resuelve primero contra la dirección de la pestaña, de modo que cualquier forma se convierte en una URL completa. El nombre de host y la ruta de esa URL cumplen entonces dos funciones: son la ruta del archivo dentro del ZIP y sustituyen el valor del atributo en el HTML. Para una página en `https://example.com/blog/post.html`:
+Cada referencia se resuelve primero contra la dirección de la pestaña, de modo que cualquier forma se convierte en una URL completa. El nombre de host, con sus puntos convertidos en guiones por `toFolderName`, y la ruta de esa URL cumplen entonces dos funciones: son la ruta del archivo dentro del ZIP y sustituyen el valor del atributo en el HTML. Para una página en `https://example.com/blog/post.html`:
 
 | Escrito en la página       | Resuelto a                         | Guardado y enlazado como   |
 | -------------------------- | ---------------------------------- | -------------------------- |
-| `/css/site.css`            | `https://example.com/css/site.css` | `example.com/css/site.css` |
-| `../img/logo.png`          | `https://example.com/img/logo.png` | `example.com/img/logo.png` |
-| `//cdn.example.com/lib.js` | `https://cdn.example.com/lib.js`   | `cdn.example.com/lib.js`   |
-| `/app.js?v=3`              | `https://example.com/app.js?v=3`   | `example.com/app.js`       |
+| `/css/site.css`            | `https://example.com/css/site.css` | `example-com/css/site.css` |
+| `../img/logo.png`          | `https://example.com/img/logo.png` | `example-com/img/logo.png` |
+| `//cdn.example.com/lib.js` | `https://cdn.example.com/lib.js`   | `cdn-example-com/lib.js`   |
+| `/app.js?v=3`              | `https://example.com/app.js?v=3`   | `example-com/app.js`       |
 
 El `index.html` guardado está en lo más alto de la carpeta del sitio, así que la nueva ruta relativa lleva al archivo guardado. Las cadenas de consulta se descartan por el camino, porque un `?v=3` para invalidar la caché no forma parte del nombre de un archivo.
 
-Dos etiquetas de htmx.org tal como las envió el servidor y luego tal como quedan en el `index.html` guardado, donde `XMLSerializer` las vuelve a escribir en estilo XHTML:
+Dos etiquetas de htmx.org tal como las envió el servidor y luego tal como quedan en el `index.html` guardado. El documento se vuelve a escribir con `outerHTML`, así que las etiquetas siguen siendo HTML y un atributo sin valor recibe uno vacío:
 
 ```text
 <link rel="stylesheet" href="/css/site.css">
 <script async defer src="https://buttons.github.io/buttons.js"></script>
 
-<link rel="stylesheet" href="htmx.org/css/site.css" />
-<script async="" defer="" src="buttons.github.io/buttons.js"></script>
+<link rel="stylesheet" href="htmx-org/css/site.css">
+<script async="" defer="" src="buttons-github-io/buttons.js"></script>
 ```
 
 ### Descargar desde otros servidores

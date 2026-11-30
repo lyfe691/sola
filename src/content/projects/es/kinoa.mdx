@@ -1,18 +1,18 @@
-export const source = "5dbf209f6aed";
+export const source = "92d2ba6843ae";
 
 # Películas y series gratis, y un lugar para verlas juntos
 
-[Kinoa](https://kinoa.to) es un sitio gratuito para ver películas y series, con un lado social construido alrededor del reproductor: perfiles, un feed, comentarios, mensajes y salas para ver juntos. Empezó como un cuadro de búsqueda y un reproductor, y todo lo demás fue llegando versión a versión.
+[Kinoa](https://kinoa.to) es un sitio gratuito para ver películas y series, con un lado social construido alrededor del reproductor: perfiles, un feed, comentarios, mensajes y salas para ver juntos. Empezó como una búsqueda, unos cuantos estantes de títulos y un reproductor, y todo lo demás fue llegando versión a versión.
 
 | Personas al mes | Cuentas   | En línea desde    |
 | --------------- | --------- | ----------------- |
-| Unas 30 000     | Unas 1000 | Noviembre de 2025 |
+| Unas 40 000     | Unas 1100 | Noviembre de 2025 |
 
 <BrowserWindow
   url="kinoa.to"
   src="/projects/kinoa/hero.webp"
   video="/projects/kinoa/hero.mp4"
-  alt="La página de inicio de Kinoa en el tema oscuro: al escribir spirited en la barra de búsqueda, bajo el titular What do you want to watch?, salen Spirited Away y otros cuatro resultados, las teclas de flecha bajan el resaltado por la lista y, al vaciar el campo, a la pequeña criatura blanca del borde de la barra se le llenan los ojos de lágrimas"
+  alt="La página de inicio de Kinoa en el tema oscuro: al escribir spirited en la barra de búsqueda, bajo el titular, salen Spirited Away y otros cuatro resultados, las teclas de flecha bajan el resaltado por la lista y, al vaciar el campo, a la pequeña criatura blanca del borde de la barra se le llenan los ojos de lágrimas"
   caption="La búsqueda responde mientras escribes."
 />
 
@@ -154,17 +154,6 @@ Alrededor del reproductor hay una pequeña red social:
   size="full"
 />
 
-## Deportes
-
-La sección de deportes abre con lo que haya en directo y lo que empieza a continuación, en fútbol, baloncesto, deportes de motor y más. Cada partido tiene su propia página, con el marcador o la hora de inicio encima de un único reproductor que puede cambiar entre retransmisiones.
-
-<ProjectImage
-  src="/projects/kinoa/sports.webp"
-  alt="La sección Sports: chips de categorías, de All y el fútbol al críquet, y después Live now con tarjetas de partidos, cada una marcada como Live"
-  caption="Deportes, encabezados por lo que está en directo."
-  size="full"
-/>
-
 ## En tu idioma
 
 Kinoa toma el idioma del navegador hasta que eliges uno, y todos los textos de la interfaz están traducidos. El árabe y el hebreo reciben el diseño entero reflejado de derecha a izquierda. Los títulos, las sinopsis y los géneros llegan en el idioma del visitante allí donde The Movie Database (TMDB) los tiene, y los números y las duraciones se escriben como los escribe ese idioma. Así se ve la parte superior de la página de Your Name en cinco idiomas:
@@ -302,7 +291,7 @@ El inglés es la fuente de cada cadena. Una comprobación en CI, `pnpm check:i18
       src: "/projects/kinoa/home-desktop.webp",
       frame: "browser",
       url: "kinoa.to",
-      alt: "La página de inicio de Kinoa en el tema claro: el titular What do you want to watch? encima de la barra de búsqueda, con la criatura asomada por su borde",
+      alt: "La página de inicio de Kinoa en el tema claro: el titular encima de la barra de búsqueda, con la criatura asomada por su borde",
       caption: "La página de inicio en el tema claro.",
     },
     {

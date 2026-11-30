@@ -1,15 +1,15 @@
-export const source = "8629e3ed8b3b";
+export const source = "b78dd6397dff";
 
 # Un mapa en vivo de una flota de reparto, hecho para el televisor de la oficina
 
-fleetmap es la pantalla que una empresa de reparto en Suiza mantiene en un televisor de su oficina. Cada furgoneta está en el mapa y se mueve mientras conduce, así que cualquiera en la sala puede ver dónde está cada una, adónde va después y si va con retraso. Lo construí para la empresa.
+Fleetmap es un mapa en vivo de una flota de reparto, hecho para un televisor en la oficina de la empresa. Pone cada furgoneta en el mapa y la mueve a medida que avanza, así que cualquiera en la sala puede ver dónde está cada una, adónde va después y si va con retraso. Lo construí en nadlo, la agencia web donde hago mis prácticas, para una empresa de reparto en Suiza.
 
 La consola en sí es interna, así que todo lo que hay en esta página viene de una copia que corre con datos de demostración: tres furgonetas que hacen rondas inventadas por Basilea, Berna y Zúrich.
 
 <ProjectImage
   src="/projects/fleetmap/live.webp"
   video="/projects/fleetmap/live.mp4"
-  alt="La consola de fleetmap: una barra lateral, una lista de tres furgonetas y un mapa del norte de Suiza; al tocar «Van Zürich» en la lista, el mapa vuela hasta Zúrich, donde se dibuja la ruta de la furgoneta para el día con paradas numeradas y la furgoneta avanza por ella"
+  alt="La consola de Fleetmap: una barra lateral, una lista de tres furgonetas y un mapa del norte de Suiza; al tocar «Van Zürich» en la lista, el mapa vuela hasta Zúrich, donde se dibuja la ruta de la furgoneta para el día con paradas numeradas y la furgoneta avanza por ella"
   caption="Eligiendo una furgoneta en el mapa en vivo."
   size="full"
 />
@@ -27,7 +27,7 @@ Cada furgoneta del mapa apunta hacia donde conduce y se desliza de una posición
 
 El margen de cinco minutos está para que un poco de tráfico no haga saltar la alarma del mapa.
 
-La lista junto al mapa tiene una tarjeta para cada furgoneta, con el tiempo hasta su siguiente parada y cuántas paradas quedan. Nadie tiene que escribir nada para mantenerla al día: los teléfonos de los conductores envían sus posiciones, y las paradas del día de cada furgoneta llegan automáticamente.
+La lista junto al mapa tiene una tarjeta para cada furgoneta, con el tiempo hasta su siguiente parada y cuántas paradas quedan. No hace falta escribir nada para mantenerla al día: la consola toma la posición de cada furgoneta del teléfono de su conductor, y sus paradas del día, del sistema de planificación de rutas de la empresa.
 
 <ProjectImage
   src="/projects/fleetmap/map.webp"
