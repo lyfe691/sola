@@ -1,13 +1,13 @@
 # A live map of a delivery fleet, made for the office TV
 
-fleetmap is the screen a delivery company in Switzerland keeps on a TV in its office. Every van is on the map and moves as it drives, so anyone in the room can see where each one is, where it's going next and whether it's running late. I built it for the company.
+Fleetmap is a live map of a delivery fleet, made for a TV in the company's office. It puts every van on the map and moves it as it drives, so anyone in the room can see where each one is, where it's going next and whether it's running late. I built it at nadlo, the web agency where I'm doing my internship, for a delivery company in Switzerland.
 
 The console itself is internal, so everything on this page comes from a copy running on demo data: three vans driving made-up rounds through Basel, Bern and Zürich.
 
 <ProjectImage
   src="/projects/fleetmap/live.webp"
   video="/projects/fleetmap/live.mp4"
-  alt="The fleetmap console: a sidebar, a list of three vans and a map of northern Switzerland; tapping Van Zürich in the list flies the map into Zürich, where the van's route for the day is drawn with numbered stops and the van moves along it"
+  alt="The Fleetmap console: a sidebar, a list of three vans and a map of northern Switzerland; tapping Van Zürich in the list flies the map into Zürich, where the van's route for the day is drawn with numbered stops and the van moves along it"
   caption="Picking a van on the live map."
   size="full"
 />
@@ -25,7 +25,7 @@ Each van on the map points the way it's driving and glides from one reported pos
 
 The five-minute margin is there so a little traffic doesn't set the map off.
 
-The list beside the map has a card for every van, with the time to its next stop and how many stops are left. Nobody has to type anything to keep it current: the drivers' phones send their positions, and each van's stops for the day come in automatically.
+The list beside the map has a card for every van, with the time to its next stop and how many stops are left. Nothing is typed in to keep it current: the console takes each van's position from its driver's phone and its stops for the day from the company's route planning system.
 
 <ProjectImage
   src="/projects/fleetmap/map.webp"

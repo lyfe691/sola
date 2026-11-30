@@ -12,7 +12,7 @@
 
 ## Pages and posts
 
-The links sit to the left of the text in lowercase italic serif, and on a wide screen they stay in place while you scroll. Moving between pages crossfades. On a phone, the links move into a row above the text.
+The layout and the way posts work come with Shu Ding's template; the posts, the guestbook and the not-found verse are mine. The links sit to the left of the text in lowercase italic serif, and on a wide screen they stay in place while you scroll. Moving between pages crossfades. On a phone, the links move into a row above the text.
 
 Each post is an MDX file in the repository that exports its title, date and description. The list shows the posts newest first, each title joined to its date by a row of dots. Code in a post is highlighted by Shiki on the server, so the colours arrive as finished HTML, and an image's title becomes a note in the margin beside it on a wide screen.
 
@@ -38,7 +38,7 @@ Anyone can sign the guestbook with an optional name and a message of up to 280 c
 
 ## How it's built
 
-Thoughts is a Next.js app on Vercel. The posts are compiled from MDX and rendered as static pages at build time. The guestbook is one Postgres table, read and written through `@vercel/postgres` by a single route handler.
+Thoughts is a Next.js app on Vercel. The posts are compiled from MDX and rendered as static pages at build time. The guestbook is one Postgres table, read and written through `@vercel/postgres` by two route handlers, one for visitors and one for the admin page.
 
 ### Signing the guestbook
 

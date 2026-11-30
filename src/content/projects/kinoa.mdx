@@ -1,16 +1,16 @@
 # Free films and series, and a place to watch them together
 
-[Kinoa](https://kinoa.to) is a free site for watching films and series, with a social side built around the player: profiles, a feed, comments, messages and rooms for watching together. It started as a search box and a player, and everything else came one release at a time.
+[Kinoa](https://kinoa.to) is a free site for watching films and series, with a social side built around the player: profiles, a feed, comments, messages and rooms for watching together. It started as a search, a few shelves of titles and a player, and everything else came one release at a time.
 
 | People a month | Accounts     | Online since  |
 | -------------- | ------------ | ------------- |
-| Around 30,000  | Around 1,000 | November 2025 |
+| Around 40,000  | Around 1,100 | November 2025 |
 
 <BrowserWindow
   url="kinoa.to"
   src="/projects/kinoa/hero.webp"
   video="/projects/kinoa/hero.mp4"
-  alt="Kinoa's home page in the dark theme: typing spirited into the search bar under the headline What do you want to watch? brings up Spirited Away and four other results, the arrow keys move a highlight down the list, and clearing the field makes the small white creature on the bar's edge tear up"
+  alt="Kinoa's home page in the dark theme: typing spirited into the search bar under the headline brings up Spirited Away and four other results, the arrow keys move a highlight down the list, and clearing the field makes the small white creature on the bar's edge tear up"
   caption="Search answers as you type."
 />
 
@@ -152,17 +152,6 @@ Around the player sits a small social network:
   size="full"
 />
 
-## Sports
-
-The sports hub leads with whatever is live and what starts next, across football, basketball, motor sports and more. Every match has its own page with the score or kickoff time above a single player that can switch between streams.
-
-<ProjectImage
-  src="/projects/kinoa/sports.webp"
-  alt="The Sports hub: category chips from All and football to cricket, then Live now with match cards, each marked Live"
-  caption="Sports, led by what's live."
-  size="full"
-/>
-
 ## In your language
 
 Kinoa takes the language from the browser until you pick one, and every string in the interface is translated. Arabic and Hebrew get the whole layout mirrored right to left. Titles, overviews and genres arrive in the visitor's language wherever The Movie Database (TMDB) has them, and numbers and runtimes are written the way that language writes them. Here is how the top of Your Name's page reads in five languages:
@@ -300,7 +289,7 @@ English is the source for every string. A check in CI, `pnpm check:i18n`, compar
       src: "/projects/kinoa/home-desktop.webp",
       frame: "browser",
       url: "kinoa.to",
-      alt: "Kinoa's home page in the light theme: the headline What do you want to watch? above the search bar, with the creature peeking over its edge",
+      alt: "Kinoa's home page in the light theme: the headline above the search bar, with the creature peeking over its edge",
       caption: "The home page in the light theme.",
     },
     {

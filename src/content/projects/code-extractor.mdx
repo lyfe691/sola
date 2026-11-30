@@ -1,6 +1,6 @@
 # A browser extension that saves a page and its files as a ZIP
 
-[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) is a Chrome and Edge extension that downloads the page in the current tab as one ZIP file. The archive holds the HTML and every stylesheet, script and image it references, in folders that mirror the servers they came from, and the HTML's links are rewritten to point at the saved copies. I built it in August 2024 to study how other sites are put together, and around 6,000 people use it now, according to the Chrome Web Store.
+[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) is a Chrome and Edge extension that downloads the page in the current tab as one ZIP file. The archive holds the HTML and every stylesheet, script and image it references, in folders that mirror the servers they came from, and the HTML's links are rewritten to point at the saved copies. I built it in August 2024 to study how other sites are put together, and around 7,000 people use it now, according to the Chrome Web Store.
 
 <BrowserWindow
   url="htmx.org"
@@ -12,18 +12,18 @@
 
 ## Saving a page
 
-The popup has one button. Clicking it reads the page in the active tab, fetches every file the page links to and packs everything into a ZIP named after the site, here `htmx.org.zip`, and Chrome then asks where to save it. On htmx.org, building the archive took under a second.
+The popup has one button. Clicking it reads the page in the active tab, fetches every file the page links to and packs everything into a ZIP named after the site with its dots turned into dashes, here `htmx-org.zip`, and Chrome then asks where to save it. On htmx.org, building the archive took under a second.
 
 Pages that can't be scripted, such as `chrome://` and `edge://` pages, `about:` pages and other extensions' pages, get an error in the popup instead.
 
 ## What the archive holds
 
-The ZIP opens to one folder named after the site, with `index.html` at its top. Every other file sits under a folder named after the server it came from, followed by that server's own path. htmx.org's stylesheet, scripts and images land under `htmx.org/htmx.org/`, and the script for its GitHub star button under `buttons.github.io/`, so two servers' files with the same name can't collide. The copy of htmx.org held 53 files and 2.4 MB, and the site's Atom feed was one of them: the page links it from a `<link>` tag, which the extension collects like a stylesheet.
+The ZIP opens to one folder with the same name, with `index.html` at its top. Every other file sits under a folder named after the server it came from, again with dashes for dots, followed by that server's own path. htmx.org's stylesheet, scripts and images land under `htmx-org/htmx-org/`, and the script for its GitHub star button under `buttons-github-io/`, so two servers' files with the same name can't collide. The dashes are there for macOS: Finder shows a folder whose name ends in `.app`, as a site on `vercel.app` would, as an application and hides what's inside. The copy of htmx.org held 53 files and 2.4 MB, and the site's Atom feed was one of them: the page links it from a `<link>` tag, which the extension collects like a stylesheet.
 
 <ProjectImage
   src="/projects/code-extractor/zip-contents.webp"
   alt="The contents of htmx.org.zip, 53 files and 2.4 MB: a htmx.org folder with index.html, a buttons.github.io folder with buttons.js, and a second htmx.org folder with atom.xml, favicon.svg, css/site.css, 44 images and four scripts"
-  caption="What the ZIP for htmx.org holds."
+  caption="What the ZIP for htmx.org holds, from before version 1.4, when the names kept their dots."
   size="full"
 />
 
@@ -71,7 +71,7 @@ Back in the popup, `DOMParser` turns the HTML into a document that stays inert: 
                   url = new URL(url, baseUrl).href;
               }
               const urlObject = new URL(url);
-              let path = urlObject.hostname + urlObject.pathname;
+              let path = toFolderName(urlObject.hostname) + urlObject.pathname;
               path = path.startsWith('/') ? path.slice(1) : path;
               path = path.replace(/\\/\\//g, '/');
               resources.push({ url, path });
@@ -85,25 +85,25 @@ Back in the popup, `DOMParser` turns the HTML into a document that stays inert: 
   highlight="16,19,22-23"
 />
 
-Every reference is resolved against the tab's address first, so every form becomes a full URL. The hostname and path of that URL then do two jobs: they are the file's path inside the archive, and they replace the attribute's value in the HTML. For a page at `https://example.com/blog/post.html`:
+Every reference is resolved against the tab's address first, so every form becomes a full URL. The hostname, with its dots turned into dashes by `toFolderName`, and the path of that URL then do two jobs: they are the file's path inside the archive, and they replace the attribute's value in the HTML. For a page at `https://example.com/blog/post.html`:
 
 | Written in the page        | Resolved to                        | Saved and linked as        |
 | -------------------------- | ---------------------------------- | -------------------------- |
-| `/css/site.css`            | `https://example.com/css/site.css` | `example.com/css/site.css` |
-| `../img/logo.png`          | `https://example.com/img/logo.png` | `example.com/img/logo.png` |
-| `//cdn.example.com/lib.js` | `https://cdn.example.com/lib.js`   | `cdn.example.com/lib.js`   |
-| `/app.js?v=3`              | `https://example.com/app.js?v=3`   | `example.com/app.js`       |
+| `/css/site.css`            | `https://example.com/css/site.css` | `example-com/css/site.css` |
+| `../img/logo.png`          | `https://example.com/img/logo.png` | `example-com/img/logo.png` |
+| `//cdn.example.com/lib.js` | `https://cdn.example.com/lib.js`   | `cdn-example-com/lib.js`   |
+| `/app.js?v=3`              | `https://example.com/app.js?v=3`   | `example-com/app.js`       |
 
 The saved `index.html` sits at the top of the site's folder, so the new relative path leads to the saved file. Query strings are dropped along the way, since a cache-busting `?v=3` is not part of a file name.
 
-Two tags from htmx.org as the server sent them, then as they read in the saved `index.html`, where `XMLSerializer` writes them back in XHTML style:
+Two tags from htmx.org as the server sent them, then as they read in the saved `index.html`. The document is written back with `outerHTML`, so the tags stay HTML and an attribute without a value gets an empty one:
 
 ```text
 <link rel="stylesheet" href="/css/site.css">
 <script async defer src="https://buttons.github.io/buttons.js"></script>
 
-<link rel="stylesheet" href="htmx.org/css/site.css" />
-<script async="" defer="" src="buttons.github.io/buttons.js"></script>
+<link rel="stylesheet" href="htmx-org/css/site.css">
+<script async="" defer="" src="buttons-github-io/buttons.js"></script>
 ```
 
 ### Fetching from other servers
