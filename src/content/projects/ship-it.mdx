@@ -1,0 +1,246 @@
+# A December game about growing an agency, one door a day
+
+Ship It by Christmas is the Christmas campaign of nadlo, the web agency in Baden where I'm doing my internship: a game in the browser in which you run a small digital agency through December. You start in a garage with one laptop, take jobs off a cork board, hire a team and move into bigger offices, and every day from the 1st to the 24th an Advent door opens with something for the agency behind it. I built it at nadlo, and it went live at [shipit.nadlo.ch](https://shipit.nadlo.ch) on 1 December 2026, in English, German, French and Italian.
+
+The game keeps the real calendar. A day in the game is a day in December, and the team goes on working while nobody is looking, so a visit can be a minute over a coffee or an evening at the board. Players who sign in with LinkedIn or Google race on a public leaderboard, and at Christmas nadlo sends the top three a small reward by post.
+
+<ProjectImage
+  src="/projects/ship-it/hero.webp"
+  video="/projects/ship-it/hero.mp4"
+  alt="The loft on 9 December, a team of nine at their desks under fairy lights: a click on the cork board glides the camera to it, a click on the small job Wolkenschlitten opens its offer on the clipboard, Take the job pins it under Small jobs, and a run of clicks pours cups into it, the coffee count falling, until it ships in a burst of confetti and the money lands on the counter"
+  caption="Taking a small job and pouring coffee into it until it ships."
+  size="full"
+/>
+
+The pictures on this page come from a local copy of the game, built from its source. Apart from the naming, which starts a new agency, they show agencies that the game's own season simulation had played up to that day. The first screens at the end are the live site.
+
+## Naming the agency
+
+The first screen sits over the garage on a snowy street, and the first thing a player does is name the agency. The game suggests one, such as "Scope Creep & Sons" or "Final_v7_REAL", and **Another one** draws the next. **Open the garage** glides the camera to the front door, where the name inks itself onto a paper sign one character at a time, and back in the garage the furniture arrives. Then six people from nadlo, drawn as stickers, walk the new boss through the first jobs.
+
+<ProjectImage
+  src="/projects/ship-it/naming.webp"
+  video="/projects/ship-it/naming.mp4"
+  alt="The naming sheet on the clipboard over the garage, reading Mulled Pixels; Open the garage glides the camera to the green front door, where the name inks itself onto a paper sign under the wreath, then pulls back to the garage as the desks, the calendar, the tree and the board appear"
+  caption="The name goes on the door."
+  size="full"
+/>
+
+## The board and the coffee
+
+Work comes in on the cork board. Offers come in three sizes, each with its pay, and every job has two kinds of work on it: development, the blue bar, and design, the green one. Developers are faster at the first and designers at the second, and either helps with the other at half speed. A small job is sized to about three minutes of the team's work and a medium one to fifteen, so someone who stays ships something every few minutes, while a large job can take hours.
+
+The team works on its own, and coffee speeds it up. In the board's close-up, a click on a running job pours a cup into it, each cup a tenth of a minute of the whole team's work, and the machine refills one cup a minute. The machine itself can be upgraded through ten levels, each brewing a stronger cup.
+
+A medium or large job can also be promised for a time. The time on offer is a tenth sooner than the team would manage alone, so keeping it takes coffee, a training or a hire, and the sheet says which. Kept, the work left pays half as much again and the client comes back as a regular; late, it pays a fifth less. While someone is in the room, a courier comes to the front door now and then with a rush job, which the team drops everything for, and leaves again if nobody answers.
+
+<IPhone
+  src="/projects/ship-it/phone-offer.webp"
+  alt="An offer on a phone: the clipboard risen from the bottom over the studio's board, for Leihtanne, Christmas trees for rent, collected in January, at CHF 1,274, 42 reputation and 16 minutes of work, with Promise 17:14 for CHF 1,911 in red, Just take it for CHF 1,274, and a pencilled note reading Pays more on time, less when late"
+  caption="An offer, with a time to promise."
+/>
+
+## A team, and bigger offices
+
+An empty desk is a hire. Developers and designers do the work; an account manager brings one more offer to the board and adds to the pay of every new one, and a marketing manager adds reputation instead. Everyone trains up to level 10, and the last five levels add less and cost far more. Every regular hire is one of seventeen people from nadlo who agreed to be in the game, drawn by luck until all seventeen are on the team, and invented characters come after them. A hire walks in through the front door, hangs up their coat and sits down at the desk that was clicked.
+
+Reputation opens new kinds of client along the way, from local shops and startups to scale-ups, corporates and, last, the North Pole, and each new kind opens the next office:
+
+| Office       | Desks and slots   | To move in                           |
+| ------------ | ----------------- | ------------------------------------ |
+| Garage       | 2 desks, 1 slot   | Where every agency starts            |
+| Studio       | 4 desks, 2 slots  | 30 reputation and CHF 1,000          |
+| Loft         | 8 desks, 3 slots  | 16,000 reputation and CHF 15,000     |
+| Agency floor | 14 desks, 4 slots | 125,000 reputation and CHF 300,000   |
+| nadlo office | 20 desks, 5 slots | 440,000 reputation and CHF 1,000,000 |
+
+Hires and training cost five times as much in each office as in the one before. Each office stands in its own street: the garage beside a house with a garden fence, the studio in an attic above two shops, the loft by a yard strung with lights, and the agency floor over a bakery and a bookshop, across from the market stalls.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/ship-it/garage.webp",
+      alt: "The garage on the evening of 1 December: two people at desks among boxes, a bike on the wall, the board, the calendar and a small tree, beside a house with a garden fence in the snow; the note under the counters reads The studio is ready: click the moving flyer",
+      caption: "The garage, on day 1.",
+    },
+    {
+      src: "/projects/ship-it/studio.webp",
+      alt: "The studio on 3 December: an attic office with four people at their desks, above two shops with striped awnings on a snowy street; the note under the counters reads To the loft, 6,157 of 16,000 reputation",
+      caption: "The studio, on day 3.",
+    },
+    {
+      src: "/projects/ship-it/loft.webp",
+      alt: "The loft on 9 December: a brick-walled office with nine people along a row of desks, a sofa corner and a tree, by a yard strung with lights",
+      caption: "The loft, on day 9.",
+    },
+    {
+      src: "/projects/ship-it/agency-floor.webp",
+      alt: "The agency floor on 14 December: sixteen people at their desks, a glass meeting room and a table-tennis table, above a bakery and a bookshop, across the street from market stalls",
+      caption: "The agency floor, on day 14.",
+    },
+  ]}
+  columns={2}
+/>
+
+The moving flyer on the board says when the next office is ready. **Pack the boxes** pulls the camera back from the old office, the new one builds up out of the night, and the team walks in to its desks. The last move is into the nadlo office, beside a clock tower with mountains painted behind it.
+
+<ProjectImage
+  src="/projects/ship-it/move.webp"
+  video="/projects/ship-it/move.mp4"
+  alt="The agency floor's board with the moving flyer for the nadlo office lit up; its sheet lists 20 desks and 5 project slots, North Pole done and CHF 1,000,000; Pack the boxes pulls the camera back from the agency floor, the nadlo office builds up floor first out of the night, and the team walks to its desks under a clock tower with mountains behind"
+  caption="Moving into the nadlo office."
+  size="full"
+/>
+
+## Twenty-four doors
+
+The Advent calendar hangs on the office wall with its doors shuffled, the way a real one's are, and today's door glows red. Behind each is one of six kinds of thing:
+
+| Behind the door  | Doors                | What it gives                                                              |
+| ---------------- | -------------------- | -------------------------------------------------------------------------- |
+| A gift           | 1, 6, 13, 20         | Money, worth two hours of the team's work                                  |
+| A decoration     | 2, 9, 19             | Fairy lights, a snow globe and an office dog, in the room from then on     |
+| A special client | 3, 7, 11, 14, 17, 22 | A job that pays half as much again, for a client with a website of its own |
+| A dilemma        | 4, 8, 12, 15, 18, 23 | A choice between money and reputation                                      |
+| A holiday hire   | 5, 10, 16, 21        | A developer or designer at level 3, who brings their own desk              |
+| Christmas Eve    | 24                   | The season card, with the agency's rank                                    |
+
+A door missed on its day still opens later, at what it was worth on its own day, and every door opened on its day hangs an ornament on the office's tree.
+
+<ProjectImage
+  src="/projects/ship-it/holiday-hire.webp"
+  video="/projects/ship-it/holiday-hire.mp4"
+  alt="The loft on the morning of 10 December with Open door 10 on the note under the counters; a click on the Advent calendar glides the camera to it, door 10 glows red and swings open on a holiday hire, a developer at level 3 described as a retired cable car engineer who comments every line of code, and back in the room the new hire walks in through the front door and across the office"
+  caption="Door 10: a holiday hire, who brings a desk."
+  size="full"
+/>
+
+The dilemmas are small stories from agency life, each with an answer for money and one for reputation. On day 12, a client's small change before launch turns out to be a whole new checkout: bill it as a change request, or find the small change inside it.
+
+<IPhone
+  src="/projects/ship-it/dilemma.webp"
+  alt="On a phone, the loft's Advent calendar with door 12 just opened, and the clipboard risen over it with the dilemma Just one small change: A tweak before launch, the client says. It turns out to be a whole new checkout. Its answers are Bill it as a change request for CHF 78,447 and Find the small change in it for 1,307 reputation, with Decide later under them"
+  caption="Door 12's dilemma, on a phone."
+/>
+
+## Clients who write back
+
+Every job that ships hangs on the client wall as a framed web page, newest first. The client of a medium or large job also writes a thank-you card, tucked into the frame as an envelope until it's read. The cards are picked, not written on the fly: 170 of them ship with the game, each tagged with the facts it fits, such as the job's size, whether it went live at night or on a weekend, whether the client is a regular and whether a promise was kept, and the agency's seed picks one of those that fit. Every word a player reads ships with the game; none of it is generated while it runs.
+
+<ProjectImage
+  src="/projects/ship-it/thank-you-card.webp"
+  alt="The client wall in close-up with the frame for Docht & Söhne, marked with a gold star, open on the clipboard: an online shop for hand-dipped candles, shipped 7 December, with the client's card in handwriting, On time, as promised. Reto lit a candle for it, which in our shop is the highest honour, signed Margrit and stamped On time, above CHF 69,255 and 3,375 reputation and the buttons Open the site and Save card"
+  caption="A special client's frame, with its thank-you card."
+  size="full"
+/>
+
+The six special clients from the calendar get more. Their frames wear a gold star, and **Open the site** opens the client's website in a browser window over the office: a whole site written for the game, from the candle makers' shop to the fondue hut's bookings, signed with the agency's name.
+
+<ProjectImage
+  src="/projects/ship-it/client-site.webp"
+  alt="The Docht & Söhne website open in a browser window over the office: Hand-dipped candles from Kerzlingen since 1931, the headline Candles dipped thirty times, by hand, since 1931, a Shop the candles button and a drawing of four lit candles, with Built by Mulled Pixels in the corner"
+  caption="The candle makers' website, built by the agency."
+  size="full"
+/>
+
+## Coming back
+
+The team works for up to a day after the last visit, and when nobody has done anything for a quarter of an hour and a slot stands free, it takes the job with the most reputation off the board itself. What shipped meanwhile doesn't land on the counters straight away: it waits by the front door as parcels, one for each job, under a note that says what came in, and **Unpack** puts it on the counters.
+
+<ProjectImage
+  src="/projects/ship-it/away.webp"
+  alt="The loft after a night away, with parcels by the front door and the note While you were away: seven clients wrote back, seven projects shipped for CHF 237,006 and 11,550 reputation, the team took on seven jobs, and a red Unpack button for CHF 237,006"
+  caption="Back after a night away."
+  size="full"
+/>
+
+## How it's built
+
+The game is a Next.js app. The office is a Three.js scene drawn with React Three Fiber, and everything over it, from the counters to the clipboard, is HTML made to look like paper. Every rule of the game is a pure TypeScript function of the agency's state, the time and a seed, in a module with no browser code in it, which the browser and the server both call. Supabase holds the accounts and the leaderboard, and GitHub Actions deploys every push to main that passes the checks.
+
+### A room with no model files
+
+Nothing in the office is loaded from a model or a texture. Every desk, car, tree and person is built in code from simple shapes such as rounded boxes and capsules, and the people are one figure, dressed for each person. Each office is its own module, loaded when the agency moves in and cleared from memory a moment after it leaves. Settings has a quality switch from low to high, and on auto a frame-rate watchdog steps the room down on a device that can't keep up. On a phone the room fills the screen, the clipboard rises from the bottom edge and the camera keeps what was tapped above it; the two layouts are composed separately rather than one stretched into the other.
+
+The sounds, from a cup being poured to a door's latch, are made in the browser with the Web Audio API, and the one recording is a licensed bossa nova record that plays softly under them.
+
+### One set of rules on both sides
+
+A leaderboard for a game that runs in the browser is only as good as its scores, and a browser can be made to claim anything. So a signed-in player's page records every call it makes to the rules, with its time, from a cup of coffee to an opened door, and uploads them. A route on the server replays them with the same rules module from the same build, starting from the last state it verified, and compares where the replay ends with what the page says it has. Only the server's result goes on the board. Time passing needs no entry, since the rules play the minutes between two calls exactly.
+
+For a replay to land on the same numbers, the rules can't use anything that differs between JavaScript engines. `Math.pow` is one: the spec lets it be approximate, so the rules raise a number to a power by plain multiplication.
+
+<CodeBlock
+  code={`/**
+   * base * mult^n by repeated multiplication. Math.pow is only approximated by
+   * the spec and may differ by one ulp between engines (Safari's and the
+   * server's); plain multiplication is exact everywhere, so a replay on the
+   * server lands on the same numbers as the player's browser.
+   */
+  function repeatMul(base: number, mult: number, n: number): number {
+    let v = base;
+    for (let i = 0; i < n; i++) v *= mult;
+    return v;
+  }
+  /** LEVEL_MULT for every level up to SENIOR_LEVEL, SENIOR_MULT for every one above it. */
+  function levelOutput(level: number): number {
+    const junior = repeatMul(BASE_OUTPUT, LEVEL_MULT, Math.min(level, SENIOR_LEVEL) - 1);
+    return repeatMul(junior, SENIOR_MULT, level - SENIOR_LEVEL);
+  }`}
+  fileName="src/rules/queries.ts"
+  lang="ts"
+  highlight="9"
+/>
+
+What an upload can meet on the server:
+
+| The upload                                | What the server does                                     |
+| ----------------------------------------- | -------------------------------------------------------- |
+| Its calls replay to what the page shows   | The verified score goes on the board                     |
+| The replay ends somewhere else            | Its own state goes back to the page, which takes it      |
+| A call the game could never have recorded | Refused                                                  |
+| An agency another account already holds   | Refused: the seed is the whole game, one agency per seed |
+| A second agency on the same account       | The player chooses which one stays                       |
+
+The boards stop at 18:00 on 24 December, and door 24's season card shows the final rank once the server has counted it.
+
+### Balanced by simulation
+
+A game you can play once a day or all evening has to be fair to both. `pnpm sim` plays whole seasons on the rules with simulated players who keep fixed habits, on worker threads and over 30 seeds, and checks every change to what the rules pay against these targets:
+
+| Simulated player                                 | Target over the season                              |
+| ------------------------------------------------ | --------------------------------------------------- |
+| One ten-minute visit a day, at 08:00             | Moves on days 2, 6, 12 and 19, each within a day    |
+| Four five-minute visits a day                    | 1.3 to 1.5 times the once-a-day player's reputation |
+| The same four visits, one of them twenty minutes | At most twice the once-a-day player's               |
+| Present all day                                  | At most twice the once-a-day player's               |
+| An auto-clicker                                  | At most 1.1 times the twenty-minute player's        |
+
+The same simulation draws the catch-up line. An agency that stands under 70 percent of what the once-a-day player has by that hour, because it started late, gets the startup boost: its team works twice as fast and earns double reputation until it's back on the line, so someone who joins halfway through December can still place.
+
+Type checking, ESLint and the Vitest unit tests run on every push. Scripted playthroughs in headless Chromium, written with Playwright, play the first two minutes as a new visitor does, a whole season through all five offices, a late start on day 20, returns after time away and promises, and check what the screen shows at each step.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/ship-it/intro-desktop.webp",
+      frame: "browser",
+      url: "shipit.nadlo.ch",
+      alt: "The live first screen at shipit.nadlo.ch: the garage on its winter street, and on the clipboard A December game by nadlo, Ship It by Christmas, One garage, one laptop and twenty-four days to grow an agency, a red Start button and Already playing? Sign in",
+      caption: "The first screen, live.",
+    },
+    {
+      src: "/projects/ship-it/intro-phone.webp",
+      frame: "iphone",
+      alt: "The same first screen on a phone, the clipboard risen from the bottom edge under the garage",
+      caption: "Live, on a phone.",
+    },
+    {
+      src: "/projects/ship-it/phone-office.webp",
+      frame: "iphone",
+      alt: "The nadlo office on a phone, the clock tower above it and the counters reading CHF 2M, 1.1M reputation and 250 cups",
+      caption: "Day 22, on a phone.",
+    },
+  ]}
+  columns={3}
+/>

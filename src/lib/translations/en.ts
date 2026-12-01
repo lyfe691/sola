@@ -492,6 +492,8 @@ export const en = {
         tagline: "Run a tiny agency through December, one door a day",
         description:
           "Ship It by Christmas is nadlo's Christmas campaign: a 3D browser game in which you run a tiny digital agency through December. You take on jobs, hire a team and move into bigger offices, and a new Advent door opens each day. The office is built in code with Three.js, and players who sign in go on a public leaderboard, where a score counts only once the server has replayed the agency's moves under the same rules.",
+        overview:
+          "I built Ship It by Christmas at nadlo as the agency's Christmas campaign for 2026, and it opened at shipit.nadlo.ch on 1 December. It is a Next.js app with the office drawn in React Three Fiber, and the same TypeScript rules run in the browser and on the server, which replays a signed-in player's moves before their score goes on the leaderboard.",
       },
       gameServer: {
         title: "Game Server",
@@ -504,6 +506,8 @@ export const en = {
         tagline: "Career sparring, in one app with perspectas.ch",
         description:
           "worklifesparring.ch is the career-sparring site of perspectas gmbh, for experienced specialists and managers working out their next step: the offers, a free check-in to book, and past clients telling it in their own words. It runs in the same Next.js app as perspectas.ch, which serves whichever site the domain asks for, so the two share one build, one deployment and one Sanity project, on a hosting plan that covers a single Node.js site.",
+        overview:
+          "worklifesparring.ch is where perspectas gmbh offers career sparring: sessions with the firm's two partners for experienced specialists and managers who are working out their next step. The site is in German, and I built it into the Next.js app that already served perspectas.ch, so one app now answers for both domains.",
       },
     },
   },

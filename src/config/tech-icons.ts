@@ -324,6 +324,7 @@ const FILE_TECH: Record<string, string> = {
   rs: "Rust",
   py: "Python",
   ps1: "PowerShell",
+  lua: "Lua",
 };
 
 const LANG_TECH: Record<string, string> = {
@@ -348,6 +349,7 @@ const LANG_TECH: Record<string, string> = {
   dockerfile: "Docker",
   rust: "Rust",
   python: "Python",
+  lua: "Lua",
   console: "CLI",
 };
 

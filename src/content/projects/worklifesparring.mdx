@@ -1,0 +1,219 @@
+# A career-sparring site that runs in perspectas.ch's app
+
+[worklifesparring.ch](https://www.worklifesparring.ch) is the website of the career sparring that perspectas gmbh, the firm behind [perspectas.ch](/projects/perspectas), offers to experienced specialists and managers. I designed and built it as a freelance project. It went live at the end of September 2026, in place of an older site on the same domain, and I kept working on it with the client through November.
+
+It isn't a second app. The firm's hosting plan includes a single Node.js site, and perspectas.ch already ran on it, so I built worklifesparring.ch into the same Next.js app. Each request gets the site its domain asks for, and the two share one build, one deployment and one Sanity project.
+
+<BrowserWindow
+  url="www.worklifesparring.ch"
+  src="/projects/worklifesparring/home-desktop.webp"
+  video="/projects/worklifesparring/home-desktop.mp4"
+  alt="The worklifesparring.ch home page arriving: the bar drops in, a pill reading Karriere- & Laufbahngestaltung für Fach- und Führungskräfte appears beside two blurred faces, the sentences Potenziale erkennen. Entscheidungen treffen. Perspektiven gestalten. come in word by word with each full stop landing as a yellow dot, a paragraph fades up, and the page scrolls to a wide photograph of a man seen from behind in front of steep rock towers, with his saying on a card and his name blurred"
+  caption="Three sentences, each closed by the wordmark's dot."
+/>
+
+## The home page follows the brief
+
+The home page is built from the sections of the client's brief, in the order the client set: the promise, why sparring, the three questions the method follows, a free check-in with the partners, the offers, how sparring differs from coaching, past clients in their own words, and the question every page ends on. It speaks to the reader as «du», where perspectas.ch says «Sie».
+
+The design keeps perspectas.ch's yellow dot and its text face, Roboto, and changes the rest. Headings are set in Poppins, the typeface of the worklifesparring wordmark, which only this site loads. The page alternates between an off-white ground and the beige the partners' portraits are shot on, and sections are set apart by that change of ground and by space, never by lines. The dot closes the three sentences of the hero, and on every other page it is the title's full stop.
+
+What the sparring brings together is four cards, two by two, that meet at a single point, and the dot sits on it. On a phone they stack and the meeting point goes.
+
+<ProjectImage
+  src="/projects/worklifesparring/why-desktop.webp"
+  alt="Berufliche Entwicklung beginnt mit Klarheit. above a short paragraph, then Worklifesparring verbindet: beside four beige cards, Coaching, Beratung, Arbeitsmarkt- und Recruitingwissen and Umsetzung, whose inner corners meet at a yellow dot"
+  caption="Four cards, one dot."
+  size="full"
+/>
+
+The method follows three questions: Wo stehe ich? Wo will ich hin? Wie komme ich dorthin? Each is a card with a numbered disc, the first one yellow because that's where everyone starts, and small arrows bridge the gaps between them. The methods a step works with sit at its foot as tags. Side by side the three cards share their rows, so titles, texts and tags start on one line whatever their length. The offers page reuses the cards for how a sparring runs, where the yellow first step is the free check-in.
+
+<ProjectImage
+  src="/projects/worklifesparring/method-desktop.webp"
+  alt="On the beige band, Du bestimmst, was als Nächstes kommt. above three white cards numbered 1 to 3, the first disc yellow, titled Wo stehe ich?, Wo will ich hin? and Wie komme ich dorthin?, each with its methods as tags at the foot and arrows in the gaps between the cards"
+  caption="Three questions as three steps."
+  size="full"
+/>
+
+Further down, one band stays dark in both schemes, with «Coaching ist gut. Sparring geht weiter.» beside one of the partners' own photographs, chalked hands before a training, in place of a stock photo. Like perspectas.ch, the site follows the visitor's light or dark setting; here the switch sits at the end of the footer.
+
+## A free check-in
+
+Every sparring starts with a free 20-minute check-in, online. On the home page it's a card beside the two partners' portraits: the twenty minutes set large, the four questions the call clears up as numbered rows, and the button to book it.
+
+Every check-in button on the site, in the bar, on that card or on an offer, opens the same sheet, from the right on a computer and from the bottom on a phone. It first asks whom the call is with and shows the two partners side by side, each with whom they're for. Picking one slides the sheet on to that partner's booking calendar, embedded under a header that names the check-in, with a way back and a link to the calendar's own page. A button that already names a partner, like the one on each profile on the about page, opens straight on that calendar. Once the calendar reports a booking, the header confirms it.
+
+<ProjectImage
+  src="/projects/worklifesparring/check-in.webp"
+  video="/projects/worklifesparring/check-in.mp4"
+  alt="The home page's check-in section: two blurred portraits beside a beige card reading 20 Min., Check-in, online und kostenlos, with four numbered questions and the button 20 Minuten Check-in buchen; the button slides in a sheet from the right titled Mit wem möchtest du sprechen?, with a card for each partner, faces and names blurred, and each card's shadow deepens as the pointer rests on it before the sheet closes"
+  caption="The check-in sheet, on its first step."
+  size="full"
+/>
+
+## Three offers, side by side
+
+The offers sit on one beige tray as three cards, from a single session to six over twelve weeks. A bar of segments heads each card, its number of sparrings out of the most any offer has, so the difference shows before anything is read. Under it come the name, the price, what the offer is for, the check-in button, the facts that set it apart, what every offer includes and whom it suits. Side by side the cards share their rows, so each of those parts starts on one line in all three and they read as a comparison.
+
+<ProjectImage
+  src="/projects/worklifesparring/offers-desktop.webp"
+  alt="Three white cards on a beige tray, Individual, Package 1 Standort & Perspektive and Package 2 Perspektive & Umsetzung, headed by bars with one, three and six of six segments yellow; each shows its price in CHF, blurred here, a claim, a Check-in buchen button, the number of sparrings, the duration and the focus themes, the same three included items, and whom it suits"
+  caption="Three offers, read across."
+  size="full"
+/>
+
+The rest of the offers page explains how a sparring runs, then sets out the method box: ten focus themes as numbered tiles, so that «4 Fokusthemen» in an offer has something to count against. The fine print follows as questions and answers. The client can switch the prices off in the Studio, and then they disappear everywhere, including from the structured data search engines read.
+
+## Stories in their own words
+
+On the home page, one story stands large on a beige panel and four more sit beside it, each cut to a single sentence and who said it, all at once rather than on a timer. The stories page has them whole, one card each. The sentence the home page quotes isn't repeated above the story. It's marked where it stands in the text, a shade darker, and underlined in the yellow as if by hand when it scrolls into view. On a wide screen the people stand in a list beside their stories, and a card glides to the person whose story you're reading: the last one whose top has passed a line 30 percent down the screen.
+
+<ProjectImage
+  src="/projects/worklifesparring/stories.webp"
+  video="/projects/worklifesparring/stories.mp4"
+  alt="The page Stimmen aus dem Sparring.: a list of six people on the left and their stories on white cards on the right; as the page scrolls, a white card in the list glides from the first person to the second and then the third, and one sentence in each story is underlined in yellow as it comes into view; names and photos are blurred, inside the stories too"
+  caption="The list follows the story you're reading."
+  size="full"
+/>
+
+## One app, two domains
+
+Both domains point at the same app. perspectas.ch links to the new site from its bar, and its old page for private clients now leads there.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/worklifesparring/perspectas-ch.webp",
+      frame: "browser",
+      url: "www.perspectas.ch",
+      alt: "The perspectas.ch home page: the headline perspectas gmbh – Partner für Personalfragen with a yellow full stop, the line Beratung. Recruiting. Projekte. and two buttons, under a bar whose last link is Worklifesparring with an arrow; the partners' faces and names are blurred",
+      caption: "perspectas.ch, with the new site in its bar.",
+    },
+    {
+      src: "/projects/worklifesparring/worklifesparring-ch.webp",
+      frame: "browser",
+      url: "www.worklifesparring.ch",
+      alt: "The worklifesparring.ch home page: the three sentences centred in Poppins, each ending in a yellow dot, a paragraph under them and the top of the photograph",
+      caption: "worklifesparring.ch, from the same build.",
+    },
+  ]}
+  columns={2}
+/>
+
+Before each page request, Next.js runs the app's `proxy.ts`, Next.js 16's name for middleware, and it reads the Host header. A request for worklifesparring.ch is rewritten into the folder that holds that site's pages, so `/angebote` is served by `app/worklifesparring/angebote/page.tsx` while the address bar keeps `/angebote`. The internal path answers with a permanent redirect to the public one on either domain, so no page has two addresses. Every other host is perspectas.ch and passes through untouched.
+
+<CodeBlock
+  code={`export function proxy(request: NextRequest) {
+    const host = request.headers.get("host")
+    const { pathname, search } = request.nextUrl
+    const internal =
+      pathname === WLS_PREFIX || pathname.startsWith(\`\${WLS_PREFIX}/\`)
+    // the public form of an internal path: /worklifesparring/angebote → /angebote
+    const publicPathname = pathname.slice(WLS_PREFIX.length) || "/"
+    if (isWlsHost(host)) {
+      if (internal) {
+        const canonical = new URL(wlsUrl)
+        const scheme =
+          request.headers.get("x-forwarded-proto")?.split(",")[0].trim() ??
+          request.nextUrl.protocol.replace(":", "")
+        const origin =
+          host?.toLowerCase() === canonical.host
+            ? canonical.origin
+            : \`\${scheme}://\${host}\`
+        const target = new URL(publicPathname, origin)
+        target.search = search
+        return NextResponse.redirect(target, 308)
+      }
+      const url = request.nextUrl.clone()
+      url.pathname = pathname === "/" ? WLS_PREFIX : \`\${WLS_PREFIX}\${pathname}\`
+      return NextResponse.rewrite(url)
+    }
+    if (internal) {
+      // on the dev server, localhost:3000 hands over to worklifesparring.localhost:3000
+      const local = host?.startsWith("localhost")
+      const origin = local
+        ? \`\${request.nextUrl.protocol}//worklifesparring.\${host}\`
+        : wlsUrl
+      const target = new URL(publicPathname, origin)
+      target.search = search
+      return NextResponse.redirect(target, 308)
+    }
+    return NextResponse.next()
+  }`}
+  fileName="proxy.ts"
+  lang="ts"
+  highlight="8,20,22-24,34"
+/>
+
+The redirect doesn't trust the request URL, which behind the host's reverse proxy may name neither the domain nor the scheme: on the live domain it uses the canonical address, anywhere else the Host and X-Forwarded-Proto headers. The proxy only sees pages: build files, API routes and anything with a file extension are the same on both domains, apart from `robots.txt` and `sitemap.xml`, which each domain answers for itself. On my machine the split works the same way on `worklifesparring.localhost`, since browsers send every `*.localhost` address to the computer itself.
+
+| Request                                             | Answer                                                 |
+| --------------------------------------------------- | ------------------------------------------------------ |
+| `www.worklifesparring.ch/angebote`                  | The offers page, from `app/worklifesparring/angebote/` |
+| `worklifesparring.ch/angebote`                      | 308 to `www.worklifesparring.ch/angebote`              |
+| `www.worklifesparring.ch/worklifesparring/angebote` | 308 to `www.worklifesparring.ch/angebote`              |
+| `www.perspectas.ch/worklifesparring/angebote`       | 308 to `www.worklifesparring.ch/angebote`              |
+| `www.perspectas.ch/privatkunden`                    | 308 to `www.worklifesparring.ch`                       |
+| `www.worklifesparring.ch/projekte`                  | 404, inside this site's own bar and footer             |
+| `/robots.txt` and `/sitemap.xml`                    | Each domain's own, naming its own pages                |
+
+The root layout is the document for both sites, with the text face, the theme and the smooth scrolling, and its metadata is perspectas.ch's. worklifesparring.ch's layout replaces every field of it: the title template, the description, the Open Graph tags, the robots rule, and structured data that describes a professional service with its offers. Its icons and share image are files in its own folder, which Next.js prefers over the root's. Its `robots.txt` is a route handler, because the file convention only exists at the root of the app, where perspectas.ch's lives. And a catch-all route sends any unknown address to the site's own 404 page, inside its bar and footer; without it, Next.js would show perspectas.ch's.
+
+One part needed care. The server renders a worklifesparring page at its internal path, while the browser shows the public one, so anything that reads the path, like the bar marking the current page, would render differently on the two sides, and React would report a hydration mismatch. The bar, which both sites share, takes a function that maps the path to its public form first.
+
+## One Studio for both
+
+Both sites are edited in the same Sanity Studio. Every text on worklifesparring.ch is in one document, «Worklifesparring», with its sections listed in page order and closed until opened. A section appears under every tab where the client might look for it: the check-in invitation on the home page is under both «Startseite» and «Check-in». Every text the site prints is a required field, and the code has no fallback: without the document a build stops, rather than publishing pages with gaps.
+
+What the two sites have in common is entered once. The partners' names, portraits, contact lines and booking calendars come from the team entries perspectas.ch already uses, and the legal pages share their text. The stories are a selection of perspectas.ch's testimonials, each picked by reference with one sentence for the home page. The Studio warns when that sentence isn't word for word in the quote, and the site falls back to the quote's first sentence:
+
+<CodeBlock
+  code={`export async function getStories(
+    picks: WlsContent["testimonials"]["stories"]
+  ): Promise<Story[]> {
+    const all = await getTestimonials()
+    return picks.flatMap(({ id, excerpt }) => {
+      const testimonial = all.find((entry) => entry._id === id)
+      if (!testimonial) return []
+      return [
+        {
+          ...testimonial,
+          excerpt: testimonial.quote.includes(excerpt)
+            ? excerpt
+            : firstSentence(testimonial.quote),
+        },
+      ]
+    })
+  }`}
+  fileName="lib/worklifesparring/data.ts"
+  lang="ts"
+  highlight="4,11-13"
+/>
+
+So a testimonial hidden on perspectas.ch disappears from worklifesparring.ch too. And since the cached pages are tagged with the types of document they read, publishing a new portrait refreshes the pages that show it on both sites.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/worklifesparring/offers-dark.webp",
+      frame: "browser",
+      url: "www.worklifesparring.ch/angebote",
+      alt: "The offers page in the dark scheme: the title So viel Sparring, wie du brauchst. with a yellow full stop, a short lead and the top of the three offer cards on a dark tray, with yellow segment bars and the prices blurred",
+      caption: "The offers in the dark scheme.",
+    },
+    {
+      src: "/projects/worklifesparring/home-mobile.webp",
+      frame: "iphone",
+      alt: "The home page on a phone: the pill reading Karriere- & Laufbahngestaltung beside two blurred faces, the three sentences over five lines with their yellow dots, the paragraph and the top of the photograph",
+      caption: "Home on a phone.",
+    },
+    {
+      src: "/projects/worklifesparring/check-in-mobile.webp",
+      frame: "iphone",
+      alt: "The check-in sheet risen from the bottom of a phone: Mit wem möchtest du sprechen?, two partner cards with blurred faces and names and a Termin wählen button each, and the four questions the check-in clears up",
+      caption: "The check-in on a phone.",
+    },
+  ]}
+  columns={3}
+/>

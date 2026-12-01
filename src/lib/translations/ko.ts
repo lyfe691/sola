@@ -486,6 +486,8 @@ export const ko = {
         tagline: "작은 에이전시와 보내는 12월, 하루에 문 하나",
         description:
           "Ship It by Christmas는 nadlo의 크리스마스 캠페인으로, 작은 디지털 에이전시를 12월 내내 운영하는 3D 브라우저 게임입니다. 일감을 맡고 팀을 고용하고 더 큰 사무실로 옮겨 가며, 매일 어드벤트 캘린더의 문이 하나씩 열립니다. 사무실은 Three.js로 코드에서 만들어졌습니다. 로그인한 플레이어는 공개 순위표에 오르지만, 점수는 서버가 같은 규칙으로 에이전시의 행동을 다시 재생한 뒤에야 인정됩니다.",
+        overview:
+          "저는 nadlo에서 에이전시의 2026년 크리스마스 캠페인으로 Ship It by Christmas를 만들었고, 12월 1일 shipit.nadlo.ch에서 공개되었습니다. 사무실을 React Three Fiber로 그리는 Next.js 앱이며, 같은 TypeScript 규칙이 브라우저와 서버에서 함께 돌아갑니다. 서버는 로그인한 플레이어의 행동을 다시 재생한 뒤에야 점수를 순위표에 올립니다.",
       },
       gameServer: {
         title: "게임 서버",
@@ -498,6 +500,8 @@ export const ko = {
         tagline: "perspectas.ch와 한 앱에서 돌아가는 커리어 스파링",
         description:
           "worklifesparring.ch는 perspectas gmbh의 커리어 스파링 사이트로, 다음 단계를 정리하려는 경험 많은 전문가와 관리자를 위한 곳입니다. 서비스 소개, 무료 체크인 예약, 그리고 스파링을 거친 사람들이 직접 전하는 이야기가 있습니다. perspectas.ch와 같은 Next.js 앱에서 돌아가며, 요청이 들어온 도메인에 맞는 사이트를 보여 줍니다. 그래서 두 사이트가 빌드 하나, 배포 하나, Sanity 프로젝트 하나를 함께 쓰고, Node.js 사이트를 하나만 포함하는 호스팅 요금제로 충분합니다.",
+        overview:
+          "worklifesparring.ch는 perspectas gmbh가 커리어 스파링을 제공하는 곳입니다. 다음 단계를 정리하려는 경험 많은 전문가와 관리자가 회사의 두 파트너와 스파링을 합니다. 사이트는 독일어이고, 저는 이미 perspectas.ch를 제공하던 Next.js 앱 안에 이 사이트를 만들었습니다. 그래서 이제 앱 하나가 두 도메인에 응답합니다.",
       },
     },
   },

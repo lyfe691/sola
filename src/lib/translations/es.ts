@@ -495,6 +495,8 @@ export const es = {
         tagline: "Una pequeña agencia durante diciembre, una puerta al día",
         description:
           "Ship It by Christmas es la campaña de Navidad de nadlo: un juego 3D de navegador en el que diriges una pequeña agencia digital durante diciembre. Aceptas encargos, contratas a un equipo y te mudas a oficinas más grandes, y cada día se abre una nueva puerta del calendario de Adviento. La oficina está construida en código con Three.js, y quien inicia sesión entra en una clasificación pública, donde una puntuación solo cuenta cuando el servidor ha vuelto a jugar los movimientos de la agencia con las mismas reglas.",
+        overview:
+          "Construí Ship It by Christmas en nadlo como la campaña de Navidad de la agencia para 2026, y abrió en shipit.nadlo.ch el 1 de diciembre. Es una aplicación de Next.js cuya oficina dibuja React Three Fiber, y las mismas reglas en TypeScript se ejecutan en el navegador y en el servidor, que vuelve a jugar los movimientos de quien inicia sesión antes de que su puntuación entre en la clasificación.",
       },
       gameServer: {
         title: "Servidor de juegos",
@@ -507,6 +509,8 @@ export const es = {
         tagline: "Sparring de carrera, en la misma app que perspectas.ch",
         description:
           "worklifesparring.ch es el sitio de sparring de carrera de perspectas gmbh, para especialistas y directivos con experiencia que quieren aclarar su próximo paso: las ofertas, un check-in gratuito para reservar y antiguos clientes que lo cuentan con sus propias palabras. Funciona en la misma aplicación de Next.js que perspectas.ch, que sirve un sitio u otro según el dominio, así que los dos comparten un build, un despliegue y un proyecto de Sanity, en un plan de hosting que incluye un solo sitio de Node.js.",
+        overview:
+          "En worklifesparring.ch, perspectas gmbh ofrece sparring de carrera: sesiones con los dos socios de la empresa para especialistas y directivos con experiencia que quieren aclarar su próximo paso. El sitio está en alemán, y lo construí dentro de la aplicación de Next.js que ya servía perspectas.ch, así que ahora una sola aplicación responde a los dos dominios.",
       },
     },
   },

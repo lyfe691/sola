@@ -38,6 +38,9 @@ Ordered by current relevance. Each has its own deep-dive page.
 - [Thoughts](https://sola.ysz.life/projects/thoughts.md): Minimal personal site for reflections and notes, with a custom guestbook.
 - [Taco](https://sola.ysz.life/projects/taco.md): Website about my brother's dog, built as a reusable Next.js template with English, Spanish and Japanese pages and a blog.
 - [Vault](https://sola.ysz.life/projects/vault.md): Local sandbox for learning OpenID Connect, where Keycloak issues the tokens, a FastAPI service verifies them and the identity setup is declared in Terraform — Keycloak, FastAPI, Terraform, Next.js.
+- [Ship It by Christmas](https://sola.ysz.life/projects/ship-it.md): nadlo's Christmas game in the browser: run a small agency through December in a 3D office built in code, one Advent door a day, with a leaderboard where the server replays every signed-in agency under the same rules before its score counts. Built at nadlo — Next.js, React Three Fiber, Three.js, Supabase.
+- [Game Server](https://sola.ysz.life/projects/game-server.md): Seventeen small games for a client's mobile app, which opens each at its own address and in the app's colours. Leaderboards and online rooms run on Nakama, and sixteen of the games play without it. Built at nadlo, not publicly accessible — React (Vite), Nakama, Lua, Docker.
+- [worklifesparring.ch](https://sola.ysz.life/projects/worklifesparring.md): Career-sparring site of perspectas gmbh for experienced specialists and managers. It runs in the same Next.js app as perspectas.ch, which serves whichever site the domain asks for. Freelance — Next.js, Sanity, Tailwind CSS.
 
 ## Optional
 

@@ -555,6 +555,8 @@ export const PROJECTS: ProjectMeta[] = [
     art: { preset: "almond", seed: 2 },
     role: "nadlo",
     sourcePrivate: true,
+    slug: "ship-it",
+    deepDive: {},
   },
   {
     id: "game-server",
@@ -580,6 +582,8 @@ export const PROJECTS: ProjectMeta[] = [
     art: { preset: "irises", seed: 3 },
     role: "nadlo",
     sourcePrivate: true,
+    slug: "game-server",
+    deepDive: {},
   },
   {
     id: "worklifesparring",
@@ -601,5 +605,7 @@ export const PROJECTS: ProjectMeta[] = [
     art: { preset: "caramel", seed: 2 },
     role: "freelance",
     sourcePrivate: true,
+    slug: "worklifesparring",
+    deepDive: {},
   },
 ];

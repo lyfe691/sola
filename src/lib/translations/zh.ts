@@ -479,6 +479,8 @@ export const zh = {
         tagline: "经营一家小公司过十二月，每天开一扇门",
         description:
           "Ship It by Christmas 是 nadlo 的圣诞活动：一款 3D 浏览器游戏，你要在整个十二月经营一家小型数字代理公司。接项目、招团队、搬进更大的办公室，每天还会打开一扇新的降临节日历门。办公室是用 Three.js 在代码里搭出来的。登录的玩家会进入公开排行榜，但只有在服务器按同样的规则重放这家公司的操作之后，分数才算数。",
+        overview:
+          "我在 nadlo 把 Ship It by Christmas 做成了这家公司 2026 年的圣诞活动，它于 12 月 1 日在 shipit.nadlo.ch 上线。它是一个 Next.js 应用，办公室由 React Three Fiber 绘制；同一套 TypeScript 规则同时在浏览器和服务器上运行，服务器会先重放登录玩家的操作，再把分数放上排行榜。",
       },
       gameServer: {
         title: "游戏服务器",
@@ -491,6 +493,8 @@ export const zh = {
         tagline: "职业陪练网站，与 perspectas.ch 共用一个应用",
         description:
           "worklifesparring.ch 是 perspectas gmbh 的职业陪练网站，面向想理清下一步的资深专业人员和管理者：介绍服务内容，可以预约免费的初次沟通，还有参加过陪练的人用自己的话讲述的经历。它和 perspectas.ch 跑在同一个 Next.js 应用里，按访问的域名返回对应的网站，所以两个网站共用一次构建、一次部署和一个 Sanity 项目，一个只含一个 Node.js 站点的托管方案就够用了。",
+        overview:
+          "worklifesparring.ch 是 perspectas gmbh 提供职业陪练的网站：想理清下一步的资深专业人员和管理者，可以和公司的两位合伙人进行陪练。网站是德语的，我把它建在原本就在运行 perspectas.ch 的 Next.js 应用里，所以现在一个应用同时响应两个域名。",
       },
     },
   },

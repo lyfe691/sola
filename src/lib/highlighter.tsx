@@ -6,12 +6,14 @@ const languages = {
   bash: () => import("shiki/langs/shellscript.mjs"),
   css: () => import("shiki/langs/css.mjs"),
   diff: () => import("shiki/langs/diff.mjs"),
+  docker: () => import("shiki/langs/docker.mjs"),
   hcl: () => import("shiki/langs/hcl.mjs"),
   html: () => import("shiki/langs/html.mjs"),
   java: () => import("shiki/langs/java.mjs"),
   javascript: () => import("shiki/langs/javascript.mjs"),
   json: () => import("shiki/langs/json.mjs"),
   jsx: () => import("shiki/langs/jsx.mjs"),
+  lua: () => import("shiki/langs/lua.mjs"),
   markdown: () => import("shiki/langs/markdown.mjs"),
   powershell: () => import("shiki/langs/powershell.mjs"),
   python: () => import("shiki/langs/python.mjs"),
@@ -23,6 +25,7 @@ const languages = {
 };
 
 const aliases: Record<string, keyof typeof languages> = {
+  dockerfile: "docker",
   js: "javascript",
   md: "markdown",
   ps1: "powershell",

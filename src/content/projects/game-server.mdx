@@ -1,0 +1,351 @@
+# Seventeen small games and the server they share
+
+At nadlo, the web agency in Baden where I'm doing my internship, I built the games inside a client's mobile app and the server behind them: seventeen small games, from chess and connect four to minesweeper, 2048 and a road-crossing game in 3D. The app opens one game at a time, each at its own address and in the app's own colours. Leaderboards and online rooms run on Nakama, an open-source game server, with two Lua modules of mine and CockroachDB behind it, and sixteen of the games don't need it to play. The games and Nakama ship together as one Docker image. I built it in May and June 2026.
+
+The games were made for tablets, upright or on their side, and fit any screen, so the figures here show them at phone size.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/chess.webp",
+      frame: "iphone",
+      alt: "Chess against the computer on medium, a few moves into a queen's gambit: White's e-pawn is selected, with dots on e3 and e4 where it can go, and the computer's panel shows it a pawn up",
+      caption: "Chess against the computer.",
+    },
+    {
+      src: "/projects/game-server/crossy.webp",
+      video: "/projects/game-server/crossy.mp4",
+      frame: "iphone",
+      alt: "The road-crossing game in 3D: a white chicken hops up from the start, between trees and across roads with cars coming both ways, as the score climbs from 0 to 16",
+      caption: "The road-crossing game.",
+    },
+    {
+      src: "/projects/game-server/2048.webp",
+      frame: "iphone",
+      alt: "2048 with a 64, a 32 and a 16 on the board, at 520 points after 66 moves",
+      caption: "2048.",
+    },
+  ]}
+  columns={3}
+/>
+
+## One address per game
+
+The app shows a game in an iframe pointed at its address, such as `/chess` or `/2048`. The seventeen fall into five kinds:
+
+| Kind                 | Games                                                                          | Online                              |
+| -------------------- | ------------------------------------------------------------------------------ | ----------------------------------- |
+| Board and card games | Chess, connect four, reversi, battleship and a card game for four              | Rooms, or play against the computer |
+| Drawing              | Draw and guess, for two                                                        | Rooms only                          |
+| Puzzles              | Sudoku, minesweeper, 2048, a word game, a number-path puzzle and a memory game | A leaderboard                       |
+| Arcade               | Snake, falling blocks, the road-crossing game and a flying game                | A leaderboard                       |
+| Dice                 | A dice game for up to four players                                             | A leaderboard                       |
+
+The same address tells the game how to look, so the app needs nothing else to start one:
+
+| In the address | Sets                                        | Example                      |
+| -------------- | ------------------------------------------- | ---------------------------- |
+| `lang`         | One of four languages                       | `?lang=en`                   |
+| `accent`       | One brand colour                            | `?accent=0f766e`             |
+| `theme`        | A whole palette for light and dark, encoded | Written by the catalog below |
+| `scheme`       | Light, dark, or both, following the device  | `?scheme=dark`               |
+| `room`         | A room to join on arrival                   | `?room=K7M2Q`                |
+
+They didn't start as one app. At first every game was a single HTML file with everything inlined, which the client's app embedded as pasted markup. That broke with the first online rooms: the room list in chess also shows rooms opened in connect four, and tapping one has to carry the room code over to the other game. A pasted file runs without an origin of its own, so it couldn't hand the code on. So I moved the games into one web app with a route for each, the multiplayer games first and the rest after them. Tapping a room from another game now changes the route inside the same iframe, and that game joins the room as it opens. Each game is still its own download, fetched when its address is opened, so chess never waits for the 3D engine.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/minesweeper.webp",
+      frame: "iphone",
+      alt: "Minesweeper twelve seconds in: an opening cleared from the middle of the board, five flags on cells the numbers prove are mines, and the hint Tap to reveal · long-press to flag at the bottom",
+      caption: "Minesweeper.",
+    },
+    {
+      src: "/projects/game-server/pairs.webp",
+      frame: "iphone",
+      alt: "The memory game with five of eight pairs found, mountains, suns, stars, fish and moons, and six cards still face down, after 8 moves in 13 seconds",
+      caption: "The memory game.",
+    },
+    {
+      src: "/projects/game-server/tetris.webp",
+      frame: "iphone",
+      alt: "Falling blocks in play: a stack of coloured pieces at the bottom of a dark well, the next four pieces lined up on the right, and a score of 288",
+      caption: "Falling blocks.",
+    },
+  ]}
+  columns={3}
+/>
+
+## In the app's colours
+
+The app can pass its brand in one of two sizes: one accent colour, or a whole palette of shadcn's colour tokens, with a set for light and a set for dark. It comes in the address when a game opens, or as a message to a game that's already open, which changes in place without reloading.
+
+<IPhone
+  src="/projects/game-server/theme.webp"
+  video="/projects/game-server/theme.mp4"
+  alt="2048 in progress: as tiles slide, the page, the board's empty cells and the restart button change from the default black and white to teal, then violet, then amber, and the amber palette switches to its dark set"
+  caption="Palettes sent mid-game."
+/>
+
+Every game draws its page, cards, buttons and borders from the same tokens, so one palette reaches all seventeen. The tints that mark a selected square or the last move are mixed from the palette's main colour, so they follow too. What makes each game itself stays as it is: the tiles in 2048, the discs in connect four, the scenery of the 3D game. The games that draw on a canvas or in WebGL read the colours again whenever the palette or the light and dark mode changes. A scheme of light or dark locks the mode and hides the game's own switch for it.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/palette-dice.webp",
+      frame: "iphone",
+      alt: "The dice game in a teal palette: five dice after the first roll, a teal Roll again button with 2 left, and the score card for two players with Player 1's column tinted teal",
+      caption: "The dice game.",
+    },
+    {
+      src: "/projects/game-server/palette-connect4.webp",
+      frame: "iphone",
+      alt: "Connect four against the computer in the same teal palette: the page and the empty holes tinted teal, the red and yellow discs unchanged",
+      caption: "Connect four.",
+    },
+    {
+      src: "/projects/game-server/palette-sudoku.webp",
+      frame: "iphone",
+      alt: "Sudoku in the same teal palette: the selected cell and its row, column and box tinted, the number keys in pale teal and the restart button in teal",
+      caption: "Sudoku.",
+    },
+  ]}
+  columns={3}
+/>
+
+The links don't have to be written by hand. The server has a catalog page that players never see: you pick a language, a scheme and an accent or paste a shadcn theme, watch it on a game in a preview beside the controls, and copy each game's link, which carries the whole palette inside it. A wizard can also turn one or two brand colours into a prompt for ChatGPT, whose answer pastes straight back in.
+
+## Playing without Nakama
+
+Once a game has loaded it runs entirely on the device, and sixteen of the seventeen need nothing more to play. The eleven without rooms keep their scores on the device, the board and card games all have a computer opponent, and only draw and guess needs a second person online.
+
+A finished game sends its score to that game's leaderboard. When Nakama can't be reached the score waits on the device, and the next time any of the games reaches Nakama, the waiting scores are sent too.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/offline-gameover.webp",
+      frame: "iphone",
+      alt: "Falling blocks after the stack reached the top: a card reading A new best., You raised your high score., a score and best of 286, and Play again and Leaderboard buttons",
+      caption: "The score waits.",
+    },
+    {
+      src: "/projects/game-server/offline-leaderboard.webp",
+      frame: "iphone",
+      alt: "The leaderboard dialog reading Couldn't reach the leaderboard. with a Try again button, and the player Player_4F2A at the bottom with buttons to rename and to switch player",
+      caption: "The leaderboard says so.",
+    },
+  ]}
+  columns={2}
+/>
+
+Nobody signs in. Several people can share one device, each under their own name, and each name has an ID of its own on that device, which Nakama accepts as a device login. So every player gets their own account and their own place on the boards. Renaming moves your record on the game's board to the new name, and if Nakama says the name is taken, the old one comes back.
+
+One image also runs with parts of Nakama switched off, for an install that wants the games without leaderboards or without rooms. The container reads two switches when it starts, and a third turns both off at once:
+
+| Switched off | What changes                                                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------- |
+| Leaderboards | The high-score buttons and boards leave the single-player games                                   |
+| Multiplayer  | The board and card games play only against the computer, and draw and guess is marked unavailable |
+| Both         | Player names and the roster disappear too                                                         |
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/offline-lobby.webp",
+      frame: "iphone",
+      alt: "Chess with rooms switched off: the game's card reading Play against the computer. and a single Vs computer button, with no room list and nothing to create a room",
+      caption: "Chess, computer only.",
+    },
+    {
+      src: "/projects/game-server/offline-drawguess.webp",
+      frame: "iphone",
+      alt: "Draw and guess with rooms switched off: a crossed-out signal icon and the message Not available in this deployment, This game needs online features, which are turned off here.",
+      caption: "Draw and guess, unavailable.",
+    },
+  ]}
+  columns={2}
+/>
+
+## Against the computer
+
+Chess, connect four and reversi each have a search of their own, which runs in a Web Worker so the board keeps answering taps while the computer thinks. It goes one move deeper at a time until it reaches its depth or its time runs out, and the difficulty sets both:
+
+| Game         | Easy                 | Medium               | Hard                    |
+| ------------ | -------------------- | -------------------- | ----------------------- |
+| Chess        | 2 moves deep, 250 ms | 4 moves deep, 700 ms | As deep as 2.2 s allows |
+| Connect four | 2 moves deep, 150 ms | 6 moves deep, 500 ms | 10 moves deep, 1.2 s    |
+| Reversi      | 2 moves deep, 200 ms | 5 moves deep, 600 ms | 8 moves deep, 1.5 s     |
+
+A move here is one side's turn. The easier levels also leave room for chance: easy chess picks among the moves within 80 centipawns, less than a pawn, of the best one, and connect four and reversi add a random nudge to each move's score on easy and medium. Connect four looks at the centre columns first and reversi at the corners, which lets the search cut more branches.
+
+<IPhone
+  src="/projects/game-server/connect4.webp"
+  video="/projects/game-server/connect4.mp4"
+  alt="Connect four against the computer on medium: red discs are dropped one column at a time, the computer answers each with a yellow disc a moment later, and the bottom rows fill up"
+  caption="Connect four on medium."
+/>
+
+Battleship's computer doesn't search. On easy it fires at random, on medium it follows a hit along the ship's line, and on hard it also hunts on a checkerboard pattern and skips the water around sunk ships, where the rules allow no other ship. In the card game, computer players fill the empty seats.
+
+## How it's built
+
+The games are one Vite app in React 19 and strict TypeScript, with shadcn on Base UI and Tailwind for the shared parts. Each game lives in its own folder with a small manifest: its logo, its colour and a function that loads it. Adding a game is that folder, one line in the registry and its name and tagline in the four languages, plus a line on the server if it has a leaderboard or rooms. A shared kit holds what the single-player games have in common: the game loop, the overlays, the settings, the leaderboard and the player roster. Inside that, each game draws however suits it: the DOM for boards and cards, a 2D canvas for snake, falling blocks, the flying game and the drawing board, and three.js for the road-crossing game. Every sound is synthesised in the browser, so the games ship no audio files. 143 Vitest tests cover the game engines, the palette handling and the online switches.
+
+### Rooms across all the games
+
+Nakama keeps a match in memory and relays its messages, so no game has server code of its own. What it needed from me was one list of open rooms that every game can read. `mp_lobby.lua` keeps it as rows in Nakama's storage that only the server can read or write, and the games reach it through five calls that check every field: register a room, look one up by its code, update how many seats are taken, remove it, and list them all.
+
+A room code is five characters from a set without 0, O, 1, I and B, which are easy to misread. The list leaves out rooms older than thirty minutes, rooms of games it doesn't know and rooms that are full. It never hands out the match itself, either: joining goes through the lookup, which checks the room's age again at that moment. Abridged from the list call:
+
+<CodeBlock
+  code={`for _, entry in ipairs(results) do
+    local raw = entry.value
+    local val = (type(raw) == "table") and raw or {}
+    local seats = sanitize_seats(val.seats)
+    local filled = sanitize_filled(val.filled, seats)
+    if type(val.match_id) == "string"
+      and type(val.ts) == "number"
+      and (now - val.ts) <= MP_ROOMS_TTL_MS
+      and val.game and ALLOWED_GAMES[val.game]
+      and filled < seats then
+      out[#out + 1] = {
+        game = val.game,
+        code = entry.key,
+        tc = val.tc or "",
+        host = val.host or "",
+        ts = val.ts,
+        seats = seats,
+        filled = filled,
+      }
+    end
+  end`}
+  fileName="nakama/modules/mp_lobby.lua"
+  lang="lua"
+  highlight="8-10"
+/>
+
+Each lobby asks for the list every four seconds while it's on screen, and shows its own game's rooms or every game's.
+
+### Who decides a move
+
+Because Nakama only relays, the games settle among themselves whose word counts, and that depends on what each player is allowed to see:
+
+| Game                         | Who decides                                   | Why                                                                                                   |
+| ---------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Chess, connect four, reversi | Both players' games, each checking every move | Both see the whole board, so each runs its own engine                                                 |
+| Battleship                   | The player being fired at                     | Fleets are never sent, so only the defender's game knows whether a shot hits                          |
+| Draw and guess               | Whoever is drawing                            | Only the drawer's game knows the word, so it checks guesses, reveals hints, scores and ends the turn  |
+| The card game for four       | The player who opened the room                | Their game deals and plays the rules, and sends each player a view that holds only that player's hand |
+
+No message settles who goes first: both games compare the two players' IDs, and the smaller one starts, so they agree without asking each other. A player who drops out and comes back asks the other side for the game so far and rebuilds it, along with the clocks in the timed games.
+
+### Scores that wait for Nakama
+
+When a score can't be written, it goes into a queue in local storage, which keeps the last fifty. Each entry carries its board and which way that board counts, so any game can send any other game's scores. Draining the queue sends only the best waiting score per board: eight boards count up, and three count down, fewest moves in the memory game and fastest time in minesweeper and sudoku, with time breaking ties between equal move counts in the memory game.
+
+<CodeBlock
+  code={`export function drainQueue(): Entry[] {
+    const q = readQueue();
+    if (q.length === 0) return [];
+    writeQueue([]);
+    const optimal = new Map<string, Entry>();
+    for (const e of q) {
+      const prev = optimal.get(e.leaderboardId);
+      if (!prev || isBetter(e, prev)) optimal.set(e.leaderboardId, e);
+    }
+    return Array.from(optimal.values());
+  }
+  function isBetter(a: Entry, b: Entry): boolean {
+    if (a.sort === 'asc') {
+      if (a.score !== b.score) return a.score < b.score;
+      return a.subscore < b.subscore;
+    }
+    if (a.score !== b.score) return a.score > b.score;
+    return a.subscore > b.subscore;
+  }`}
+  fileName="app/src/nakama/queue.ts"
+  lang="ts"
+  highlight="8,13-15"
+/>
+
+### A palette, checked before it applies
+
+Whatever arrives, in the address or in a message, goes through one function before anything is drawn. The palette is applied as one injected stylesheet, with a rule for light and one for dark, so `sanitizeTokens` keeps only the 25 tokens a brand may set and drops any value that could break out of its declaration: semicolons, braces, quotes, backslashes, comment openers, angle brackets, or anything longer than 64 characters. Each surface comes paired with its text colour, and a pair that arrives half-set is dropped whole, so a brand background never sits under the default text. An accent on its own also sets the focus ring and picks white or near-black text for buttons by how light it is.
+
+<CodeBlock
+  code={`export function composeTheme(intent: ThemeIntent): ComposedTheme {
+    const rawLight = sanitizeTokens(intent.light ?? {})
+    const rawDark = sanitizeTokens(intent.dark ?? {})
+    const hasPalette = Object.keys(rawLight).length > 0 || Object.keys(rawDark).length > 0
+    const palLight = lockUnpairedSurfaces(rawLight)
+    const palDark = lockUnpairedSurfaces(rawDark)
+    const accent = normalizeAccent(intent.accent)
+    let light: TokenMap = { ...palLight }
+    let dark: TokenMap = { ...palDark }
+    if (accent) {
+      const fg = accentForeground(accent)
+      const derived: TokenMap = {
+        "--primary": accent, "--ring": accent,
+        "--sidebar-primary": accent, "--sidebar-ring": accent,
+        "--primary-foreground": fg, "--sidebar-primary-foreground": fg,
+      }
+      light = { ...derived, ...light }
+      dark = { ...derived, ...dark }
+    }
+    const mode = hasPalette ? "full" : accent ? "accent" : null
+    return { mode, light, dark }
+  }`}
+  fileName="app/src/theme-tokens.ts"
+  lang="ts"
+  highlight="2-3,5-6,17-18"
+/>
+
+### One image
+
+A tag in the form `vYYYY.MM.NNN` starts a GitHub Actions workflow that builds the image and pushes it to GitHub's container registry, and the host updates by pulling it. The image holds the built games behind nginx and Nakama with its Lua modules, both kept running by supervisord. CockroachDB runs in its own container beside it, and its volume keeps the leaderboards and rooms through every update. The Nakama binary is copied out of Heroic Labs' official image onto a Debian base, because it won't run on Alpine's musl. Abridged:
+
+<CodeBlock
+  code={`FROM node:24-alpine AS build
+  WORKDIR /build
+  COPY app/package.json app/package-lock.json ./app/
+  RUN npm --prefix app ci --no-audit --no-fund
+  COPY app ./app
+  # Sentinel base — the container rewrites /__BASE__/ to BASE_PATH at start.
+  RUN VITE_BASE=/__BASE__/ npm --prefix app run build
+  # Debian (glibc) base — the Nakama binary is glibc-linked and won't run on musl.
+  FROM nginx:1.27 AS runtime
+  COPY --from=heroiclabs/nakama:3.22.0 /nakama/nakama /usr/local/bin/nakama
+  COPY nakama/modules /nakama/data/modules
+  COPY --from=build /build/app/dist /opt/spa`}
+  fileName="production.Dockerfile"
+  lang="dockerfile"
+  highlight="7,10-11"
+/>
+
+The build can't know the path the games will be served under, so it builds against a placeholder that the container rewrites to the real path when it starts. It rebuilds the served files from an untouched copy on every start, so a restart never rewrites them twice. The same start writes the browser's settings, Nakama's address and the two switches, into a small `config.js`, waits for the database, runs Nakama's migrations and hands over to supervisord. One image therefore serves any path with any switches and no rebuild, and its health check asks both Nakama and nginx whether they're up.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/dark-battleship.webp",
+      frame: "iphone",
+      alt: "Battleship against the computer in the dark theme: the enemy waters above, with hits in orange and misses as rings, and the player's own fleet below with the computer's hits on it",
+      caption: "Battleship after dark.",
+    },
+    {
+      src: "/projects/game-server/dark-bumble.webp",
+      frame: "iphone",
+      alt: "The flying game's start screen in the dark theme: a dark card over a pixel-art garden, with a bee in a round frame, the best score, the player's name, the chosen bee and a green Play button",
+      caption: "The flying game.",
+    },
+    {
+      src: "/projects/game-server/dark-trail.webp",
+      frame: "iphone",
+      alt: "The number-path puzzle's start screen in the dark theme: a path drawn through the numbers 1, 2 and 3, the line Connect the numbers. Fill every cell., Puzzle 1 and a Play button",
+      caption: "The number-path puzzle.",
+    },
+  ]}
+  columns={3}
+/>

@@ -494,6 +494,8 @@ export const de = {
         tagline: "Eine kleine Agentur durch den Dezember, ein Türchen pro Tag",
         description:
           "Ship It by Christmas ist die Weihnachtskampagne von nadlo: ein 3D-Browsergame, in dem man eine kleine Digitalagentur durch den Dezember führt. Man nimmt Aufträge an, stellt ein Team ein und zieht in grössere Büros, und jeden Tag öffnet sich ein neues Adventstürchen. Das Büro ist mit Three.js in Code gebaut, und wer sich anmeldet, kommt auf eine öffentliche Rangliste, auf der ein Ergebnis erst zählt, wenn der Server die Züge der Agentur nach denselben Regeln nachgespielt hat.",
+        overview:
+          "Ich habe Ship It by Christmas bei nadlo als Weihnachtskampagne der Agentur für 2026 gebaut; seit dem 1. Dezember läuft es auf shipit.nadlo.ch. Es ist eine Next.js-App, deren Büro React Three Fiber zeichnet, und dieselben Regeln in TypeScript laufen im Browser und auf dem Server, der die Züge angemeldeter Spieler nachspielt, bevor ihr Ergebnis auf die Rangliste kommt.",
       },
       gameServer: {
         title: "Game-Server",
@@ -506,6 +508,8 @@ export const de = {
         tagline: "Karriere-Sparring, in einer App mit perspectas.ch",
         description:
           "worklifesparring.ch ist die Karriere-Sparring-Website der perspectas gmbh, für erfahrene Fach- und Führungskräfte, die ihren nächsten Schritt klären wollen: die Angebote, ein kostenloser Check-in zum Buchen und Stimmen aus dem Sparring in eigenen Worten. Sie läuft in derselben Next.js-App wie perspectas.ch, die je nach Domain die passende Website ausliefert. So teilen sich beide einen Build, ein Deployment und ein Sanity-Projekt, auf einem Hosting-Abo, das genau eine Node.js-Website umfasst.",
+        overview:
+          "Auf worklifesparring.ch bietet die perspectas gmbh Karriere-Sparring an: Sparrings mit den beiden Partnern der Firma für erfahrene Fach- und Führungskräfte, die ihren nächsten Schritt klären wollen. Die Website ist deutschsprachig, und ich habe sie in die Next.js-App eingebaut, die schon perspectas.ch auslieferte. So bedient jetzt eine App beide Domains.",
       },
     },
   },
