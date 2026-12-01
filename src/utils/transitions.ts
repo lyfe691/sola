@@ -28,7 +28,7 @@
 // UI controls. A gentle easeOutCubic (not a front-loaded quint), so a short
 // hover or menu transition glides instead of snapping.
 export const EASE_OUT = [0.33, 1, 0.68, 1] as const;
-// A small surface popping into place: tooltips, the toast, a swapped label.
+// A small surface popping into place: the toast, a swapped label.
 // Front-loaded, so only for things small enough to arrive in one step.
 export const EASE_EXPO = [0.16, 1, 0.3, 1] as const;
 // Something already on screen going from one state to another and back: a
@@ -65,14 +65,12 @@ export const FLIGHT_BACK = {
 export const SWAP = { duration: 0.14, ease: EASE_EXPO } as const;
 
 // ---- Glide (a surface following what it holds, and moving with it) ----
-// The tooltip between triggers and labels.
-export const GLIDE = { type: "spring", duration: 0.32, bounce: 0.1 } as const;
-// GLIDE as physics: the same curve from rest (within 0.2px). motion starts
-// every retarget of a duration spring from rest, so a box taking a new size
+// A 0.32s spring with a 0.1 bounce, written as physics: motion starts every
+// retarget of a duration spring from rest, so a box taking a new size
 // mid-glide would stop dead and set off again; this one keeps its speed.
 // It is at rest within half a pixel and under 20px/s: the creep past that
 // is invisible, and kept a box clipped (and a PDF in it undrawn) for 150ms
-// more. A <Morph>'s box and its parts.
+// more. A <Morph>'s box and its parts, and the tooltip between triggers.
 export const GLIDE_SPRING = {
   type: "spring",
   stiffness: 702.4,

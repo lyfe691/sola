@@ -10,7 +10,8 @@
  * it in; from there it springs from trigger to trigger, resizing as it goes,
  * while the label cross-fades. Reopening within the warm window skips the
  * delay. `arrow` hangs the surface from the theme callout's tail, which keeps
- * pointing at the trigger when the viewport pushes the surface aside.
+ * pointing at the trigger when the viewport pushes the surface aside. A side
+ * with no room for the surface gives way to the opposite one.
  */
 
 import {
@@ -45,7 +46,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { tailDrop, tailDropEdge, tailEdge, tailFill } from "@/lib/tail-path";
 import { cn } from "@/lib/utils";
-import { EASE_EXPO, GLIDE, SWAP } from "@/utils/transitions";
+import { EASE_OUT, GLIDE_SPRING, SWAP } from "@/utils/transitions";
 
 type Side = "top" | "right" | "bottom" | "left";
 
@@ -81,16 +82,10 @@ const GAP = 6;
 const MARGIN = 8;
 /** a leave waits this long (ms), so crossing between triggers doesn't close */
 const GRACE = 80;
-// The pop springs like the glide, so opening and travelling read as one
-// motion; opacity settles first so it never hangs half-visible.
-const POP = {
-  default: { type: "spring", duration: 0.25, bounce: 0.15 },
-  opacity: { duration: 0.12, ease: EASE_EXPO },
-} as const;
-// Leaving is quicker and quieter than arriving.
-const UNPOP = { duration: 0.1, ease: EASE_EXPO };
-const REPOP = { duration: 0.12, ease: EASE_EXPO };
-const RISE = 3;
+// Scale and opacity share one tween, so the pop reads as a single motion.
+const POP = { duration: 0.2, ease: EASE_OUT } as const;
+const UNPOP = { duration: 0.14, ease: EASE_OUT } as const;
+const REPOP = { duration: 0.12, ease: EASE_OUT } as const;
 const ARROW_W = 16;
 const ARROW_H = 6;
 /** how far short of the trigger the tail's tip stops */
@@ -99,6 +94,19 @@ const TIP_GAP = 3;
 const RADIUS = 18;
 const TAIL = tailFill(ARROW_W, ARROW_H);
 const TAIL_EDGE = tailEdge(ARROW_W, ARROW_H);
+const OPPOSITE: Record<Side, Side> = {
+  top: "bottom",
+  bottom: "top",
+  left: "right",
+  right: "left",
+};
+/** per side, the turn that points the tail (drawn pointing up) at the trigger */
+const TURN: Record<Side, string> = {
+  top: "180deg",
+  bottom: "0deg",
+  left: "90deg",
+  right: "-90deg",
+};
 /** per side, the way the tail points */
 const OUTWARD: Record<Side, [number, number]> = {
   top: [0, 1],
@@ -121,27 +129,56 @@ const alongX = (side: Side) => side === "top" || side === "bottom";
 const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), Math.max(min, max));
 
-/** The point on the trigger's edge that the surface hangs from. */
-function anchorOf({
-  target,
-  side,
-  arrow,
-}: Pick<Shown, "target" | "side" | "arrow">): [number, number] {
-  const r = target.trigger.getBoundingClientRect();
-  const gap = arrow ? ARROW_H + TIP_GAP : GAP;
+/** The point on the trigger's edge that a surface on `side` hangs from. */
+function anchorOf(r: DOMRect, side: Side, gap: number): [number, number] {
   if (side === "top") return [r.left + r.width / 2, r.top - gap];
   if (side === "bottom") return [r.left + r.width / 2, r.bottom + gap];
   if (side === "left") return [r.left - gap, r.top + r.height / 2];
   return [r.right + gap, r.top + r.height / 2];
 }
 
+/**
+ * Where a `w` by `h` surface goes for its trigger: the side asked for, or the
+ * next with room for it (the opposite one, then the two across), its anchor
+ * there, and the viewport, less any scrollbar. The width is the root's box:
+ * its clientWidth takes in the reserved scrollbar gutter while the page
+ * cannot scroll, and a fixed surface cannot go there.
+ */
+function placeOf(
+  { target, side, arrow }: Pick<Shown, "target" | "side" | "arrow">,
+  w: number,
+  h: number,
+) {
+  const r = target.trigger.getBoundingClientRect();
+  const root = document.documentElement;
+  const view: [number, number] = [root.offsetWidth, root.clientHeight];
+  const gap = arrow ? ARROW_H + TIP_GAP : GAP;
+  const room: Record<Side, number> = {
+    top: r.top - gap - MARGIN - h,
+    bottom: view[1] - r.bottom - gap - MARGIN - h,
+    left: r.left - gap - MARGIN - w,
+    right: view[0] - r.right - gap - MARGIN - w,
+  };
+  const opposite = OPPOSITE[side];
+  const across: Side[] = alongX(side) ? ["right", "left"] : ["bottom", "top"];
+  const placed =
+    [side, opposite, ...across].find((next) => room[next] >= 0) ??
+    (room[opposite] > room[side] ? opposite : side);
+  return { side: placed, anchor: anchorOf(r, placed, gap), view };
+}
+
 /** The surface's top-left: centred on the anchor, kept inside the viewport. */
-function originOf(side: Side, ax: number, ay: number, w: number, h: number) {
+function originOf(
+  side: Side,
+  [ax, ay]: [number, number],
+  [w, h]: [number, number],
+  [viewW, viewH]: [number, number],
+) {
   if (alongX(side)) {
-    const x = clamp(ax - w / 2, MARGIN, window.innerWidth - MARGIN - w);
+    const x = clamp(ax - w / 2, MARGIN, viewW - MARGIN - w);
     return [x, side === "top" ? ay - h : ay];
   }
-  const y = clamp(ay - h / 2, MARGIN, window.innerHeight - MARGIN - h);
+  const y = clamp(ay - h / 2, MARGIN, viewH - MARGIN - h);
   return [side === "left" ? ax - w : ax, y];
 }
 
@@ -293,21 +330,14 @@ function createGroup(tooltipId: string, render: (shown: Shown | null) => void) {
 }
 
 /**
- * Arriving, the surface starts a touch smaller and nudged toward its trigger;
- * leaving, it just fades with a slight shrink. Reduced motion keeps the fade.
+ * Arriving, the surface grows out of its pivot as it fades in; leaving, it
+ * fades with a slight shrink. Reduced motion keeps the fade.
  */
-function arriving(side: Side, reduce: boolean) {
-  if (reduce) return { opacity: 0 };
-  return {
-    opacity: 0,
-    scale: 0.96,
-    x: side === "left" ? RISE : side === "right" ? -RISE : 0,
-    y: side === "top" ? RISE : side === "bottom" ? -RISE : 0,
-  };
-}
+const arriving = (reduce: boolean) =>
+  reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94 };
 const leaving = (reduce: boolean) =>
-  reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98 };
-const SHOWN = { opacity: 1, scale: 1, x: 0, y: 0, visibility: "visible" };
+  reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97 };
+const SHOWN = { opacity: 1, scale: 1, visibility: "visible" };
 const HIDDEN = { opacity: 0, visibility: "hidden" };
 const FRONT = { opacity: 1, visibility: "visible" };
 const BACK = { opacity: 0, transitionEnd: { visibility: "hidden" } };
@@ -372,15 +402,15 @@ function TooltipProvider({
   const anchorY = useMotionValue(0);
   const width = useMotionValue(0);
   const height = useMotionValue(0);
+  const view = useMotionValue<[number, number]>([0, 0]);
   const side = useMotionValue<Side>("top");
   const tailed = useMotionValue(false);
   const corner = () =>
     originOf(
       side.get(),
-      anchorX.get(),
-      anchorY.get(),
-      width.get(),
-      height.get(),
+      [anchorX.get(), anchorY.get()],
+      [width.get(), height.get()],
+      view.get(),
     );
   const x = useTransform(() => corner()[0]);
   const y = useTransform(() => corner()[1]);
@@ -431,6 +461,7 @@ function TooltipProvider({
   });
   const tailX = useTransform(() => `${foot()[0] - ARROW_W / 2}px`);
   const tailY = useTransform(() => `${foot()[1] - ARROW_H}px`);
+  const tailTurn = useTransform(() => TURN[side.get()]);
   const corners = useTransform(() => {
     const [s, { far, start, end }] = [side.get(), tail()];
     if (!tailed.get()) return "var(--radius-2xl)";
@@ -454,15 +485,17 @@ function TooltipProvider({
   useLayoutEffect(() => {
     const label = labelRef.current;
     if (!shown || shown.phase !== "open" || !label) return;
-    const [ax, ay] = anchorOf(shown);
-    side.set(shown.side);
+    let [labelW, labelH] = [label.offsetWidth, label.offsetHeight];
+    const placed = placeOf(shown, labelW, labelH);
+    const [ax, ay] = placed.anchor;
+    view.set(placed.view);
+    side.set(placed.side);
     tailed.set(shown.arrow);
     const to = (value: MotionValue<number>, target: number, glide: boolean) => {
-      if (glide) animate(value, target, GLIDE);
+      if (glide) animate(value, target, GLIDE_SPRING);
       else value.jump(target);
     };
     const glide = shown.mode === "move" && !reduceMotion;
-    let [labelW, labelH] = [label.offsetWidth, label.offsetHeight];
     to(anchorX, ax, glide);
     to(anchorY, ay, glide);
     to(width, labelW, glide);
@@ -475,7 +508,17 @@ function TooltipProvider({
     });
     resize.observe(label);
     return () => resize.disconnect();
-  }, [shown, reduceMotion, anchorX, anchorY, width, height, side, tailed]);
+  }, [
+    shown,
+    reduceMotion,
+    anchorX,
+    anchorY,
+    width,
+    height,
+    view,
+    side,
+    tailed,
+  ]);
 
   useLayoutEffect(() => {
     if (!shown) {
@@ -492,7 +535,7 @@ function TooltipProvider({
     } else if (shown.mode === "move") {
       surface.start(SHOWN, REPOP);
     } else {
-      surface.set(arriving(shown.side, reduce));
+      surface.set(arriving(reduce));
       surface.start(SHOWN, POP);
     }
   }, [shown, reduceMotion, surface, group]);
@@ -504,9 +547,11 @@ function TooltipProvider({
     const follow = () => {
       const current = group.current();
       if (!current) return;
-      const [ax, ay] = anchorOf(current);
-      anchorX.jump(ax);
-      anchorY.jump(ay);
+      const placed = placeOf(current, width.get(), height.get());
+      view.set(placed.view);
+      side.set(placed.side);
+      anchorX.jump(placed.anchor[0]);
+      anchorY.jump(placed.anchor[1]);
     };
     const onMove = () => {
       cancelAnimationFrame(frame);
@@ -526,7 +571,7 @@ function TooltipProvider({
       document.removeEventListener("pointerdown", group.hide, true);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [isShown, group, anchorX, anchorY]);
+  }, [isShown, group, anchorX, anchorY, width, height, view, side]);
 
   useEffect(() => () => group.dispose(), [group]);
 
@@ -557,7 +602,7 @@ function TooltipProvider({
                   initial={false}
                   animate={i === labels.front ? FRONT : BACK}
                   transition={labels.swap ? SWAP : { duration: 0 }}
-                  className="absolute inset-0 flex items-center justify-center rounded-[inherit]"
+                  className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-[inherit]"
                 >
                   <Label
                     entry={target?.entry ?? null}
@@ -568,11 +613,14 @@ function TooltipProvider({
               {shown?.arrow && (
                 <motion.span
                   aria-hidden="true"
-                  data-side={shown.side}
                   style={
-                    { "--tail-x": tailX, "--tail-y": tailY } as MotionStyle
+                    {
+                      "--tail-x": tailX,
+                      "--tail-y": tailY,
+                      "--tail-turn": tailTurn,
+                    } as MotionStyle
                   }
-                  className="absolute top-0 left-0 flex origin-[50%_calc(100%-1px)] translate-x-(--tail-x) translate-y-(--tail-y) data-[side=left]:rotate-90 data-[side=right]:-rotate-90 data-[side=top]:rotate-180"
+                  className="absolute top-0 left-0 flex origin-[50%_calc(100%-1px)] translate-x-(--tail-x) translate-y-(--tail-y) rotate-(--tail-turn)"
                 >
                   <svg
                     width={ARROW_W}
