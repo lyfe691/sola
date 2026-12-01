@@ -301,53 +301,55 @@ const Projects = () => {
     <div className="flex flex-col w-full">
       <meta name="description" content={t.seo.projects.description} />
 
-      <Reveal as="h1" className="mb-8 text-4xl font-bold sm:mb-12">
-        {t.projects.title}
-      </Reveal>
-      <Reveal className="mb-8 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-center sm:justify-between">
-        <Tabs
-          value={origin}
-          onValueChange={(value: OriginFilter) => swap(() => setOrigin(value))}
-        >
-          {/* spans the row on phones with equal tabs, like the sort
+      <Reveal className="mb-8 flex flex-col gap-x-6 gap-y-5 sm:mb-10 md:flex-row md:items-center md:justify-between">
+        <h1 className="text-4xl font-bold">{t.projects.title}</h1>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <Tabs
+            value={origin}
+            onValueChange={(value: OriginFilter) =>
+              swap(() => setOrigin(value))
+            }
+          >
+            {/* spans the row on phones with equal tabs, like the sort
                 select under it; content-sized from sm up */}
-          <TabsList
-            aria-label={t.projects.origin.label}
-            className="w-full sm:w-fit"
-          >
-            {originOptions.map(({ value, label }) => (
-              <TabsTrigger key={value} value={value} className="flex-1">
-                {label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-        <Select
-          items={sortOptions}
-          value={sortBy}
-          onValueChange={(value) => {
-            if (value) swap(() => setSortBy(value));
-          }}
-        >
-          <SelectTrigger
-            aria-label={t.projects.sortBy}
-            className="w-full sm:w-44"
-          >
-            <ArrowsDownUpIcon aria-hidden="true" />
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              <SelectLabel>{t.projects.sortBy}</SelectLabel>
-              {sortOptions.map(({ value, label, icon }) => (
-                <SelectItem key={value} value={value} label={label}>
-                  {icon}
-                  <span>{label}</span>
-                </SelectItem>
+            <TabsList
+              aria-label={t.projects.origin.label}
+              className="w-full sm:w-fit"
+            >
+              {originOptions.map(({ value, label }) => (
+                <TabsTrigger key={value} value={value} className="flex-1">
+                  {label}
+                </TabsTrigger>
               ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
+            </TabsList>
+          </Tabs>
+          <Select
+            items={sortOptions}
+            value={sortBy}
+            onValueChange={(value) => {
+              if (value) swap(() => setSortBy(value));
+            }}
+          >
+            <SelectTrigger
+              aria-label={t.projects.sortBy}
+              className="w-full sm:w-44"
+            >
+              <ArrowsDownUpIcon aria-hidden="true" />
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectLabel>{t.projects.sortBy}</SelectLabel>
+                {sortOptions.map(({ value, label, icon }) => (
+                  <SelectItem key={value} value={value} label={label}>
+                    {icon}
+                    <span>{label}</span>
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </div>
       </Reveal>
 
       {/* keyed by project, so a re-sort moves cards instead of re-mounting
