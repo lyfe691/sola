@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { projectPagesConfig } from "../src/config/project-deep-dive.ts";
+import { PROJECTS } from "../src/config/projects.ts";
 import { SITE_URL } from "../src/config/site.ts";
 import { en } from "../src/lib/translations/en.ts";
 import {
@@ -191,6 +192,18 @@ describe("page Markdown", () => {
         expect(md).not.toMatch(/- Source: https/);
       } else if (project.links.github)
         expect(md).toContain(`- Source: ${project.links.github}`);
+    }
+  });
+
+  it("links each role on the experience page to its projects", () => {
+    const md = pageMarkdown("/experience")!;
+    for (const project of PROJECTS.filter(({ role }) => role)) {
+      const title = en.projects.list[project.i18nKey].title;
+      expect(md, project.id).toContain(
+        project.slug && project.deepDive
+          ? `[${title}](${markdownUrl(`/projects/${project.slug}`)})`
+          : title,
+      );
     }
   });
 

@@ -41,6 +41,7 @@ import { testimonials } from "../src/config/testimonials.ts";
 import { fillAge } from "../src/lib/age.ts";
 import { formatProjectDate } from "../src/lib/dates.ts";
 import { EDUCATION, resolveEntries, WORK } from "../src/lib/experience.ts";
+import { sortProjects } from "../src/lib/project-sort.ts";
 import { en as t } from "../src/lib/translations/en.ts";
 import { jsxEnd } from "./deep-dive-index.ts";
 
@@ -257,6 +258,30 @@ function deepDive(slug: string, project: ProjectPageConfig): string {
 /** Projects in the order the projects page features them. */
 const featured = () => [...PROJECTS].sort((a, b) => a.priority - b.priority);
 
+/** A role's projects as the Experience page lists them: newest first, each
+ *  linked to its deep dive, else to where it can be seen. Empty without any. */
+function roleProjects(role: string): string {
+  const projects = sortProjects(
+    PROJECTS.filter((project) => project.role === role).map((project) => ({
+      ...project,
+      title: t.projects.list[project.i18nKey].title,
+    })),
+    "newest",
+    "en-US",
+  );
+  if (projects.length === 0) return "";
+  const linked = projects
+    .map((project) => {
+      const url =
+        project.slug && project.deepDive
+          ? markdownUrl(`/projects/${project.slug}`)
+          : project.link;
+      return url ? `[${project.title}](${url})` : project.title;
+    })
+    .join(", ");
+  return `${t.projects.title}: ${linked}`;
+}
+
 const PAGES: Record<string, () => string> = {
   "/": () => {
     const i = t.index;
@@ -330,6 +355,7 @@ const PAGES: Record<string, () => string> = {
             ].join(" · "),
             entry.description,
             entry.achievements.length > 0 && list(entry.achievements),
+            roleProjects(entry.key),
             `Technologies: ${entry.technologies.join(", ")}`,
           ]
             .filter(Boolean)

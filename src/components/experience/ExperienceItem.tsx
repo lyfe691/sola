@@ -17,6 +17,7 @@ import {
   type Icon as PhosphorIcon,
 } from "@phosphor-icons/react";
 import CompanyLogo from "@/components/experience/CompanyLogo";
+import RoleProjects from "@/components/experience/RoleProjects";
 import { TagRow } from "@/components/ui/custom/tag-row";
 import { LinkPreview } from "@/components/ui/custom/link-preview";
 import type { ExperienceEntry, LocationType } from "@/lib/experience";
@@ -80,74 +81,77 @@ const ExperienceItem = ({
         monogram={entry.monogram}
       />
 
-      <div className="min-w-0 flex-1">
-        <div className="flex items-start justify-between gap-8">
-          <div className="min-w-0">
-            <h3 className="text-base font-semibold tracking-tight text-foreground transition-colors duration-200 group-hover:text-primary sm:text-lg">
-              {entry.role}
-            </h3>
+      <div className="min-w-0 flex-1 lg:flex lg:items-start lg:justify-between lg:gap-10">
+        <div className="min-w-0 lg:max-w-2xl lg:flex-1">
+          <h3 className="text-base font-semibold tracking-tight text-foreground transition-colors duration-200 group-hover:text-primary sm:text-lg">
+            {entry.role}
+          </h3>
 
-            <LinkPreview
-              href={entry.companyLink}
-              aria-label={`${entry.company} (opens in a new tab)`}
-              className="group mt-1 flex w-fit items-center gap-1 text-sm text-foreground/50 hover:text-primary transition-colors duration-300 ease-out"
-            >
-              <span className="border-b border-dotted border-foreground/20 group-hover:border-primary transition-colors duration-300">
-                {entry.company}
+          <LinkPreview
+            href={entry.companyLink}
+            aria-label={`${entry.company} (opens in a new tab)`}
+            className="group mt-1 flex w-fit items-center gap-1 text-sm text-foreground/50 hover:text-primary transition-colors duration-300 ease-out"
+          >
+            <span className="border-b border-dotted border-foreground/20 group-hover:border-primary transition-colors duration-300">
+              {entry.company}
+            </span>
+            <ArrowUpRightIcon
+              aria-hidden="true"
+              className="size-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            />
+          </LinkPreview>
+
+          {/* meta — icon-led, wraps as whole units on small screens */}
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+            {isWork && (
+              <MetaItem icon={BriefcaseIcon} label={employmentLabel} />
+            )}
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono lg:hidden">
+              <CalendarDotsIcon className="size-3.5 shrink-0 text-muted-foreground/70" />
+              <span>
+                {entry.period}
+                <span className="text-muted-foreground/60">
+                  <span aria-hidden="true"> · </span>
+                  {duration}
+                </span>
               </span>
-              <ArrowUpRightIcon
-                aria-hidden="true"
-                className="size-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              />
-            </LinkPreview>
+            </span>
+            <MetaItem icon={MapPinIcon} label={entry.location} />
+            {isWork && <MetaItem icon={ModeIcon} label={locationLabel} />}
           </div>
 
+          {/* description */}
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            {entry.description}
+          </p>
+
+          {/* achievements */}
+          {entry.achievements.length > 0 && (
+            <ul className="mt-3 ml-4 max-w-2xl list-disc space-y-1.5 text-sm leading-relaxed text-muted-foreground marker:text-muted-foreground/40">
+              {entry.achievements.map((achievement, i) => (
+                <li key={i} className="pl-1">
+                  {achievement}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {/* skills — single line, overflow collapses into a tooltipped +N */}
+          {entry.technologies.length > 0 && (
+            <TagRow tags={entry.technologies} className="mt-4 max-w-2xl" />
+          )}
+        </div>
+
+        <div className="max-w-2xl lg:w-80 lg:shrink-0">
           {/* the dates, set like the project cards' readout */}
-          <p className="hidden shrink-0 pt-1 text-right font-mono text-2xs leading-4 font-bold tracking-label whitespace-nowrap text-foreground uppercase lg:block">
+          <p className="hidden pt-1 text-right font-mono text-2xs leading-4 font-bold tracking-label whitespace-nowrap text-foreground uppercase lg:block">
             {entry.period}
             <span className="mt-0.5 block font-medium text-muted-foreground">
               {duration}
             </span>
           </p>
+          <RoleProjects role={entry.key} className="mt-5" />
         </div>
-
-        {/* meta — icon-led, wraps as whole units on small screens */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
-          {isWork && <MetaItem icon={BriefcaseIcon} label={employmentLabel} />}
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono lg:hidden">
-            <CalendarDotsIcon className="size-3.5 shrink-0 text-muted-foreground/70" />
-            <span>
-              {entry.period}
-              <span className="text-muted-foreground/60">
-                <span aria-hidden="true"> · </span>
-                {duration}
-              </span>
-            </span>
-          </span>
-          <MetaItem icon={MapPinIcon} label={entry.location} />
-          {isWork && <MetaItem icon={ModeIcon} label={locationLabel} />}
-        </div>
-
-        {/* description */}
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          {entry.description}
-        </p>
-
-        {/* achievements */}
-        {entry.achievements.length > 0 && (
-          <ul className="mt-3 ml-4 max-w-2xl list-disc space-y-1.5 text-sm leading-relaxed text-muted-foreground marker:text-muted-foreground/40">
-            {entry.achievements.map((achievement, i) => (
-              <li key={i} className="pl-1">
-                {achievement}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {/* skills — single line, overflow collapses into a tooltipped +N */}
-        {entry.technologies.length > 0 && (
-          <TagRow tags={entry.technologies} className="mt-4 max-w-2xl" />
-        )}
       </div>
     </article>
   );
