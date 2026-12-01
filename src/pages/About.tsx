@@ -46,15 +46,7 @@ const CONTRIBUTION_YEARS = Array.from(
   (_, i) => new Date().getFullYear() - i,
 );
 
-type InterestKey = keyof Omit<Translation["about"]["interests"], "title">;
 type ApproachKey = keyof Translation["about"]["philosophyLabels"];
-
-const INTERESTS: ReadonlyArray<{ key: InterestKey; image: string }> = [
-  { key: "nature", image: "/about/spring-japan.jpg" },
-  { key: "tech", image: "/about/16.jpg" },
-  { key: "learning", image: "/about/12.jpg" },
-  { key: "workspace", image: "/about/sesh.jpg" },
-];
 
 const APPROACH_KEYS: readonly ApproachKey[] = [
   "clean",
@@ -322,46 +314,12 @@ const About = () => {
         <Reveal>
           <SectionHeading>{about.interests.title}</SectionHeading>
         </Reveal>
-        {/* each interest is a window onto its picture: the image hangs deeper
-            than its frame and drifts against the scroll (index.css,
-            "parallax"), and the rows trade sides on the way down */}
-        <ul className="flex flex-col gap-12 sm:gap-16 lg:gap-20">
-          {INTERESTS.map(({ key, image }, index) => {
-            const item = about.interests[key];
-            return (
-              <Reveal
-                key={key}
-                as="li"
-                className="grid grid-cols-1 items-center gap-5 md:grid-cols-12 md:gap-10 lg:gap-14"
-              >
-                <MediaFrame
-                  className={cn(
-                    "md:col-span-7",
-                    index % 2 === 1 && "md:order-last",
-                  )}
-                >
-                  <div className={cn("parallax aspect-video", MEDIA_INNER)}>
-                    <img src={image} alt="" loading="lazy" />
-                  </div>
-                </MediaFrame>
-                <div className="flex flex-col gap-2.5 md:col-span-5">
-                  <span
-                    aria-hidden
-                    className="font-mono text-2xs font-bold tracking-label text-muted-foreground"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
-                    {item.title}
-                  </h3>
-                  <p className="max-w-prose text-sm leading-relaxed text-muted-foreground sm:text-sm-plus">
-                    {item.description}
-                  </p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </ul>
+        <Reveal
+          as="p"
+          className="max-w-xl text-base leading-relaxed text-foreground/75 sm:text-lg"
+        >
+          <RichText text={about.interests.text} previewProjects />
+        </Reveal>
       </section>
 
       <section className="mb-16 md:mb-20">

@@ -27,6 +27,7 @@ export const testimonials: Testimonial[] = [
   {
     i18nKey: "koenitzer",
     author: "Dominik Könitzer",
+    company: "Swisslex",
     rating: 5,
     website: "https://dk.punds.ch",
     avatar: "https://avatars.githubusercontent.com/u/82450286?v=4&s=144",

@@ -8,6 +8,7 @@
 
 import type { ReactNode } from "react";
 import React from "react";
+import { ProjectPeek } from "@/components/project-peek";
 import { LinkPreview } from "@/components/ui/custom/link-preview";
 import { Link } from "@/lib/locale-router";
 
@@ -19,6 +20,8 @@ export type RichTextProps = {
   className?: string;
   linkClassName?: string;
   previewExternal?: boolean;
+  /** A link to a project page shows the project on hover (ProjectPeek). */
+  previewProjects?: boolean;
 };
 
 /**
@@ -51,7 +54,7 @@ function isExternalHref(href: string): boolean {
 function renderWithLinks(
   text: string,
   linkClassName?: string,
-  options?: { previewExternal?: boolean },
+  options?: { previewExternal?: boolean; previewProjects?: boolean },
 ): ReactNode[] {
   const nodes: ReactNode[] = [];
   const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g; // [label](url)
@@ -66,7 +69,18 @@ function renderWithLinks(
       nodes.push(text.slice(lastIndex, start));
     }
 
-    if (href.startsWith("/")) {
+    const project = options?.previewProjects
+      ? /^\/projects\/([\w-]+)$/.exec(href)?.[1]
+      : undefined;
+
+    if (project) {
+      // the marker is the link style here: the usual underline would fight it
+      nodes.push(
+        <ProjectPeek key={`${start}-peek`} slug={project}>
+          {label}
+        </ProjectPeek>,
+      );
+    } else if (href.startsWith("/")) {
       nodes.push(
         <Link key={`${start}-link`} to={href} className={linkClassName}>
           {label}
@@ -124,10 +138,12 @@ export const RichText: React.FC<RichTextProps> = React.memo(
     className,
     linkClassName = "text-primary hover:text-primary/80 underline underline-offset-2 transition-colors",
     previewExternal = false,
+    previewProjects = false,
   }) => {
     const interpolated = interpolate(text, values);
     const content = renderWithLinks(interpolated, linkClassName, {
       previewExternal,
+      previewProjects,
     });
     return <span className={className}>{content}</span>;
   },

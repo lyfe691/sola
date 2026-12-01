@@ -198,9 +198,9 @@ src="…" />`, a command-line run with `<Terminal session="…" alt="…" />` an
   page is swapped and fades in. Nothing else scrolls or animates on a route
   change. `Link` starts a page's chunk on hover, touch or focus, so the
   page is in when it is wanted.
-- Scroll-linked motion is CSS scroll timelines only (`.parallax` in
-  index.css, About's interests): no scroll listeners moving things, and it
-  sits still under reduced motion or without timeline support.
+- Scroll-linked motion is CSS scroll timelines only: no scroll listeners
+  moving things, and it sits still under reduced motion or without timeline
+  support.
 - Content entrances start from `HIDDEN_OPACITY` (0.001), never 0: Chrome's
   LCP skips a paint at opacity 0, so a fade from 0 adds its whole glide to
   LCP. Invisible either way; exits may still end at 0.

@@ -577,26 +577,7 @@ export const de = {
     },
     interests: {
       title: "Interessen",
-      nature: {
-        title: "Draussen",
-        description:
-          "Ich versuche regelmässig rauszukommen — meist wandern, manchmal einfach lange Spaziergänge ohne Ziel. In der Schweiz ist das einfach; die Alpen sind nah, und ein paar Stunden auf dem Trail sind immer noch eine der besseren Arten, den Kopf freizubekommen nach zu vielen Stunden am Bildschirm.",
-      },
-      tech: {
-        title: "Open Source",
-        description:
-          "Zu Open Source trage ich bei, wenn mich ein Projekt wirklich interessiert, nicht als Checklisten-Punkt. Das heisst meist Performance, Accessibility oder kleine Verbesserungen an Tools, die ich sowieso täglich nutze.",
-      },
-      learning: {
-        title: "Lernen",
-        description:
-          "Neben der Schule lerne ich weiter mit einer Mischung aus Büchern, Dokumentation und ab und zu einem Kurs, wenn mir etwas neu ist. Gerade geht es viel um Systeme und wie Browser unter der Haube laufen — das fliesst direkt in die Projekte, die ich shippe.",
-      },
-      workspace: {
-        title: "Setup",
-        description:
-          "Mein Schreibtisch ist absichtlich schlicht: zwei Monitore, eine mechanische Tastatur und wenig Zeug drumherum. Mir ist wichtiger, dass das Setup nicht im Weg steht, als Gadgets zu sammeln — dann kann ich mich hinsetzen und arbeiten, ohne vorher den halben Raum umzuräumen.",
-      },
+      text: "Ich schaue viele Filme und Serien, so ist [Kinoa](/projects/kinoa) entstanden. Wenn ich gerade nichts schaue, bin ich meistens mit Musik auf einem langen Spaziergang, oder ich koche. Ausserdem spiele ich Schach, und mein Lieblingsspiel ist Breath of the Wild.",
     },
     testimonials: {
       title: "Referenzen",
@@ -612,7 +593,7 @@ export const de = {
         koenitzer: {
           quote:
             "Mit Yanis in jedem Fach der Softwareentwicklung (IT) zusammenzuarbeiten war ein echtes Highlight. Seine technischen Fähigkeiten, seine Zuverlässigkeit und sein Problemlösungsvermögen waren auf einem anderen Niveau. Ein wirklich aussergewöhnlicher Entwickler und Teamkollege.",
-          role: "Arbeitsloser Nichtstuer",
+          role: "Praktikant",
         },
         bichsel: {
           quote:

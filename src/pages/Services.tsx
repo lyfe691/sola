@@ -6,7 +6,7 @@
  * Refer to LICENSE for details or contact yanis.sebastian.zuercher@gmail.com for permissions.
  */
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useLocation } from "react-router";
 import { useReducedMotion } from "motion/react";
 import { useTranslation } from "@/lib/language-provider";
@@ -14,18 +14,11 @@ import { Reveal } from "@/components/Reveal";
 import { BlurHighlight } from "@/components/services/blur-highlight";
 import { DepthTilt } from "@/components/services/depth-tilt";
 import { SkewedCarousel } from "@/components/services/skewed-carousel";
-import { ShotWindow } from "@/components/windows/shot-window";
-import { PaintedCover } from "@/components/painted-cover/PaintedCover";
+import { Stage } from "@/components/windows/stage";
 import { ArtField } from "@/components/stipple-gradient/ArtField";
 import { PROJECTS } from "@/config/projects";
 import { MorphArrow } from "@/components/ui/custom/morph-arrow";
-import {
-  CLOSING_PROJECT,
-  OFFERINGS,
-  SHOWREEL,
-  coverImage,
-  type Shot,
-} from "@/config/services";
+import { CLOSING_PROJECT, OFFERINGS, SHOWREEL } from "@/config/services";
 import { contactUrl } from "@/lib/contact-url";
 import { Link } from "@/lib/locale-router";
 import { cn } from "@/lib/utils";
@@ -40,53 +33,6 @@ const DISPLAY = "font-sans font-normal tracking-tight text-balance";
 const SIZES = {
   showreel: "(min-width: 600px) 440px, 74vw",
   proof: "(min-width: 1024px) 60vw, (min-width: 640px) 50vw, 100vw",
-};
-type Place = keyof typeof SIZES;
-
-/**
- * A capture as an object on a stage: the project's own still cover behind,
- * the whole window in front, with the same margin on every side. The stage
- * takes its height from the window, so nothing is cropped and nothing floats
- * in spare room. Every stage on the page is this one.
- */
-const Stage = ({
-  shot,
-  place,
-  className,
-}: {
-  shot: Shot;
-  place: Place;
-  className?: string;
-}) => {
-  const project = PROJECTS.find(({ id }) => id === shot.project);
-  if (!project) return null;
-  return (
-    <div
-      className={cn(
-        "@container relative isolate overflow-hidden rounded-3xl border-4 border-border bg-muted",
-        className,
-      )}
-    >
-      <PaintedCover
-        art={project.art}
-        size="hero"
-        live={false}
-        still={coverImage(shot.project)}
-        scrim="none"
-        className="absolute inset-0 -z-10"
-      />
-      <div
-        className="translate-x-(--depth-x) translate-y-(--depth-y) p-(--stage-pad)"
-        style={{ "--stage-pad": "7cqw" } as CSSProperties}
-      >
-        <ShotWindow
-          shot={shot}
-          sizes={SIZES[place]}
-          eager={place === "showreel"}
-        />
-      </div>
-    </div>
-  );
 };
 
 const PILL = {
@@ -172,7 +118,7 @@ const Services = () => {
             id: shot.project,
             title: titles[shot.project]?.title ?? shot.project,
             to: `/projects/${shot.project}`,
-            node: <Stage shot={shot} place="showreel" />,
+            node: <Stage shot={shot} sizes={SIZES.showreel} eager />,
           }))}
         />
       </Reveal>
@@ -216,7 +162,7 @@ const Services = () => {
                       className="group flex flex-col gap-4 rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                     >
                       <DepthTilt>
-                        <Stage shot={shot} place="proof" />
+                        <Stage shot={shot} sizes={SIZES.proof} />
                       </DepthTilt>
                       <div className="flex flex-col gap-1.5">
                         <h4 className="font-sans text-lg font-normal text-foreground">

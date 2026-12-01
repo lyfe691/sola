@@ -302,10 +302,7 @@ const PAGES: Record<string, () => string> = {
         a.philosophy.learning,
       ]),
       `## ${a.interests.title}`,
-      ...(["nature", "tech", "learning", "workspace"] as const).map(
-        (key) =>
-          `### ${a.interests[key].title}\n\n${a.interests[key].description}`,
-      ),
+      links(a.interests.text),
       `## ${a.testimonials.title}`,
       quotes.join("\n\n"),
     );

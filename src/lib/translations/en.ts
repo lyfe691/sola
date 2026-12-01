@@ -575,26 +575,7 @@ export const en = {
     },
     interests: {
       title: "Interests",
-      nature: {
-        title: "Outdoors",
-        description:
-          "I try to get outside regularly — mostly hiking, sometimes just long walks with no destination. Living in Switzerland makes that easy; the Alps are close, and a few hours on a trail is still one of the better ways I know to clear my head after too many hours at a screen.",
-      },
-      tech: {
-        title: "Open source",
-        description:
-          "I contribute to open source when a project actually catches my interest, not as a checklist item. That usually means performance work, accessibility fixes, or small quality-of-life improvements in tools I already use day to day.",
-      },
-      learning: {
-        title: "Learning",
-        description:
-          "Outside of school I keep learning through a mix of books, documentation, and the occasional course when something is new to me. Lately that has been systems topics and how browsers actually work under the hood, which feeds straight back into the projects I ship.",
-      },
-      workspace: {
-        title: "Setup",
-        description:
-          "My desk is simple on purpose: two monitors, a mechanical keyboard, and not a lot of clutter. I care more about having a setup that stays out of the way than about collecting gadgets, so I can sit down and work without rearranging half the room first.",
-      },
+      text: "I watch a lot of films and series, which is how [Kinoa](/projects/kinoa) came about. When I'm not watching something, I'm usually on a long walk with music on, or cooking. I also play chess, and my favourite game is Breath of the Wild.",
     },
     testimonials: {
       title: "Testimonials",
@@ -610,7 +591,7 @@ export const en = {
         koenitzer: {
           quote:
             "Working with Yanis on every Software Engineering (IT) subject was a genuine highlight. His technical skills, reliability, and problem-solving were on another level. A truly exceptional developer and teammate.",
-          role: "Unemployed bum",
+          role: "Intern",
         },
         bichsel: {
           quote:

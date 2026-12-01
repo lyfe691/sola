@@ -15,6 +15,7 @@ import { createElement, lazy, type ComponentType } from "react";
 import type { BrowserWindowProps } from "./browser-window";
 import type { CodeMorphProps } from "./code-morph";
 import type { ShotWindowProps } from "./shot-window";
+import type { StageProps } from "./stage";
 import type { TerminalReplayProps } from "./terminal-replay";
 
 /**
@@ -56,4 +57,9 @@ export const { Component: LazyCodeMorph } = preloadable<CodeMorphProps>(() =>
 export const { Component: LazyShotWindow, load: loadShotWindow } =
   preloadable<ShotWindowProps>(() =>
     import("./shot-window").then((module) => ({ default: module.ShotWindow })),
+  );
+/** A capture on its project's cover: the preview of a link to a project. */
+export const { Component: LazyStage, load: loadStage } =
+  preloadable<StageProps>(() =>
+    import("./stage").then((module) => ({ default: module.Stage })),
   );
