@@ -76,19 +76,17 @@ function LanguageTabs({
   value,
   onChange,
   label,
-  compact = false,
 }: {
   value: ResumeLanguage;
   onChange: (language: ResumeLanguage) => void;
   label: string;
-  compact?: boolean;
 }) {
   return (
     <Tabs
       value={value}
       onValueChange={(next) => onChange(next as ResumeLanguage)}
     >
-      <TabsList aria-label={label} size={compact ? "sm" : "default"}>
+      <TabsList aria-label={label}>
         {RESUME_LANGUAGES.map((language) => (
           <TabsTrigger key={language} value={language}>
             <span className="uppercase">{language}</span>
@@ -264,7 +262,6 @@ function ReaderView({
             value={language}
             onChange={onLanguage}
             label={copy.languageLabel}
-            compact
           />
           <IconAction
             icon={DownloadIcon}

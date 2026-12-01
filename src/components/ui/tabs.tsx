@@ -1,132 +1,76 @@
-import { createContext, useContext, useId } from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
-import { LayoutGroup, motion, type Transition } from "motion/react"
-
 import { cn } from "@/lib/utils"
-import { EASE_OUT } from "@/utils/transitions"
 
-const tabsListVariants = cva(
-  "relative isolate inline-flex w-fit items-center rounded-full text-sm font-medium",
-  {
-    variants: {
-      variant: {
-        default: "bg-muted p-1",
-        // the track sits a pixel inside the list, so the pill covers its rim
-        pill: "before:absolute before:inset-px before:-z-10 before:rounded-full before:bg-muted",
-      },
-      size: {
-        sm: "h-8",
-        default: "h-9",
-      },
-    },
-    defaultVariants: { variant: "default", size: "default" },
-  }
-)
-
-// The pill reaches a spacing unit into each neighbour and stays flush at
-// either end of the track (tabsIndicatorVariants). An end tab's padding is
-// shifted by the same unit so its label stays centred under the pill.
-const tabsTriggerVariants = cva(
-  "group/tab relative isolate inline-flex h-full items-center justify-center gap-1.5 rounded-full whitespace-nowrap text-muted-foreground outline-none select-none transition-colors duration-200 ease-out hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-active:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-  {
-    variants: {
-      variant: { default: "", pill: "" },
-      size: { sm: "", default: "" },
-    },
-    compoundVariants: [
-      { variant: "default", size: "sm", className: "px-2.5" },
-      { variant: "default", size: "default", className: "px-3" },
-      {
-        variant: "pill",
-        size: "sm",
-        className:
-          "px-3.5 first:pr-2.5 first:pl-4.5 last:pr-4.5 last:pl-2.5 only:px-3.5",
-      },
-      {
-        variant: "pill",
-        size: "default",
-        className: "px-5 first:pr-4 first:pl-6 last:pr-6 last:pl-4 only:px-5",
-      },
-    ],
-    defaultVariants: { variant: "default", size: "default" },
-  }
-)
-
-const tabsIndicatorVariants = cva("absolute -z-10 rounded-full", {
-  variants: {
-    variant: {
-      default:
-        "inset-0 bg-background shadow-sm dark:border dark:border-input dark:bg-input/30",
-      pill: "-inset-x-1 inset-y-0 border-[0.5px] border-border bg-background shadow-sm group-first/tab:-right-2 group-first/tab:left-0 group-last/tab:right-0 group-last/tab:-left-2 group-only/tab:inset-x-0 dark:bg-accent",
-    },
-  },
-  defaultVariants: { variant: "default" },
-})
-
-const indicatorTransitions = {
-  default: { type: "spring", bounce: 0.25, duration: 0.45 },
-  pill: { duration: 0.3, ease: EASE_OUT },
-} satisfies Record<string, Transition>
-
-type TabsListOptions = VariantProps<typeof tabsListVariants>
-
-const TabsListContext = createContext<TabsListOptions>({})
-
-// horizontal only: neither variant is styled for a vertical list
 function Tabs({
   className,
+  orientation = "horizontal",
   ...props
-}: Omit<TabsPrimitive.Root.Props, "orientation">) {
+}: TabsPrimitive.Root.Props) {
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
-      className={cn("flex flex-col gap-4", className)}
+      data-orientation={orientation}
+      className={cn(
+        "group/tabs flex gap-2 data-horizontal:flex-col",
+        className
+      )}
       {...props}
     />
   )
 }
 
+const tabsListVariants = cva(
+  "group/tabs-list relative isolate inline-flex w-fit items-center justify-center rounded-full p-1 text-muted-foreground group-data-horizontal/tabs:h-9 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col group-data-vertical/tabs:rounded-2xl data-[variant=line]:rounded-none",
+  {
+    variants: {
+      variant: {
+        default: "bg-muted",
+        line: "gap-1 bg-transparent",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
+
+// The default variant's active pill is one element that glides between tabs:
+// Base UI measures the active tab into the --active-tab-* variables and CSS
+// does the rest. It needs the list to stay `relative isolate`.
 function TabsList({
   className,
   variant = "default",
-  size = "default",
   children,
   ...props
-}: TabsPrimitive.List.Props & TabsListOptions) {
-  const id = useId()
+}: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
-      className={cn(tabsListVariants({ variant, size }), className)}
+      className={cn(tabsListVariants({ variant }), className)}
       {...props}
     >
-      <TabsListContext value={{ variant, size }}>
-        <LayoutGroup id={id}>{children}</LayoutGroup>
-      </TabsListContext>
+      {children}
+      {variant === "default" && (
+        <TabsPrimitive.Indicator
+          data-slot="tabs-indicator"
+          className="absolute top-0 left-0 -z-10 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-full bg-background transition-[translate,width,height] duration-300 ease-out group-data-vertical/tabs:rounded-2xl motion-reduce:transition-none dark:border dark:border-input dark:bg-input/30"
+        />
+      )}
     </TabsPrimitive.List>
   )
 }
 
 function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
-  const { variant, size } = useContext(TabsListContext)
   return (
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
-      className={cn(tabsTriggerVariants({ variant, size }), className)}
-      render={({ children, ...tabProps }, { active }) => (
-        <button {...tabProps}>
-          {active && (
-            <motion.span
-              layoutId="indicator"
-              data-slot="tabs-indicator"
-              transition={indicatorTransitions[variant ?? "default"]}
-              className={tabsIndicatorVariants({ variant })}
-            />
-          )}
-          {children}
-        </button>
+      className={cn(
+        "relative inline-flex h-full flex-1 items-center justify-center gap-2 rounded-full border border-transparent! px-3 py-1 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start group-data-vertical/tabs:rounded-2xl group-data-vertical/tabs:px-3 group-data-vertical/tabs:py-1.5 hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "data-active:text-foreground dark:data-active:text-foreground",
+        "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
+        className
       )}
       {...props}
     />
@@ -143,4 +87,4 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   )
 }
 
-export { Tabs, TabsList, TabsTrigger, TabsContent }
+export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
