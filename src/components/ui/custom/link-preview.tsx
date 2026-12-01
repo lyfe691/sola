@@ -160,14 +160,14 @@ export function LinkPreview({
       <TooltipContent
         side="top"
         className={cn(
-          // the screenshot rides the same inverted bubble as every tooltip —
+          // the screenshot rides the same bubble as every tooltip —
           // one link-preview family, the deep-dive one just adds the image
           !compact &&
             "max-w-none flex-col items-stretch gap-0 overflow-hidden rounded-[inherit] p-0",
         )}
       >
         {!compact && previewStatus === "ready" && screenshotUrl ? (
-          <div className="relative aspect-video w-64 bg-background/10">
+          <div className="relative aspect-video w-64 bg-current/10">
             <img
               src={screenshotUrl}
               alt={label}

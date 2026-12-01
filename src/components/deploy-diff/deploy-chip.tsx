@@ -24,7 +24,6 @@ import { INTL_LOCALE } from "@/lib/dates";
 import { useLanguage, useTranslation } from "@/lib/language-provider";
 import { cn } from "@/lib/utils";
 import { useCodeView } from "./code-view-provider";
-import { useIsDarkScheme } from "./use-scheme";
 import { DEPLOY_LABEL, usePageDiff } from "./use-page-diff";
 
 /** The commit in the tooltip: a skeleton while it loads, then its lines.
@@ -34,19 +33,17 @@ function CommitLines({
   loading,
   commit,
   date,
-  scheme,
 }: {
   loading: boolean;
   commit: { subject: string; additions: number; deletions: number } | null;
   date: string;
-  scheme: "light" | "dark";
 }) {
   const swapIn = useSwapIn(loading);
   if (loading) {
     return (
       <div className="space-y-1.5 py-1" aria-hidden="true">
-        <div className="h-2.5 w-full animate-pulse rounded-full bg-background/10" />
-        <div className="h-2.5 w-2/3 animate-pulse rounded-full bg-background/10" />
+        <div className="h-2.5 w-full animate-pulse rounded-full bg-current/10" />
+        <div className="h-2.5 w-2/3 animate-pulse rounded-full bg-current/10" />
       </div>
     );
   }
@@ -62,9 +59,10 @@ function CommitLines({
         {commit.subject}
       </p>
       <p
-        data-scheme={scheme}
+        // the tooltip is a dark surface in every theme
+        data-scheme="dark"
         className={cn(
-          "font-mono text-3xs font-normal text-background/60",
+          "font-mono text-3xs font-normal text-current/60",
           swapIn && "animate-swap-in",
         )}
       >
@@ -80,7 +78,6 @@ export function DeployChip() {
   const { setActive: setCodeView } = useCodeView();
   const { language } = useLanguage();
   const t = useTranslation();
-  const isDark = useIsDarkScheme();
 
   // latch on first hover — the query stays enabled so the result (already
   // in the react-query/sessionStorage cache) is instant on re-hovers
@@ -128,9 +125,8 @@ export function DeployChip() {
           loading={state.status === "loading"}
           commit={commit}
           date={formattedDate}
-          scheme={isDark ? "light" : "dark"}
         />
-        <p className="pt-0.5 font-normal leading-relaxed text-background/70">
+        <p className="pt-0.5 font-normal leading-relaxed text-current/70">
           {t.common.diff.deployed}
         </p>
       </TooltipContent>

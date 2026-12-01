@@ -593,8 +593,10 @@ function TooltipProvider({
               style={{ "--pivot": pivot, "--corners": corners } as MotionStyle}
               initial={HIDDEN}
               animate={surface}
-              // Inverted; the inner line is the border.
-              className="absolute inset-0 origin-(--pivot) rounded-(--corners) bg-foreground text-background shadow-md inset-ring inset-ring-background/15"
+              // The page's inverse in light schemes, a raised surface in dark
+              // ones; the inner line is the border. What sits on it inks in
+              // `current`, so it follows either.
+              className="absolute inset-0 origin-(--pivot) rounded-(--corners) bg-foreground text-background shadow-md inset-ring inset-ring-current/15 dark:bg-popover dark:text-popover-foreground dark:shadow-lg dark:inset-ring-current/10"
             >
               {labels.targets.map((target, i) => (
                 <motion.div
@@ -631,13 +633,16 @@ function TooltipProvider({
                     <clipPath id={tailClipId}>
                       <motion.path d={tailPath} />
                     </clipPath>
-                    <motion.path d={tailPath} className="fill-foreground" />
+                    <motion.path
+                      d={tailPath}
+                      className="fill-foreground dark:fill-popover"
+                    />
                     <motion.path
                       d={tailRing}
                       clipPath={`url(#${tailClipId})`}
                       fill="none"
                       strokeWidth="2"
-                      className="stroke-background/15"
+                      className="stroke-current/15 dark:stroke-current/10"
                     />
                   </svg>
                 </motion.span>

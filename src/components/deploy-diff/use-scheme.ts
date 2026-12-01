@@ -5,9 +5,8 @@
  * Unauthorized copying, modification, or distribution is strictly prohibited.
  * Refer to LICENSE for details or contact yanis.sebastian.zuercher@gmail.com for permissions.
  *
- * Whether the active theme is a dark one, as a value: for a surface that
- * names the opposite scheme (the deploy chip's inverted tooltip sets
- * data-scheme to it). Styling alone doesn't need this: the `dark:` variant
+ * Whether the active theme is a dark one, as a value, for code that branches
+ * on it. Styling alone doesn't need this: the `dark:` variant
  * matches the [data-scheme="dark"] the theme provider stamps for every dark
  * theme. It resolves the theme class on <html> through the THEMES config,
  * the same way use-background-theme does.
