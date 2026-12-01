@@ -29,6 +29,7 @@ import {
   FileCodeIcon,
   FileZipIcon,
   FolderIcon,
+  GameControllerIcon,
   GraduationCapIcon,
   HighlighterIcon,
   KeyIcon,
@@ -56,10 +57,12 @@ import {
   SiBaseui,
   SiBurpsuite,
   SiClaude,
+  SiCockroachlabs,
   SiCursor,
   SiGnubash,
   SiKalilinux,
   SiKeycloak,
+  SiLua,
   SiMapbox,
   SiMaplibre,
   SiMdx,
@@ -105,6 +108,7 @@ import NextjsOriginal from "devicons-react/icons/NextjsOriginal";
 import NodejsOriginal from "devicons-react/icons/NodejsOriginal";
 import NotionOriginal from "devicons-react/icons/NotionOriginal";
 import NpmOriginal from "devicons-react/icons/NpmOriginal";
+import PlaywrightOriginal from "devicons-react/icons/PlaywrightOriginal";
 import PostgresqlOriginal from "devicons-react/icons/PostgresqlOriginal";
 import PostmanOriginal from "devicons-react/icons/PostmanOriginal";
 import PowershellPlain from "devicons-react/icons/PowershellPlain";
@@ -190,6 +194,7 @@ export const TECH_ICONS: Record<string, TechIcon> = {
   Capacitor: CapacitorOriginal,
   "Chrome Extension": ChromeOriginal,
   "Claude Code": brand(SiClaude, "#D97757"),
+  CockroachDB: brand(SiCockroachlabs, "#6933FF"),
   CSS: Css3Original,
   Cursor: SiCursor,
   Django: DjangoPlain,
@@ -209,6 +214,7 @@ export const TECH_ICONS: Record<string, TechIcon> = {
   Kotlin: KotlinOriginal,
   Kubernetes: KubernetesOriginal,
   Linux: LinuxMark,
+  Lua: onDark(brand(SiLua, "#2C2D72"), "dark:brightness-200"),
   Mapbox: SiMapbox,
   MapLibre: brand(SiMaplibre, "#396CB2"),
   Markdown: MarkdownMark,
@@ -227,6 +233,7 @@ export const TECH_ICONS: Record<string, TechIcon> = {
   Obsidian: brand(SiObsidian, "#7C3AED"),
   "Office 365": TbBrandOffice,
   OWASP: SiOwasp,
+  Playwright: PlaywrightOriginal,
   PostgreSQL: PostgresqlOriginal,
   Postman: PostmanOriginal,
   Powershell: PowershellPlain,
@@ -237,6 +244,7 @@ export const TECH_ICONS: Record<string, TechIcon> = {
   "React (Vite)": ReactOriginal,
   "React Query": brand(SiReactquery, "#FF4154"),
   "React Server Components": ReactOriginal,
+  "React Three Fiber": ThreejsMark,
   Redis: RedisOriginal,
   Rust: RustMark,
   Sanity: SiSanity,
@@ -272,6 +280,8 @@ export const TECH_ICONS: Record<string, TechIcon> = {
   "Identity & Access Management (IAM)": KeyIcon,
   JSZip: FileZipIcon,
   MINT: TestTubeIcon,
+  // no icon set ships Heroic Labs' mark
+  Nakama: GameControllerIcon,
   Networking: WifiHighIcon,
   // no vector mark exists at icon size (nmap.org ships a raster wordmark)
   Nmap: TargetIcon,

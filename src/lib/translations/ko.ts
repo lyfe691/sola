@@ -323,7 +323,7 @@ export const ko = {
         title: "웹사이트 코드 추출기",
         tagline: "어떤 웹사이트의 코드든 ZIP 하나로",
         description:
-          "[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm)는 웹사이트의 HTML, CSS, JavaScript, 이미지를 폴더 구조 그대로 ZIP 파일 하나로 내려받는 Chrome·Edge 확장 프로그램입니다. 클릭 한 번이면 되고 설정은 필요 없습니다. Chrome 웹 스토어 사용자 약 7,000명이 쓰고 있으며, 정적 사이트에서 가장 잘 동작합니다.",
+          "Website Code Extractor는 웹사이트의 HTML, CSS, JavaScript, 이미지를 폴더 구조 그대로 ZIP 파일 하나로 내려받는 Chrome·Edge 확장 프로그램입니다. 클릭 한 번이면 되고 설정은 필요 없습니다. Chrome 웹 스토어 사용자 약 7,000명이 쓰고 있으며, 정적 사이트에서 가장 잘 동작합니다.",
         overview:
           "Website Code Extractor는 페이지가 어떻게 만들어졌는지 공부하려고 저장하는, 버튼 하나짜리 Chrome·Edge 확장 프로그램입니다. 내려받은 ZIP은 폴더에서 바로 열립니다. HTML이 참조하는 스타일시트, 스크립트, 이미지가 그 옆에 저장되고 새 경로로 링크되기 때문입니다.",
       },
@@ -331,7 +331,7 @@ export const ko = {
         title: "AppliCare",
         tagline: "모든 지원 현황을 한곳에서",
         description:
-          "[AppliCare](https://applicare.app)는 입사 지원 현황을 관리해 줍니다. 지원 건마다 '지원함'부터 '오퍼'까지의 상태를 기록하고, 기한이 있는 할 일을 연결하고, 성공률과 추이 그래프가 있는 대시보드에서 진행 상황을 확인할 수 있습니다. React, Ant Design, Spring Boot, MongoDB로 만들었습니다.",
+          "AppliCare는 입사 지원 현황을 관리해 줍니다. 지원 건마다 '지원함'부터 '오퍼'까지의 상태를 기록하고, 기한이 있는 할 일을 연결하고, 성공률과 추이 그래프가 있는 대시보드에서 진행 상황을 확인할 수 있습니다. React, Ant Design, Spring Boot, MongoDB로 만들었습니다.",
         overview:
           "AppliCare는 React 인터페이스부터 Java API와 그 뒤의 데이터베이스까지, 처음부터 끝까지 제가 만든 입사 지원 트래커입니다. API는 서명된 토큰으로 모든 요청을 해당 사용자와 묶기 때문에, 각 계정은 자기 지원과 할 일만 볼 수 있습니다.",
       },
@@ -339,7 +339,7 @@ export const ko = {
         title: "OSINT 웹사이트",
         tagline: "조사 감각을 날카롭게",
         description:
-          "[OSINT Exercises](https://osint.ysz.life)는 공개된 출처에서 정보를 찾아내는 오픈소스 인텔리전스(OSINT)를 연습하는 사이트입니다. 각 연습에는 배경 설명과 여러 과제가 있고 난이도는 쉬움부터 전문가까지이며, 누구나 사이트를 통해 새 연습을 제출할 수 있습니다.",
+          "OSINT Exercises는 공개된 출처에서 정보를 찾아내는 오픈소스 인텔리전스(OSINT)를 연습하는 사이트입니다. 각 연습에는 배경 설명과 여러 과제가 있고 난이도는 쉬움부터 전문가까지이며, 누구나 사이트를 통해 새 연습을 제출할 수 있습니다.",
       },
       chatapp: {
         title: "ChatApp",
@@ -389,7 +389,7 @@ export const ko = {
         title: "Kinoa",
         tagline: "무료 스트리밍, 군더더기 없이",
         description:
-          "[Kinoa](https://kinoa.to)는 영화와 시리즈를 위한 무료 스트리밍 사이트입니다. 작품을 열면 같은 페이지에서 바로 재생할 수 있고 계정도 필요 없습니다. 계정을 만들면 공개 @핸들 프로필, 관심 목록, 피드, 메시지, 그리고 호스트의 재생에 맞춰 함께 보는 Watch Together 방을 쓸 수 있습니다. 작품 정보는 TMDB에서 가져오고, 영상은 외부 호스터의 임베드 플레이어에서 재생됩니다.",
+          "Kinoa는 영화와 시리즈를 위한 무료 스트리밍 사이트입니다. 작품을 열면 같은 페이지에서 바로 재생할 수 있고 계정도 필요 없습니다. 계정을 만들면 공개 @핸들 프로필, 관심 목록, 피드, 메시지, 그리고 호스트의 재생에 맞춰 함께 보는 Watch Together 방을 쓸 수 있습니다. 작품 정보는 TMDB에서 가져오고, 영상은 외부 호스터의 임베드 플레이어에서 재생됩니다.",
         overview:
           "Kinoa는 영화와 시리즈를 무료로 볼 수 있는 사이트로, 플레이어를 중심으로 프로필, 피드, 댓글, 메시지, Watch Together 방 같은 소셜 기능이 붙어 있습니다. 2025년 11월부터 제가 Supabase 기반의 Next.js 앱으로 만들어 왔고, 한 달에 약 40,000명이 이용합니다.",
       },
@@ -405,7 +405,7 @@ export const ko = {
         title: "Taco",
         tagline: "재사용할 수 있는 템플릿으로 만든 강아지 웹사이트",
         description:
-          "[Taco](https://takitwo.vercel.app)는 형의 강아지를 소개하는 웹사이트로, 다시 쓸 수 있는 템플릿으로 만들었습니다. 영어, 스페인어, 일본어 페이지와 자동 언어 감지, 블로그, 갤러리, 연락처 페이지가 있습니다. Next.js, TypeScript, Tailwind CSS로 만들었습니다.",
+          "Taco는 형의 강아지를 소개하는 웹사이트로, 다시 쓸 수 있는 템플릿으로 만들었습니다. 영어, 스페인어, 일본어 페이지와 자동 언어 감지, 블로그, 갤러리, 연락처 페이지가 있습니다. Next.js, TypeScript, Tailwind CSS로 만들었습니다.",
         overview:
           "Taco는 형의 포메라니안이고, 이 사이트는 Taco의 웹사이트입니다. 같은 종류의 다음 작은 사이트도 같은 코드에서 시작해 새 색과 새 텍스트만 바꿔 넣으면 되도록 구성했습니다.",
       },
@@ -413,7 +413,7 @@ export const ko = {
         title: "Thoughts",
         tagline: "생각, 조각, 그리고 메모",
         description:
-          "[Thoughts](https://thoughts.ysz.life)는 이 포트폴리오와 별개로 생각과 단상, 메모를 적어 두는 작은 사이트입니다. 글은 MDX 파일이고, 방명록에는 방문자가 자신의 글을 남길 수 있습니다. [Shu Ding](https://shud.in)의 개인 사이트에서 영감을 받았습니다.",
+          "Thoughts는 이 포트폴리오와 별개로 생각과 단상, 메모를 적어 두는 작은 사이트입니다. 글은 MDX 파일이고, 방명록에는 방문자가 자신의 글을 남길 수 있습니다. [Shu Ding](https://shud.in)의 개인 사이트에서 영감을 받았습니다.",
         overview:
           "Thoughts는 이 포트폴리오와 따로 운영하는 제 글쓰기 사이트로, 꾸밈없는 텍스트 몇 페이지와 누구나 남길 수 있는 방명록으로 이루어져 있습니다. 2025년 8월에 Vercel의 Next.js 앱으로 만들었고, 글은 MDX 파일이며 방명록은 Postgres에 있습니다.",
       },
@@ -421,7 +421,7 @@ export const ko = {
         title: "magi",
         tagline: "정확함을 우선한 비동기 포트 스캐너",
         description:
-          "[magi](https://magi.ysz.life)는 Rust로 작성된 빠른 TCP·UDP 포트 스캐너입니다. 일반적인 연결로 스캔하기 때문에 루트 권한이 필요 없고, 실제로 관찰한 것만 보고합니다. 테스트하지 못한 포트는 closed가 아니라 untestable로 표시됩니다. Linux, macOS, Windows에 명령 하나로 설치할 수 있습니다.",
+          "magi는 Rust로 작성된 빠른 TCP·UDP 포트 스캐너입니다. 일반적인 연결로 스캔하기 때문에 루트 권한이 필요 없고, 실제로 관찰한 것만 보고합니다. 테스트하지 못한 포트는 closed가 아니라 untestable로 표시됩니다. Linux, macOS, Windows에 명령 하나로 설치할 수 있습니다.",
         overview:
           "magi는 TCP와 UDP를 위한 커맨드라인 포트 스캐너로, tokio 위에서 Rust로 작성했습니다. Linux, macOS, Windows용으로 미리 빌드된 릴리스와 magi.ysz.life의 작은 사이트가 있습니다. 스캔의 핵심은 자체 통합 테스트를 갖춘 라이브러리이고, 커맨드라인 도구는 그 위에 얹은 얇은 계층입니다.",
       },
@@ -429,7 +429,7 @@ export const ko = {
         title: "Luma",
         tagline: "내 키로 어떤 모델과도 대화",
         description:
-          "[Luma](https://luma.ysz.life)는 주요 AI 모델을 모두 쓸 수 있는 채팅 앱입니다. 본인의 API 키를 등록하면 하나의 대화 안에서 Claude, GPT, Gemini, Grok 등을 오갈 수 있습니다. 이전 메시지를 수정하면 대화가 갈라지고 두 흐름이 모두 유지됩니다. 키는 저장 전에 암호화됩니다.",
+          "Luma는 주요 AI 모델을 모두 쓸 수 있는 채팅 앱입니다. 본인의 API 키를 등록하면 하나의 대화 안에서 Claude, GPT, Gemini, Grok 등을 오갈 수 있습니다. 이전 메시지를 수정하면 대화가 갈라지고 두 흐름이 모두 유지됩니다. 키는 저장 전에 암호화됩니다.",
         overview:
           "Luma는 사용자 본인의 API 키로 여러 모델 제공업체를 쓰는 웹 채팅 앱으로, Next.js, Vercel AI SDK, Supabase로 만들었습니다. 대화는 메시지 트리로 저장되고, 키는 AES-256-GCM으로 암호화되어 그 키를 쓰는 요청에서만 서버에서 복호화됩니다.",
       },
@@ -453,7 +453,7 @@ export const ko = {
         title: "Montu",
         tagline: "GPX로 지도와 고도를 그리는 산행 기록",
         description:
-          "[Montu](https://montu.ch)는 독일어로 쓰인 산행 기록 사이트로, 직접 투어를 쓰고 사진을 찍는 클라이언트를 위해 만들었습니다. GPX 파일을 올리면 페이지가 지형도 위에 경로와 고도 프로필을 그려 줍니다. 투어와 사진, 그 밖의 모든 문구를 CMS에서 편집하므로 새 투어를 올릴 때 개발자가 필요 없습니다.",
+          "Montu는 독일어로 쓰인 산행 기록 사이트로, 직접 투어를 쓰고 사진을 찍는 클라이언트를 위해 만들었습니다. GPX 파일을 올리면 페이지가 지형도 위에 경로와 고도 프로필을 그려 줍니다. 투어와 사진, 그 밖의 모든 문구를 CMS에서 편집하므로 새 투어를 올릴 때 개발자가 필요 없습니다.",
         overview:
           "Montu는 여름 횡단 산행부터 스키와 스플릿보드 투어까지 스위스 산악 투어를 독일어로 기록한 사이트입니다. 클라이언트가 직접 투어를 쓰고 사진을 찍습니다. 각 투어 페이지는 그가 쓴 하루의 기록이고, 그대로 따라가 보려는 사람을 위해 경로와 수치, 가는 길과 돌아오는 길이 함께 실려 있습니다.",
       },
@@ -461,7 +461,7 @@ export const ko = {
         title: "QR",
         tagline: "꾸민 QR 코드를 그 자리에서 스캔 검증",
         description:
-          "[qr.ysz.life](https://qr.ysz.life)는 브라우저 안에서만 동작하는 QR 코드 생성기입니다. 점과 모서리 스타일을 고르고 그라데이션과 로고를 더한 뒤 PNG, SVG, JPEG, WebP로 내보낼 수 있습니다. 내장된 스캔 테스트가 완성된 코드를 다시 읽어 주기 때문에 인쇄하기 전에 제대로 스캔되는지 확인할 수 있습니다.",
+          "qr.ysz.life는 브라우저 안에서만 동작하는 QR 코드 생성기입니다. 점과 모서리 스타일을 고르고 그라데이션과 로고를 더한 뒤 PNG, SVG, JPEG, WebP로 내보낼 수 있습니다. 내장된 스캔 테스트가 완성된 코드를 다시 읽어 주기 때문에 인쇄하기 전에 제대로 스캔되는지 확인할 수 있습니다.",
         overview:
           "qr.ysz.life는 꾸민 QR 코드를 위한 생성기입니다. 점 모양, 색과 그라데이션, 가운데에 놓는 로고를 지원합니다. 꾸미기가 코드를 읽지 못하게 만드는 원인이므로, 내보낸 이미지를 디코딩해 여전히 스캔되는지도 확인합니다.",
       },
@@ -480,6 +480,24 @@ export const ko = {
           "Fleetmap은 배송 차량의 실시간 지도입니다. 각 차량의 휴대폰이 위치를 보내면 사무실 화면에 모든 차량의 움직임이 정류지, ETA, 지연과 함께 표시됩니다. 최근 30일 동안의 운행은 기록된 경로로 다시 재생할 수 있습니다. Next.js, Supabase, MapLibre로 만들었습니다.",
         overview:
           "저는 nadlo에서 스위스의 한 배송 회사를 위해, 사무실 벽에 걸어 둘 화면으로 Fleetmap을 만들었습니다. Supabase 위에서 동작하는 Next.js 앱이며, 지도는 MapLibre로 그리고 도로 경로와 도착 시각은 OSRM이 계산합니다.",
+      },
+      shipIt: {
+        title: "Ship It by Christmas",
+        tagline: "작은 에이전시와 보내는 12월, 하루에 문 하나",
+        description:
+          "Ship It by Christmas는 nadlo의 크리스마스 캠페인으로, 작은 디지털 에이전시를 12월 내내 운영하는 3D 브라우저 게임입니다. 일감을 맡고 팀을 고용하고 더 큰 사무실로 옮겨 가며, 매일 어드벤트 캘린더의 문이 하나씩 열립니다. 사무실은 Three.js로 코드에서 만들어졌습니다. 로그인한 플레이어는 공개 순위표에 오르지만, 점수는 서버가 같은 규칙으로 에이전시의 행동을 다시 재생한 뒤에야 인정됩니다.",
+      },
+      gameServer: {
+        title: "게임 서버",
+        tagline: "클라이언트 앱을 위한 작은 게임 17개",
+        description:
+          "클라이언트의 모바일 앱을 위한 게임 서버입니다. 카드 게임과 보드게임부터 퍼즐, 아케이드 고전까지 작은 게임 17개가 있고, 앱은 각 게임을 고유한 주소로 하나씩, 앱의 색상 그대로 엽니다. 그중 16개는 연결 없이도 할 수 있습니다. 순위표와 온라인 대전은 Nakama를 거치고, Nakama는 점수와 열린 방을 CockroachDB에 저장합니다. 게임과 Nakama는 하나의 Docker 이미지로 함께 배포되며, 릴리스마다 GitHub Actions가 이 이미지를 빌드합니다.",
+      },
+      worklifesparring: {
+        title: "worklifesparring.ch",
+        tagline: "perspectas.ch와 한 앱에서 돌아가는 커리어 스파링",
+        description:
+          "worklifesparring.ch는 perspectas gmbh의 커리어 스파링 사이트로, 다음 단계를 정리하려는 경험 많은 전문가와 관리자를 위한 곳입니다. 서비스 소개, 무료 체크인 예약, 그리고 스파링을 거친 사람들이 직접 전하는 이야기가 있습니다. perspectas.ch와 같은 Next.js 앱에서 돌아가며, 요청이 들어온 도메인에 맞는 사이트를 보여 줍니다. 그래서 두 사이트가 빌드 하나, 배포 하나, Sanity 프로젝트 하나를 함께 쓰고, Node.js 사이트를 하나만 포함하는 호스팅 요금제로 충분합니다.",
       },
     },
   },

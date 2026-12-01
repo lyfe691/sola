@@ -243,7 +243,7 @@ export const es = {
       achievements: [
         "Diseñé y construí Ura, el producto propio de nadlo: una app de navegación para motonieve en iPhone y Android, escrita en React con Capacitor y MapLibre, y el sitio web en Next.js que la presenta.",
         "Construí Fleetmap, un mapa en vivo de una flota de reparto para una empresa de reparto, con Next.js, Supabase y MapLibre.",
-        "Construí un servidor de juego para la app móvil de un cliente sobre Nakama, con Docker y GitHub Actions.",
+        "Construí un servidor de juegos para la app móvil de un cliente sobre Nakama, con Docker y GitHub Actions.",
         "Ahora construyo un juego de navegador para la campaña de Navidad de nadlo, con Next.js, Three.js y Supabase.",
       ],
     },
@@ -332,7 +332,7 @@ export const es = {
         title: "Extractor de Código Web",
         tagline: "El código de cualquier web en un ZIP",
         description:
-          "[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) es una extensión para Chrome y Edge que descarga el HTML, CSS, JavaScript y las imágenes de un sitio web en un solo archivo ZIP, conservando la estructura de carpetas. Un clic, sin configuración. Tiene unos 7000 usuarios en la Chrome Web Store y funciona mejor con sitios estáticos.",
+          "Website Code Extractor es una extensión para Chrome y Edge que descarga el HTML, CSS, JavaScript y las imágenes de un sitio web en un solo archivo ZIP, conservando la estructura de carpetas. Un clic, sin configuración. Tiene unos 7000 usuarios en la Chrome Web Store y funciona mejor con sitios estáticos.",
         overview:
           "Website Code Extractor es una extensión de Chrome y Edge de un solo botón para guardar una página y estudiar cómo está hecha. El ZIP que descarga se abre directamente desde la carpeta, porque las hojas de estilo, los scripts y las imágenes a los que hace referencia su HTML se guardan a su lado y se enlazan con sus nuevas rutas.",
       },
@@ -340,7 +340,7 @@ export const es = {
         title: "AppliCare",
         tagline: "Todas tus candidaturas en un solo lugar",
         description:
-          "[AppliCare](https://applicare.app) lleva el control de tus candidaturas de empleo. Añade cada una con su estado, de enviada a oferta, asóciale tareas con fecha límite y sigue tu progreso en un panel con tasa de éxito y una línea de tiempo. Hecho con React, Ant Design, Spring Boot y MongoDB.",
+          "AppliCare lleva el control de tus candidaturas de empleo. Añade cada una con su estado, de enviada a oferta, asóciale tareas con fecha límite y sigue tu progreso en un panel con tasa de éxito y una línea de tiempo. Hecho con React, Ant Design, Spring Boot y MongoDB.",
         overview:
           "AppliCare es un seguimiento de candidaturas de empleo que construí de principio a fin, desde la interfaz en React hasta la API en Java y la base de datos que hay detrás. La API vincula cada solicitud con su usuario mediante un token firmado, así que cada cuenta nunca ve más que sus propias candidaturas y tareas.",
       },
@@ -348,7 +348,7 @@ export const es = {
         title: "Sitio Web OSINT",
         tagline: "Afina tu instinto investigador",
         description:
-          "[OSINT Exercises](https://osint.ysz.life) es un sitio para practicar inteligencia de fuentes abiertas: encontrar información a partir de fuentes públicas. Cada ejercicio ofrece un contexto y una serie de tareas, de fácil a experto, y cualquiera puede enviar un ejercicio nuevo a través del sitio.",
+          "OSINT Exercises es un sitio para practicar inteligencia de fuentes abiertas: encontrar información a partir de fuentes públicas. Cada ejercicio ofrece un contexto y una serie de tareas, de fácil a experto, y cualquiera puede enviar un ejercicio nuevo a través del sitio.",
       },
       chatapp: {
         title: "ChatApp",
@@ -398,7 +398,7 @@ export const es = {
         title: "Kinoa",
         tagline: "Streaming gratis, sin ruido",
         description:
-          "[Kinoa](https://kinoa.to) es un sitio gratuito de streaming de películas y series. Abre un título y dale a reproducir en la misma página, sin necesidad de cuenta; con una cuenta tienes un @usuario público, una lista, un feed, mensajes y salas de Watch Together donde tus amigos siguen la reproducción de un anfitrión. Los títulos vienen de TMDB y el vídeo se reproduce en reproductores integrados de proveedores externos.",
+          "Kinoa es un sitio gratuito de streaming de películas y series. Abre un título y dale a reproducir en la misma página, sin necesidad de cuenta; con una cuenta tienes un @usuario público, una lista, un feed, mensajes y salas de Watch Together donde tus amigos siguen la reproducción de un anfitrión. Los títulos vienen de TMDB y el vídeo se reproduce en reproductores integrados de proveedores externos.",
         overview:
           "Kinoa es un sitio gratuito de películas y series con una capa social alrededor del reproductor: perfiles, un feed, comentarios, mensajes y salas de Watch Together. Lo he ido construyendo desde noviembre de 2025 como una aplicación de Next.js sobre Supabase, y unas 40 000 personas lo usan cada mes.",
       },
@@ -414,7 +414,7 @@ export const es = {
         title: "Taco",
         tagline: "La web de un perro, hecha como plantilla reutilizable",
         description:
-          "[Taco](https://takitwo.vercel.app) es un sitio web sobre el perro de mi hermano, hecho como una plantilla que puedo reutilizar: páginas en inglés, español y japonés con detección automática del idioma, un blog, una galería y una página de contacto. Hecho con Next.js, TypeScript y Tailwind CSS.",
+          "Taco es un sitio web sobre el perro de mi hermano, hecho como una plantilla que puedo reutilizar: páginas en inglés, español y japonés con detección automática del idioma, un blog, una galería y una página de contacto. Hecho con Next.js, TypeScript y Tailwind CSS.",
         overview:
           "Taco es el pomerania de mi hermano, y este es su sitio web. Lo preparé para que el próximo sitio pequeño de este tipo pueda partir del mismo código y solo tenga que poner colores y textos nuevos.",
       },
@@ -422,7 +422,7 @@ export const es = {
         title: "Thoughts",
         tagline: "Reflexiones, fragmentos y notas",
         description:
-          "[Thoughts](https://thoughts.ysz.life) es un sitio pequeño donde escribo reflexiones, fragmentos y notas, separado de este portafolio. Las entradas son archivos MDX, y un libro de visitas permite a quien pase dejar su propia nota. Inspirado en el sitio personal de [Shu Ding](https://shud.in).",
+          "Thoughts es un sitio pequeño donde escribo reflexiones, fragmentos y notas, separado de este portafolio. Las entradas son archivos MDX, y un libro de visitas permite a quien pase dejar su propia nota. Inspirado en el sitio personal de [Shu Ding](https://shud.in).",
         overview:
           "Thoughts es mi sitio de escritura, separado de este portafolio: unas pocas páginas de texto sencillo y un libro de visitas que cualquiera puede firmar. Lo construí en agosto de 2025 como una aplicación de Next.js en Vercel, con las entradas como archivos MDX y el libro de visitas en Postgres.",
       },
@@ -430,7 +430,7 @@ export const es = {
         title: "magi",
         tagline: "Escaneo de puertos asíncrono y correcto",
         description:
-          "[magi](https://magi.ysz.life) es un escáner de puertos TCP y UDP rápido, escrito en Rust. Escanea con conexiones normales, así que no necesita root, y solo informa de lo que realmente observó: un puerto que no pudo probar se marca como untestable en lugar de closed. Un solo comando lo instala en Linux, macOS o Windows.",
+          "magi es un escáner de puertos TCP y UDP rápido, escrito en Rust. Escanea con conexiones normales, así que no necesita root, y solo informa de lo que realmente observó: un puerto que no pudo probar se marca como untestable en lugar de closed. Un solo comando lo instala en Linux, macOS o Windows.",
         overview:
           "magi es un escáner de puertos de línea de comandos para TCP y UDP, escrito en Rust sobre tokio, con versiones precompiladas para Linux, macOS y Windows y un pequeño sitio en magi.ysz.life. El núcleo del escaneo es una biblioteca con sus propias pruebas de integración, y la herramienta de línea de comandos es una capa delgada sobre ella.",
       },
@@ -438,7 +438,7 @@ export const es = {
         title: "Luma",
         tagline: "Trae tus claves, habla con cualquier modelo",
         description:
-          "[Luma](https://luma.ysz.life) es una app de chat para todos los grandes modelos de IA: trae tus propias claves de API y cambia entre Claude, GPT, Gemini, Grok y más dentro de una misma conversación. Edita cualquier mensaje anterior y el chat se ramifica, conservando ambos caminos. Tus claves se cifran antes de guardarse.",
+          "Luma es una app de chat para todos los grandes modelos de IA: trae tus propias claves de API y cambia entre Claude, GPT, Gemini, Grok y más dentro de una misma conversación. Edita cualquier mensaje anterior y el chat se ramifica, conservando ambos caminos. Tus claves se cifran antes de guardarse.",
         overview:
           "Luma es una aplicación web de chat para muchos proveedores de modelos que funciona con las propias claves de API del usuario, construida con Next.js, el Vercel AI SDK y Supabase. Las conversaciones se guardan como un árbol de mensajes, y las claves se cifran con AES-256-GCM y se descifran en el servidor solo para la solicitud que las usa.",
       },
@@ -462,7 +462,7 @@ export const es = {
         title: "Montu",
         tagline: "Diario de montaña suizo, trazado desde sus archivos GPX",
         description:
-          "[Montu](https://montu.ch) es un diario de rutas de montaña en alemán, hecho para un cliente que escribe las rutas y toma las fotos él mismo. Sube un archivo GPX y la página dibuja la ruta sobre un mapa de relieve con su perfil de altitud. Rutas, fotos y todos los demás textos se editan en un CMS, así que publicar una ruta nueva no requiere a ningún desarrollador.",
+          "Montu es un diario de rutas de montaña en alemán, hecho para un cliente que escribe las rutas y toma las fotos él mismo. Sube un archivo GPX y la página dibuja la ruta sobre un mapa de relieve con su perfil de altitud. Rutas, fotos y todos los demás textos se editan en un CMS, así que publicar una ruta nueva no requiere a ningún desarrollador.",
         overview:
           "Montu es un diario de rutas de montaña suizas en alemán, desde travesías de verano hasta rutas de esquí y splitboard. Mi cliente escribe las rutas y toma las fotos él mismo. Cada página de ruta es su relato del día, con el recorrido, las cifras y el camino de ida y vuelta al lado para quien quiera seguirla.",
       },
@@ -470,7 +470,7 @@ export const es = {
         title: "QR",
         tagline: "QR con estilo y prueba de escaneo",
         description:
-          "[qr.ysz.life](https://qr.ysz.life) es un generador de códigos QR que funciona por completo en tu navegador. Da estilo a los puntos y las esquinas, añade degradados y un logo, y exporta en PNG, SVG, JPEG o WebP. Una prueba de escaneo integrada vuelve a leer el código terminado, para que sepas que sigue funcionando antes de imprimirlo.",
+          "qr.ysz.life es un generador de códigos QR que funciona por completo en tu navegador. Da estilo a los puntos y las esquinas, añade degradados y un logo, y exporta en PNG, SVG, JPEG o WebP. Una prueba de escaneo integrada vuelve a leer el código terminado, para que sepas que sigue funcionando antes de imprimirlo.",
         overview:
           "qr.ysz.life es un generador de códigos QR con estilo: formas de puntos, colores y degradados, y un logo en el centro. Como el estilo es lo que rompe un código, también decodifica las imágenes exportadas para comprobar que todavía se escanean.",
       },
@@ -489,6 +489,24 @@ export const es = {
           "Fleetmap es un mapa en vivo de una flota de reparto. El teléfono de cada furgoneta informa su posición y una pantalla en la oficina muestra cada vehículo en movimiento, con sus paradas, su ETA y su retraso. Cualquier día de los últimos 30 se puede reproducir a partir del recorrido grabado. Hecho con Next.js, Supabase y MapLibre.",
         overview:
           "Construí Fleetmap en nadlo para una empresa de reparto en Suiza, como una pantalla para la pared de su oficina. Es una aplicación de Next.js sobre Supabase, con el mapa dibujado por MapLibre y las rutas por carretera y las horas de llegada calculadas por OSRM.",
+      },
+      shipIt: {
+        title: "Ship It by Christmas",
+        tagline: "Una pequeña agencia durante diciembre, una puerta al día",
+        description:
+          "Ship It by Christmas es la campaña de Navidad de nadlo: un juego 3D de navegador en el que diriges una pequeña agencia digital durante diciembre. Aceptas encargos, contratas a un equipo y te mudas a oficinas más grandes, y cada día se abre una nueva puerta del calendario de Adviento. La oficina está construida en código con Three.js, y quien inicia sesión entra en una clasificación pública, donde una puntuación solo cuenta cuando el servidor ha vuelto a jugar los movimientos de la agencia con las mismas reglas.",
+      },
+      gameServer: {
+        title: "Servidor de juegos",
+        tagline: "Diecisiete juegos pequeños para la app de un cliente",
+        description:
+          "Un servidor de juegos para la app móvil de un cliente: diecisiete juegos pequeños, desde juegos de cartas y de mesa hasta puzles y clásicos de arcade, que la app abre de uno en uno, cada uno en su propia dirección y con los colores de la app. Dieciséis de ellos también funcionan sin conexión. Las clasificaciones y las partidas en línea pasan por Nakama, que guarda las puntuaciones y las salas abiertas en CockroachDB, y los juegos y Nakama se entregan juntos en una sola imagen de Docker que GitHub Actions construye en cada versión.",
+      },
+      worklifesparring: {
+        title: "worklifesparring.ch",
+        tagline: "Sparring de carrera, en la misma app que perspectas.ch",
+        description:
+          "worklifesparring.ch es el sitio de sparring de carrera de perspectas gmbh, para especialistas y directivos con experiencia que quieren aclarar su próximo paso: las ofertas, un check-in gratuito para reservar y antiguos clientes que lo cuentan con sus propias palabras. Funciona en la misma aplicación de Next.js que perspectas.ch, que sirve un sitio u otro según el dominio, así que los dos comparten un build, un despliegue y un proyecto de Sanity, en un plan de hosting que incluye un solo sitio de Node.js.",
       },
     },
   },

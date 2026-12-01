@@ -316,7 +316,7 @@ export const zh = {
         title: "网站代码提取器",
         tagline: "把任何网站的代码打包成一个 ZIP",
         description:
-          "[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) 是一款 Chrome 和 Edge 扩展，可以把网站的 HTML、CSS、JavaScript 和图片连同目录结构一起下载为一个 ZIP 文件。一键完成，无需设置。它在 Chrome 应用商店有约 7000 名用户，对静态网站效果最好。",
+          "Website Code Extractor 是一款 Chrome 和 Edge 扩展，可以把网站的 HTML、CSS、JavaScript 和图片连同目录结构一起下载为一个 ZIP 文件。一键完成，无需设置。它在 Chrome 应用商店有约 7000 名用户，对静态网站效果最好。",
         overview:
           "Website Code Extractor 是一款只有一个按钮的 Chrome 和 Edge 扩展，用来保存页面，以便研究它是怎么搭起来的。它下载的 ZIP 可以直接从文件夹里打开，因为页面 HTML 引用的样式表、脚本和图片都保存在它旁边，并以新的路径链接。",
       },
@@ -324,7 +324,7 @@ export const zh = {
         title: "AppliCare",
         tagline: "所有求职申请，集中在一处",
         description:
-          "[AppliCare](https://applicare.app) 帮你管理求职申请。为每一份申请记录状态，从已投递到收到录用；给它关联带截止日期的任务；在带成功率和时间线的仪表盘上查看进展。使用 React、Ant Design、Spring Boot 和 MongoDB 构建。",
+          "AppliCare 帮你管理求职申请。为每一份申请记录状态，从已投递到收到录用；给它关联带截止日期的任务；在带成功率和时间线的仪表盘上查看进展。使用 React、Ant Design、Spring Boot 和 MongoDB 构建。",
         overview:
           "AppliCare 是我从头到尾自己做的求职申请追踪器，从 React 界面到 Java API，再到背后的数据库。API 通过签名令牌把每个请求与其所属用户绑定起来，所以每个账号只能看到自己的申请和任务。",
       },
@@ -332,7 +332,7 @@ export const zh = {
         title: "OSINT网站",
         tagline: "磨炼你的调查直觉",
         description:
-          "[OSINT Exercises](https://osint.ysz.life) 是一个练习开源情报（OSINT）的网站，也就是从公开来源中查找信息。每道练习都有背景说明和一组任务，难度从简单到专家级，任何人都可以通过网站提交新的练习。",
+          "OSINT Exercises 是一个练习开源情报（OSINT）的网站，也就是从公开来源中查找信息。每道练习都有背景说明和一组任务，难度从简单到专家级，任何人都可以通过网站提交新的练习。",
       },
       chatapp: {
         title: "聊天应用",
@@ -382,7 +382,7 @@ export const zh = {
         title: "Kinoa",
         tagline: "免费观影，纯净无扰",
         description:
-          "[Kinoa](https://kinoa.to) 是一个免费的电影和剧集流媒体网站。打开一部作品，在同一页面直接播放，无需账号；注册账号后还有公开的 @用户名主页、片单、动态、私信，以及跟随房主播放进度一起观看的 Watch Together 房间。作品信息来自 TMDB，视频由第三方托管站点的嵌入式播放器播放。",
+          "Kinoa 是一个免费的电影和剧集流媒体网站。打开一部作品，在同一页面直接播放，无需账号；注册账号后还有公开的 @用户名主页、片单、动态、私信，以及跟随房主播放进度一起观看的 Watch Together 房间。作品信息来自 TMDB，视频由第三方托管站点的嵌入式播放器播放。",
         overview:
           "Kinoa 是一个免费观看电影和剧集的网站，围绕播放器有一层社交功能：个人主页、动态、评论、私信和 Watch Together 房间。我从 2025 年 11 月开始做它，它是一个建在 Supabase 上的 Next.js 应用，每月约有 40000 人使用。",
       },
@@ -398,7 +398,7 @@ export const zh = {
         title: "Taco",
         tagline: "一只狗的网站，做成了可复用的模板",
         description:
-          "[Taco](https://takitwo.vercel.app) 是一个介绍我哥哥的狗的网站，同时也是一套我可以复用的模板：提供英语、西班牙语和日语页面并自动识别语言，还有博客、相册和联系页面。使用 Next.js、TypeScript 和 Tailwind CSS 构建。",
+          "Taco 是一个介绍我哥哥的狗的网站，同时也是一套我可以复用的模板：提供英语、西班牙语和日语页面并自动识别语言，还有博客、相册和联系页面。使用 Next.js、TypeScript 和 Tailwind CSS 构建。",
         overview:
           "Taco 是我哥哥的博美犬，这是他的网站。我这样搭建它，是为了让下一个同类小网站可以从同一份代码起步，只需换上新的颜色和新的文字。",
       },
@@ -406,7 +406,7 @@ export const zh = {
         title: "Thoughts",
         tagline: "思绪、片段与笔记",
         description:
-          "[Thoughts](https://thoughts.ysz.life) 是一个小网站，我在那里写下一些思考、片段和笔记，和这个作品集分开。文章是 MDX 文件，访客还可以在留言簿里留下自己的话。灵感来自 [Shu Ding](https://shud.in) 的个人网站。",
+          "Thoughts 是一个小网站，我在那里写下一些思考、片段和笔记，和这个作品集分开。文章是 MDX 文件，访客还可以在留言簿里留下自己的话。灵感来自 [Shu Ding](https://shud.in) 的个人网站。",
         overview:
           "Thoughts 是我的写作网站，和这个作品集分开：几页纯文字，加上一个任何人都可以留言的留言簿。我在 2025 年 8 月把它做成了部署在 Vercel 上的 Next.js 应用，文章是 MDX 文件，留言簿存在 Postgres 里。",
       },
@@ -414,7 +414,7 @@ export const zh = {
         title: "magi",
         tagline: "以正确性为先的异步端口扫描器",
         description:
-          "[magi](https://magi.ysz.life) 是一款用 Rust 编写的快速 TCP/UDP 端口扫描器。它用普通连接进行扫描，因此不需要 root，而且只报告真正观察到的结果：无法测试的端口会标记为 untestable，而不是 closed。在 Linux、macOS 或 Windows 上一条命令即可安装。",
+          "magi 是一款用 Rust 编写的快速 TCP/UDP 端口扫描器。它用普通连接进行扫描，因此不需要 root，而且只报告真正观察到的结果：无法测试的端口会标记为 untestable，而不是 closed。在 Linux、macOS 或 Windows 上一条命令即可安装。",
         overview:
           "magi 是一款面向 TCP 和 UDP 的命令行端口扫描器，用 Rust 在 tokio 上编写，提供适用于 Linux、macOS 和 Windows 的预构建发行版，还有一个位于 magi.ysz.life 的小网站。扫描核心是一个带有自己集成测试的库，命令行工具只是它上面很薄的一层。",
       },
@@ -422,7 +422,7 @@ export const zh = {
         title: "Luma",
         tagline: "自带密钥，畅聊任意模型",
         description:
-          "[Luma](https://luma.ysz.life) 是一款支持各大 AI 模型的聊天应用：填入自己的 API 密钥，就能在同一段对话里切换 Claude、GPT、Gemini、Grok 等模型。编辑之前的任意一条消息，对话就会分支，两条路径都会保留。密钥在存储前会先加密。",
+          "Luma 是一款支持各大 AI 模型的聊天应用：填入自己的 API 密钥，就能在同一段对话里切换 Claude、GPT、Gemini、Grok 等模型。编辑之前的任意一条消息，对话就会分支，两条路径都会保留。密钥在存储前会先加密。",
         overview:
           "Luma 是一款面向多家模型服务商的网页聊天应用，使用用户自己的 API 密钥运行，用 Next.js、Vercel AI SDK 和 Supabase 构建。对话以消息树的形式存储，密钥用 AES-256-GCM 加密，只在使用它的那次请求里于服务器上解密。",
       },
@@ -446,7 +446,7 @@ export const zh = {
         title: "Montu",
         tagline: "由GPX绘出地图与海拔的登山日志",
         description:
-          "[Montu](https://montu.ch) 是一个用德语撰写的登山日志网站，为一位客户而做，路线由他自己写，照片也由他自己拍。他上传一个 GPX 文件，页面就会在地形图上画出路线和海拔剖面。路线、照片和其他所有文字都在 CMS 里编辑，发布新路线不需要开发者。",
+          "Montu 是一个用德语撰写的登山日志网站，为一位客户而做，路线由他自己写，照片也由他自己拍。他上传一个 GPX 文件，页面就会在地形图上画出路线和海拔剖面。路线、照片和其他所有文字都在 CMS 里编辑，发布新路线不需要开发者。",
         overview:
           "Montu 是一份用德语写成的瑞士登山路线日志，从夏季的山间穿越到滑雪和分板滑雪路线。路线由客户自己撰写，照片也由他自己拍摄。每条路线的页面都是他对那一天的记述，旁边附上线路、数据以及去程和返程的走法，供想跟着走的人参考。",
       },
@@ -454,7 +454,7 @@ export const zh = {
         title: "QR",
         tagline: "定制样式的QR码，当场验证可扫",
         description:
-          "[qr.ysz.life](https://qr.ysz.life) 是一个完全在浏览器里运行的 QR 码生成器。可以设置点和角的样式，加上渐变和 logo，然后导出为 PNG、SVG、JPEG 或 WebP。内置的扫码测试会把生成的二维码重新读一遍，让你在打印之前就知道它还能扫。",
+          "qr.ysz.life 是一个完全在浏览器里运行的 QR 码生成器。可以设置点和角的样式，加上渐变和 logo，然后导出为 PNG、SVG、JPEG 或 WebP。内置的扫码测试会把生成的二维码重新读一遍，让你在打印之前就知道它还能扫。",
         overview:
           "qr.ysz.life 是一个用来生成带样式 QR 码的生成器：可以设置点的形状、颜色和渐变，并在中间放一个 logo。样式恰恰是让 QR 码失效的原因，所以它还能对导出的图片解码，检查它们是否仍然能扫出来。",
       },
@@ -473,6 +473,24 @@ export const zh = {
           "Fleetmap 是一张配送车队的实时地图。每辆货车的手机上报位置，办公室的大屏显示每辆车的移动，以及停靠点、ETA 和延误情况。最近 30 天内任何一天的行程都可以根据记录的轨迹回放。使用 Next.js、Supabase 和 MapLibre 构建。",
         overview:
           "我在 nadlo 为瑞士的一家配送公司做了 Fleetmap，作为给其办公室墙面准备的屏幕。它是一个基于 Supabase 的 Next.js 应用，地图由 MapLibre 绘制，道路路线和到达时间由 OSRM 计算。",
+      },
+      shipIt: {
+        title: "Ship It by Christmas",
+        tagline: "经营一家小公司过十二月，每天开一扇门",
+        description:
+          "Ship It by Christmas 是 nadlo 的圣诞活动：一款 3D 浏览器游戏，你要在整个十二月经营一家小型数字代理公司。接项目、招团队、搬进更大的办公室，每天还会打开一扇新的降临节日历门。办公室是用 Three.js 在代码里搭出来的。登录的玩家会进入公开排行榜，但只有在服务器按同样的规则重放这家公司的操作之后，分数才算数。",
+      },
+      gameServer: {
+        title: "游戏服务器",
+        tagline: "为客户应用做的十七款小游戏",
+        description:
+          "为一位客户的手机应用开发的游戏服务器：十七款小游戏，从纸牌和棋类游戏到益智游戏和街机经典，应用每次打开其中一款，每款都有自己的地址，并沿用应用的配色。其中十六款不联网也能玩。排行榜和在线对战通过 Nakama 进行，Nakama 把分数和开放的房间存在 CockroachDB 里。游戏和 Nakama 一起打包成一个 Docker 镜像发布，每次发布都由 GitHub Actions 构建。",
+      },
+      worklifesparring: {
+        title: "worklifesparring.ch",
+        tagline: "职业陪练网站，与 perspectas.ch 共用一个应用",
+        description:
+          "worklifesparring.ch 是 perspectas gmbh 的职业陪练网站，面向想理清下一步的资深专业人员和管理者：介绍服务内容，可以预约免费的初次沟通，还有参加过陪练的人用自己的话讲述的经历。它和 perspectas.ch 跑在同一个 Next.js 应用里，按访问的域名返回对应的网站，所以两个网站共用一次构建、一次部署和一个 Sanity 项目，一个只含一个 Node.js 站点的托管方案就够用了。",
       },
     },
   },

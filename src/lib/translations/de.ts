@@ -330,7 +330,7 @@ export const de = {
         title: "Website Code Extractor",
         tagline: "Der Code jeder Website als ein ZIP",
         description:
-          "[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) ist eine Erweiterung für Chrome und Edge, die HTML, CSS, JavaScript und Bilder einer Website als eine ZIP-Datei herunterlädt, samt Ordnerstruktur. Ein Klick, keine Einrichtung. Sie hat rund 7000 Nutzer im Chrome Web Store und funktioniert am besten mit statischen Seiten.",
+          "Website Code Extractor ist eine Erweiterung für Chrome und Edge, die HTML, CSS, JavaScript und Bilder einer Website als eine ZIP-Datei herunterlädt, samt Ordnerstruktur. Ein Klick, keine Einrichtung. Sie hat rund 7000 Nutzer im Chrome Web Store und funktioniert am besten mit statischen Seiten.",
         overview:
           "Website Code Extractor ist eine Erweiterung für Chrome und Edge mit einer einzigen Schaltfläche, um eine Seite zu speichern und zu studieren, wie sie gebaut ist. Die heruntergeladene ZIP-Datei lässt sich direkt aus dem Ordner öffnen, weil die Stylesheets, Skripte und Bilder, auf die ihr HTML verweist, daneben gespeichert und über ihre neuen Pfade verlinkt sind.",
       },
@@ -338,7 +338,7 @@ export const de = {
         title: "AppliCare",
         tagline: "Alle Bewerbungen an einem Ort",
         description:
-          "[AppliCare](https://applicare.app) behält Ihre Bewerbungen im Blick. Jede Bewerbung mit ihrem Status erfassen, von beworben bis Angebot, Aufgaben mit Fristen anhängen und den Fortschritt auf einem Dashboard mit Erfolgsquote und Zeitverlauf verfolgen. Gebaut mit React, Ant Design, Spring Boot und MongoDB.",
+          "AppliCare behält Ihre Bewerbungen im Blick. Jede Bewerbung mit ihrem Status erfassen, von beworben bis Angebot, Aufgaben mit Fristen anhängen und den Fortschritt auf einem Dashboard mit Erfolgsquote und Zeitverlauf verfolgen. Gebaut mit React, Ant Design, Spring Boot und MongoDB.",
         overview:
           "AppliCare ist ein Tracker für Bewerbungen, den ich von Anfang bis Ende selbst gebaut habe, von der React-Oberfläche über die Java-API bis zur Datenbank dahinter. Die API ordnet jede Anfrage über ein signiertes Token ihrem Benutzer zu, sodass jedes Konto immer nur seine eigenen Bewerbungen und Aufgaben sieht.",
       },
@@ -346,7 +346,7 @@ export const de = {
         title: "OSINT Website",
         tagline: "Schärfen Sie Ihren Ermittlerblick",
         description:
-          "[OSINT Exercises](https://osint.ysz.life) ist eine Seite zum Üben von Open Source Intelligence: Informationen aus öffentlichen Quellen finden. Jede Übung liefert einen Hintergrund und eine Reihe von Aufgaben, von leicht bis Experte, und jeder kann über die Seite eine neue Übung einreichen.",
+          "OSINT Exercises ist eine Seite zum Üben von Open Source Intelligence: Informationen aus öffentlichen Quellen finden. Jede Übung liefert einen Hintergrund und eine Reihe von Aufgaben, von leicht bis Experte, und jeder kann über die Seite eine neue Übung einreichen.",
       },
       chatapp: {
         title: "ChatApp",
@@ -396,7 +396,7 @@ export const de = {
         title: "Kinoa",
         tagline: "Kostenlos streamen, ohne Lärm",
         description:
-          "[Kinoa](https://kinoa.to) ist eine kostenlose Streaming-Seite für Filme und Serien. Einen Titel öffnen und direkt auf derselben Seite abspielen, ganz ohne Konto; mit einem Konto kommen ein öffentliches @Handle, eine Watchlist, ein Feed, Nachrichten und Watch-Together-Räume dazu, in denen Freunde der Wiedergabe eines Hosts folgen. Die Titel stammen von TMDB, abgespielt wird in eingebetteten Playern externer Hoster.",
+          "Kinoa ist eine kostenlose Streaming-Seite für Filme und Serien. Einen Titel öffnen und direkt auf derselben Seite abspielen, ganz ohne Konto; mit einem Konto kommen ein öffentliches @Handle, eine Watchlist, ein Feed, Nachrichten und Watch-Together-Räume dazu, in denen Freunde der Wiedergabe eines Hosts folgen. Die Titel stammen von TMDB, abgespielt wird in eingebetteten Playern externer Hoster.",
         overview:
           "Kinoa ist eine kostenlose Seite für Filme und Serien mit einer sozialen Ebene rund um den Player: Profile, ein Feed, Kommentare, Nachrichten und Watch-Together-Räume. Seit November 2025 baue ich sie als Next.js-App auf Supabase, und rund 40'000 Personen nutzen sie jeden Monat.",
       },
@@ -412,7 +412,7 @@ export const de = {
         title: "Taco",
         tagline: "Die Website eines Hundes, als wiederverwendbare Vorlage",
         description:
-          "[Taco](https://takitwo.vercel.app) ist eine Website über den Hund meines Bruders, gebaut als Vorlage, die ich wiederverwenden kann: Seiten auf Englisch, Spanisch und Japanisch mit automatischer Spracherkennung, ein Blog, eine Galerie und eine Kontaktseite. Gebaut mit Next.js, TypeScript und Tailwind CSS.",
+          "Taco ist eine Website über den Hund meines Bruders, gebaut als Vorlage, die ich wiederverwenden kann: Seiten auf Englisch, Spanisch und Japanisch mit automatischer Spracherkennung, ein Blog, eine Galerie und eine Kontaktseite. Gebaut mit Next.js, TypeScript und Tailwind CSS.",
         overview:
           "Taco ist der Zwergspitz meines Bruders, und das ist seine Website. Ich habe sie so aufgesetzt, dass die nächste kleine Website dieser Art mit demselben Code starten kann und nur neue Farben und neue Texte einsetzen muss.",
       },
@@ -420,7 +420,7 @@ export const de = {
         title: "Thoughts",
         tagline: "Gedanken, Fragmente und Notizen",
         description:
-          "[Thoughts](https://thoughts.ysz.life) ist eine kleine Seite, auf der ich Gedanken, Fragmente und Notizen aufschreibe, getrennt von diesem Portfolio. Beiträge sind MDX-Dateien, und in einem Gästebuch können Besucher eine eigene Notiz hinterlassen. Inspiriert von der persönlichen Seite von [Shu Ding](https://shud.in).",
+          "Thoughts ist eine kleine Seite, auf der ich Gedanken, Fragmente und Notizen aufschreibe, getrennt von diesem Portfolio. Beiträge sind MDX-Dateien, und in einem Gästebuch können Besucher eine eigene Notiz hinterlassen. Inspiriert von der persönlichen Seite von [Shu Ding](https://shud.in).",
         overview:
           "Thoughts ist meine Schreibseite, getrennt von diesem Portfolio: ein paar Seiten mit schlichtem Text und ein Gästebuch, in das sich jede Person eintragen kann. Ich habe sie im August 2025 als Next.js-App auf Vercel gebaut, mit den Beiträgen als MDX-Dateien und dem Gästebuch in Postgres.",
       },
@@ -428,7 +428,7 @@ export const de = {
         title: "magi",
         tagline: "Asynchrones Port-Scanning, korrekt gebaut",
         description:
-          "[magi](https://magi.ysz.life) ist ein schneller TCP- und UDP-Portscanner, geschrieben in Rust. Er scannt mit ganz normalen Verbindungen, braucht also kein Root, und meldet nur, was er wirklich beobachtet hat: Ein Port, den er nicht testen konnte, gilt als untestable statt als closed. Ein Befehl installiert ihn unter Linux, macOS oder Windows.",
+          "magi ist ein schneller TCP- und UDP-Portscanner, geschrieben in Rust. Er scannt mit ganz normalen Verbindungen, braucht also kein Root, und meldet nur, was er wirklich beobachtet hat: Ein Port, den er nicht testen konnte, gilt als untestable statt als closed. Ein Befehl installiert ihn unter Linux, macOS oder Windows.",
         overview:
           "magi ist ein Kommandozeilen-Portscanner für TCP und UDP, in Rust auf tokio geschrieben, mit fertig gebauten Releases für Linux, macOS und Windows und einer kleinen Website unter magi.ysz.life. Der Kern des Scanners ist eine Bibliothek mit eigenen Integrationstests, und das Kommandozeilenprogramm ist eine dünne Schicht darüber.",
       },
@@ -436,7 +436,7 @@ export const de = {
         title: "Luma",
         tagline: "Eigene Keys, jedes Modell",
         description:
-          "[Luma](https://luma.ysz.life) ist eine Chat-App für alle grossen KI-Modelle: eigene API-Keys mitbringen und innerhalb eines Gesprächs zwischen Claude, GPT, Gemini, Grok und weiteren wechseln. Wer eine frühere Nachricht bearbeitet, verzweigt den Chat, und beide Pfade bleiben erhalten. Die Keys werden verschlüsselt, bevor sie gespeichert werden.",
+          "Luma ist eine Chat-App für alle grossen KI-Modelle: eigene API-Keys mitbringen und innerhalb eines Gesprächs zwischen Claude, GPT, Gemini, Grok und weiteren wechseln. Wer eine frühere Nachricht bearbeitet, verzweigt den Chat, und beide Pfade bleiben erhalten. Die Keys werden verschlüsselt, bevor sie gespeichert werden.",
         overview:
           "Luma ist eine Web-Chat-App für viele Modellanbieter, die mit den eigenen API-Keys der Nutzer läuft, gebaut mit Next.js, dem Vercel AI SDK und Supabase. Gespräche werden als Baum von Nachrichten gespeichert, und die Keys werden mit AES-256-GCM verschlüsselt und auf dem Server nur für die Anfrage entschlüsselt, die sie braucht.",
       },
@@ -461,7 +461,7 @@ export const de = {
         tagline:
           "Schweizer Bergtourenjournal, kartiert aus eigenen GPX-Dateien",
         description:
-          "[Montu](https://montu.ch) ist ein Bergtourenjournal auf Deutsch, gebaut für einen Kunden, der die Touren selbst schreibt und fotografiert. Er lädt eine GPX-Datei hoch, und die Seite zeichnet die Route auf einer Geländekarte samt Höhenprofil. Touren, Fotos und alle übrigen Texte pflegt er im CMS, eine neue Tour braucht also keinen Entwickler.",
+          "Montu ist ein Bergtourenjournal auf Deutsch, gebaut für einen Kunden, der die Touren selbst schreibt und fotografiert. Er lädt eine GPX-Datei hoch, und die Seite zeichnet die Route auf einer Geländekarte samt Höhenprofil. Touren, Fotos und alle übrigen Texte pflegt er im CMS, eine neue Tour braucht also keinen Entwickler.",
         overview:
           "Montu ist ein Journal über Schweizer Bergtouren auf Deutsch, von sommerlichen Überschreitungen bis zu Ski- und Splitboardtouren. Mein Kunde schreibt die Touren selbst und macht auch die Fotos. Jede Tourenseite ist sein Bericht über den Tag, mit Route, Zahlen und An- und Rückreise daneben für alle, die ihm folgen möchten.",
       },
@@ -469,7 +469,7 @@ export const de = {
         title: "QR",
         tagline: "QR-Codes gestalten und gleich gegenprüfen",
         description:
-          "[qr.ysz.life](https://qr.ysz.life) ist ein QR-Code-Generator, der komplett im Browser läuft. Punkte und Ecken gestalten, Verläufe und ein Logo ergänzen, dann als PNG, SVG, JPEG oder WebP exportieren. Ein eingebauter Scan-Test liest den fertigen Code zurück, damit klar ist, dass er sich noch scannen lässt, bevor er gedruckt wird.",
+          "qr.ysz.life ist ein QR-Code-Generator, der komplett im Browser läuft. Punkte und Ecken gestalten, Verläufe und ein Logo ergänzen, dann als PNG, SVG, JPEG oder WebP exportieren. Ein eingebauter Scan-Test liest den fertigen Code zurück, damit klar ist, dass er sich noch scannen lässt, bevor er gedruckt wird.",
         overview:
           "qr.ysz.life ist ein QR-Code-Generator für gestaltete Codes: Punktformen, Farben und Verläufe sowie ein Logo in der Mitte. Weil gerade das Gestalten einen Code unlesbar machen kann, decodiert er exportierte Bilder auch selbst und prüft, ob sie sich noch scannen lassen.",
       },
@@ -488,6 +488,24 @@ export const de = {
           "Fleetmap ist eine Live-Karte einer Lieferflotte. Das Handy jedes Lieferwagens meldet seine Position, und ein Bildschirm im Büro zeigt jeden Wagen in Bewegung, mit Stopps, ETA und Verspätung. Jeder Tag der letzten 30 Tage lässt sich aus der aufgezeichneten Strecke wieder abspielen. Gebaut mit Next.js, Supabase und MapLibre.",
         overview:
           "Ich habe Fleetmap bei nadlo für ein Lieferunternehmen in der Schweiz gebaut, als Bildschirm für die Wand seines Büros. Es ist eine Next.js-App auf Supabase; die Karte zeichnet MapLibre, die Strassenrouten und Ankunftszeiten berechnet OSRM.",
+      },
+      shipIt: {
+        title: "Ship It by Christmas",
+        tagline: "Eine kleine Agentur durch den Dezember, ein Türchen pro Tag",
+        description:
+          "Ship It by Christmas ist die Weihnachtskampagne von nadlo: ein 3D-Browsergame, in dem man eine kleine Digitalagentur durch den Dezember führt. Man nimmt Aufträge an, stellt ein Team ein und zieht in grössere Büros, und jeden Tag öffnet sich ein neues Adventstürchen. Das Büro ist mit Three.js in Code gebaut, und wer sich anmeldet, kommt auf eine öffentliche Rangliste, auf der ein Ergebnis erst zählt, wenn der Server die Züge der Agentur nach denselben Regeln nachgespielt hat.",
+      },
+      gameServer: {
+        title: "Game-Server",
+        tagline: "Siebzehn kleine Spiele für die App eines Kunden",
+        description:
+          "Ein Game-Server für die Mobile-App eines Kunden: siebzehn kleine Spiele, von Karten- und Brettspielen bis zu Rätseln und Arcade-Klassikern, die die App einzeln öffnet, jedes unter seiner eigenen Adresse und in den Farben der App. Sechzehn davon laufen auch ohne Verbindung. Ranglisten und Online-Partien laufen über Nakama, das Punkte und offene Räume in CockroachDB ablegt, und die Spiele und Nakama werden zusammen als ein Docker-Image ausgeliefert, das GitHub Actions bei jedem Release baut.",
+      },
+      worklifesparring: {
+        title: "worklifesparring.ch",
+        tagline: "Karriere-Sparring, in einer App mit perspectas.ch",
+        description:
+          "worklifesparring.ch ist die Karriere-Sparring-Website der perspectas gmbh, für erfahrene Fach- und Führungskräfte, die ihren nächsten Schritt klären wollen: die Angebote, ein kostenloser Check-in zum Buchen und Stimmen aus dem Sparring in eigenen Worten. Sie läuft in derselben Next.js-App wie perspectas.ch, die je nach Domain die passende Website ausliefert. So teilen sich beide einen Build, ein Deployment und ein Sanity-Projekt, auf einem Hosting-Abo, das genau eine Node.js-Website umfasst.",
       },
     },
   },

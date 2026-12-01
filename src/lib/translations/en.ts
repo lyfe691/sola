@@ -329,7 +329,7 @@ export const en = {
         title: "Website Code Extractor",
         tagline: "Any website's code as one ZIP",
         description:
-          "[Website Code Extractor](https://chromewebstore.google.com/detail/website-code-extractor/foppgeakfpkdghmmmflmblcidoofpohm) is a Chrome and Edge extension that downloads a website's HTML, CSS, JavaScript and images as one ZIP file, with the folder structure kept. One click, no setup. It has about 7,000 users on the Chrome Web Store and works best on static sites.",
+          "Website Code Extractor is a Chrome and Edge extension that downloads a website's HTML, CSS, JavaScript and images as one ZIP file, with the folder structure kept. One click, no setup. It has about 7,000 users on the Chrome Web Store and works best on static sites.",
         overview:
           "Website Code Extractor is a one-button Chrome and Edge extension for saving a page to study how it's built. The ZIP it downloads opens straight from the folder, because the stylesheets, scripts and images its HTML references are saved next to it and linked by their new paths.",
       },
@@ -337,7 +337,7 @@ export const en = {
         title: "AppliCare",
         tagline: "Every job application in one place",
         description:
-          "[AppliCare](https://applicare.app) keeps track of your job applications. Add each one with its status, from applied to offer, attach tasks with deadlines, and follow your progress on a dashboard with a success rate and a timeline. Built with React, Ant Design, Spring Boot and MongoDB.",
+          "AppliCare keeps track of your job applications. Add each one with its status, from applied to offer, attach tasks with deadlines, and follow your progress on a dashboard with a success rate and a timeline. Built with React, Ant Design, Spring Boot and MongoDB.",
         overview:
           "AppliCare is a job-application tracker I built end to end, from the React interface to the Java API and the database behind it. The API ties every request to its user through a signed token, so each account only ever sees its own applications and tasks.",
       },
@@ -345,7 +345,7 @@ export const en = {
         title: "OSINT Website",
         tagline: "Sharpen your investigative instincts",
         description:
-          "[OSINT Exercises](https://osint.ysz.life) is a site for practising open-source intelligence: finding information from public sources. Each exercise gives a background and a set of tasks, from easy to expert, and anyone can submit a new exercise through the site.",
+          "OSINT Exercises is a site for practising open-source intelligence: finding information from public sources. Each exercise gives a background and a set of tasks, from easy to expert, and anyone can submit a new exercise through the site.",
       },
       chatapp: {
         title: "ChatApp",
@@ -395,7 +395,7 @@ export const en = {
         title: "Kinoa",
         tagline: "Free streaming, no noise",
         description:
-          "[Kinoa](https://kinoa.to) is a free streaming site for films and series. Open a title and press play on the same page, no account needed; with an account you get a public @handle, a watchlist, a feed and messages, and Watch Together rooms where friends follow one host's playback. Titles come from TMDB, and the video plays in embedded players from third-party hosters.",
+          "Kinoa is a free streaming site for films and series. Open a title and press play on the same page, no account needed; with an account you get a public @handle, a watchlist, a feed and messages, and Watch Together rooms where friends follow one host's playback. Titles come from TMDB, and the video plays in embedded players from third-party hosters.",
         overview:
           "Kinoa is a free site for films and series with a social layer around the player: profiles, a feed, comments, messages and Watch Together rooms. I've built it since November 2025 as a Next.js app on Supabase, and around 40,000 people use it each month.",
       },
@@ -411,7 +411,7 @@ export const en = {
         title: "Taco",
         tagline: "A dog's website, built as a reusable template",
         description:
-          "[Taco](https://takitwo.vercel.app) is a website about my brother's dog, built as a template I can reuse: pages in English, Spanish and Japanese with automatic language detection, a blog, a gallery and a contact page. Built with Next.js, TypeScript and Tailwind CSS.",
+          "Taco is a website about my brother's dog, built as a template I can reuse: pages in English, Spanish and Japanese with automatic language detection, a blog, a gallery and a contact page. Built with Next.js, TypeScript and Tailwind CSS.",
         overview:
           "Taco is my brother's Pomeranian, and this is his website. I set it up so the next small site of its kind can start from the same code and only swap in new colours and new text.",
       },
@@ -419,7 +419,7 @@ export const en = {
         title: "Thoughts",
         tagline: "Reflections, fragments, and notes",
         description:
-          "[Thoughts](https://thoughts.ysz.life) is a small site where I write reflections, fragments and notes, separate from this portfolio. Posts are MDX files, and a guestbook lets visitors leave a note of their own. Inspired by [Shu Ding](https://shud.in)’s personal site.",
+          "Thoughts is a small site where I write reflections, fragments and notes, separate from this portfolio. Posts are MDX files, and a guestbook lets visitors leave a note of their own. Inspired by [Shu Ding](https://shud.in)’s personal site.",
         overview:
           "Thoughts is my writing site, kept apart from this portfolio: a few pages of plain text and a guestbook that anyone can sign. I built it in August 2025 as a Next.js app on Vercel, with the posts as MDX files and the guestbook in Postgres.",
       },
@@ -427,7 +427,7 @@ export const en = {
         title: "magi",
         tagline: "Async port scanning, built to be correct",
         description:
-          "[magi](https://magi.ysz.life) is a fast TCP and UDP port scanner written in Rust. It scans with ordinary connections, so it needs no root, and it only reports what it actually observed: a port it could not test is marked untestable instead of closed. One command installs it on Linux, macOS or Windows.",
+          "magi is a fast TCP and UDP port scanner written in Rust. It scans with ordinary connections, so it needs no root, and it only reports what it actually observed: a port it could not test is marked untestable instead of closed. One command installs it on Linux, macOS or Windows.",
         overview:
           "magi is a command-line port scanner for TCP and UDP, written in Rust on tokio, with prebuilt releases for Linux, macOS and Windows and a small site at magi.ysz.life. The scanning core is a library with its own integration tests, and the command-line tool is a thin layer over it.",
       },
@@ -435,7 +435,7 @@ export const en = {
         title: "Luma",
         tagline: "Bring your own keys, talk to any model",
         description:
-          "[Luma](https://luma.ysz.life) is a chat app for every major AI model: bring your own API keys and switch between Claude, GPT, Gemini, Grok and more within one conversation. Edit any earlier message and the chat branches, keeping both paths. Your keys are encrypted before they are stored.",
+          "Luma is a chat app for every major AI model: bring your own API keys and switch between Claude, GPT, Gemini, Grok and more within one conversation. Edit any earlier message and the chat branches, keeping both paths. Your keys are encrypted before they are stored.",
         overview:
           "Luma is a web chat app for many model providers that runs on the user's own API keys, built with Next.js, the Vercel AI SDK and Supabase. Conversations are stored as a tree of messages, and keys are encrypted with AES-256-GCM and decrypted on the server only for the request that uses them.",
       },
@@ -459,7 +459,7 @@ export const en = {
         title: "Montu",
         tagline: "Swiss mountain journal, mapped from its GPX files",
         description:
-          "[Montu](https://montu.ch) is a mountain-tour journal in German, built for a client who writes the tours and takes the photos himself. He uploads a GPX file, and the page draws the route on a terrain map with its elevation profile. Tours, photos and every other text are edited in a CMS, so publishing a new tour needs no developer.",
+          "Montu is a mountain-tour journal in German, built for a client who writes the tours and takes the photos himself. He uploads a GPX file, and the page draws the route on a terrain map with its elevation profile. Tours, photos and every other text are edited in a CMS, so publishing a new tour needs no developer.",
         overview:
           "Montu is a journal of Swiss mountain tours in German, from summer crossings to ski and splitboard tours. My client writes the tours and takes the photos himself. Each tour page is his account of the day, with the route, the figures and the way there and back alongside for anyone who wants to follow it.",
       },
@@ -467,7 +467,7 @@ export const en = {
         title: "QR",
         tagline: "Styled QR codes, with a decoder attached",
         description:
-          "[qr.ysz.life](https://qr.ysz.life) is a QR code generator that runs entirely in your browser. Style the dots and corners, add gradients and a logo, then export as PNG, SVG, JPEG or WebP. A built-in scan test reads the finished code back, so you know it still scans before you print it.",
+          "qr.ysz.life is a QR code generator that runs entirely in your browser. Style the dots and corners, add gradients and a logo, then export as PNG, SVG, JPEG or WebP. A built-in scan test reads the finished code back, so you know it still scans before you print it.",
         overview:
           "qr.ysz.life is a QR code generator for styled codes: dot shapes, colours and gradients, and a logo in the middle. Because styling is what breaks a code, it also decodes exported images to check that they still scan.",
       },
@@ -486,6 +486,24 @@ export const en = {
           "Fleetmap is a live map of a delivery fleet. Each van's phone reports its position, and a screen in the office shows every van moving, with its stops, ETA and how late it is running. Any day from the last 30 can be replayed from the recorded track. Built with Next.js, Supabase and MapLibre.",
         overview:
           "I built Fleetmap at nadlo for a delivery company in Switzerland, as a screen for its office wall. It is a Next.js app on Supabase, with the map drawn by MapLibre and the road routes and arrival times worked out by OSRM.",
+      },
+      shipIt: {
+        title: "Ship It by Christmas",
+        tagline: "Run a tiny agency through December, one door a day",
+        description:
+          "Ship It by Christmas is nadlo's Christmas campaign: a 3D browser game in which you run a tiny digital agency through December. You take on jobs, hire a team and move into bigger offices, and a new Advent door opens each day. The office is built in code with Three.js, and players who sign in go on a public leaderboard, where a score counts only once the server has replayed the agency's moves under the same rules.",
+      },
+      gameServer: {
+        title: "Game Server",
+        tagline: "Seventeen small games for a client's app",
+        description:
+          "A game server for a client's mobile app: seventeen small games, from card and board games to puzzles and arcade classics, which the app opens one at a time, each at its own address and in the app's own colours. Sixteen of them also play without a connection. Leaderboards and online matches go through Nakama, which keeps scores and open rooms in CockroachDB, and the games and Nakama ship together as one Docker image that GitHub Actions builds for each release.",
+      },
+      worklifesparring: {
+        title: "worklifesparring.ch",
+        tagline: "Career sparring, in one app with perspectas.ch",
+        description:
+          "worklifesparring.ch is the career-sparring site of perspectas gmbh, for experienced specialists and managers working out their next step: the offers, a free check-in to book, and past clients telling it in their own words. It runs in the same Next.js app as perspectas.ch, which serves whichever site the domain asks for, so the two share one build, one deployment and one Sanity project, on a hosting plan that covers a single Node.js site.",
       },
     },
   },
