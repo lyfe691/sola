@@ -6,7 +6,7 @@ import tseslint from "typescript-eslint";
 import { plugin as shadcn } from "@shadcn/lint";
 
 export default tseslint.config(
-  { ignores: ["dist", ".vercel"] },
+  { ignores: ["dist", ".vercel", ".claude/worktrees"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{js,ts,tsx}"],
