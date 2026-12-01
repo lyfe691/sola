@@ -21,6 +21,7 @@ import RoleProjects from "@/components/experience/RoleProjects";
 import { TagRow } from "@/components/ui/custom/tag-row";
 import { LinkPreview } from "@/components/ui/custom/link-preview";
 import type { ExperienceEntry, LocationType } from "@/lib/experience";
+import { DateReadout } from "@/components/date-readout";
 
 interface ExperienceItemProps {
   entry: ExperienceEntry;
@@ -144,9 +145,9 @@ const ExperienceItem = ({
 
         <div className="max-w-2xl lg:w-80 lg:shrink-0">
           {/* the dates, set like the project cards' readout */}
-          <p className="hidden pt-1 text-right font-mono text-2xs leading-4 font-bold tracking-label whitespace-nowrap text-foreground uppercase lg:block">
-            {entry.period}
-            <span className="mt-0.5 block font-medium text-muted-foreground">
+          <p className="hidden flex-col items-end gap-0.5 pt-1 lg:flex">
+            <DateReadout start={entry.start} end={entry.end} />
+            <span className="font-mono text-2xs leading-4 font-medium tracking-label whitespace-nowrap text-muted-foreground uppercase">
               {duration}
             </span>
           </p>

@@ -52,6 +52,30 @@ export function formatMonthYear(
 }
 
 /**
+ * The same label in runs, the year's marked, so it can be set a step back:
+ * "Aug " + "2026", or "2026年" + "8月" where the year leads.
+ */
+export function monthYearRuns(
+  lang: string,
+  point: YearMonth,
+): { text: string; year: boolean }[] {
+  const runs: { text: string; year: boolean }[] = [];
+  let afterYear = false;
+  for (const { type, value } of new Intl.DateTimeFormat(lang, {
+    year: "numeric",
+    month: "short",
+  }).formatToParts(new Date(point.year, point.month - 1, 1))) {
+    // a year takes the literal behind it ("年") along
+    const year = type === "year" || (afterYear && type === "literal");
+    afterYear = type === "year";
+    const last = runs.at(-1);
+    if (last?.year === year) last.text += value;
+    else runs.push({ text: value, year });
+  }
+  return runs;
+}
+
+/**
  * "May 2026 - Present" / "Aug 2025 - Mar 2026" / single month when `end` is omitted.
  * `presentLabel` comes from i18n (`common.present`).
  */
@@ -67,18 +91,26 @@ export function formatDateRange(
   return `${startLabel} - ${formatMonthYear(lang, end)}`;
 }
 
+/** A project config date as calendar months. */
+export function projectDatePoints(date: ProjectDate): {
+  start: YearMonth;
+  end: YearMonth | "present" | undefined;
+} {
+  return {
+    start: parseYearMonth(date.start),
+    end:
+      date.end === undefined || date.end === "present"
+        ? date.end
+        : parseYearMonth(date.end),
+  };
+}
+
 /** Format a project config date for the active locale. */
 export function formatProjectDate(
   lang: string,
   date: ProjectDate,
   presentLabel: string,
 ): string {
-  const start = parseYearMonth(date.start);
-  const end =
-    date.end === undefined
-      ? undefined
-      : date.end === "present"
-        ? "present"
-        : parseYearMonth(date.end);
+  const { start, end } = projectDatePoints(date);
   return formatDateRange(lang, start, end, presentLabel);
 }

@@ -430,6 +430,17 @@ export function PaintedCover({
           />
         )}
         <div className={SCRIM_CLASS[scrim]} aria-hidden="true" />
+        {outline && (
+          // the edge a ring can't draw: it follows the cut, in the ink of the
+          // surface the cover is mounted on. The clip keeps the stroke's inner
+          // half, one px
+          <svg
+            className="pointer-events-none absolute inset-0 size-full stroke-foreground/20 stroke-2"
+            aria-hidden="true"
+          >
+            <path d={outline} fill="none" />
+          </svg>
+        )}
       </div>
       {children}
       {hasNotch && (

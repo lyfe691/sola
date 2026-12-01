@@ -19,8 +19,7 @@ import {
   StarIcon,
   type Icon,
 } from "@phosphor-icons/react";
-import type { Language } from "@/config/languages";
-import { formatProjectDate, INTL_LOCALE } from "@/lib/dates";
+import { INTL_LOCALE, projectDatePoints } from "@/lib/dates";
 import { useLanguage, useTranslation } from "@/lib/language-provider";
 import {
   PROJECT_SORT_OPTIONS,
@@ -66,13 +65,12 @@ import {
 } from "@/config/projects";
 import { Link } from "@/lib/locale-router";
 import { ProjectRoleCredit } from "@/components/project-role";
+import { DateReadout } from "@/components/date-readout";
 
 interface Project extends ProjectMeta {
   title: string;
   tagline: string;
   description: string;
-  /** Preformatted for the active locale — set once in localizeProjects. */
-  dateLabel: string;
 }
 
 /** The origin tabs: every project, or one origin. */
@@ -101,25 +99,22 @@ const buildSortOptions = (t: Translation): SortOptionItem[] =>
     };
   });
 
-const localizeProjects = (t: Translation, language: Language): Project[] => {
-  const locale = INTL_LOCALE[language];
-  const present = t.common.present;
-  return PROJECTS.map((p) => ({
+const localizeProjects = (t: Translation): Project[] =>
+  PROJECTS.map((p) => ({
     ...p,
     title: t.projects.list[p.i18nKey].title,
     tagline: t.projects.list[p.i18nKey].tagline,
     description: t.projects.list[p.i18nKey].description,
-    dateLabel: formatProjectDate(locale, p.date, present),
   }));
-};
 
 const cardClassName = "group h-full gap-0 overflow-hidden p-0";
 
 /** The cover sits in the card the way the About page mounts its media: a
  *  6px mat, corners nesting inside the card's own radius (the card is
- *  rounded-4xl, so the inset radius is that minus the mat). No hairline:
- *  the date's notch cuts the outline, and a ring can't follow the cut. */
-const coverClassName = "rounded-4xl-inner";
+ *  rounded-4xl, so the inset radius is that minus the mat). The cover draws
+ *  its own hairline, along the notch's cut. A phone's cover is taller, so
+ *  the painting keeps some room between the date and the caption. */
+const coverClassName = "rounded-4xl-inner max-sm:aspect-video";
 
 const ProjectActions = ({
   project,
@@ -241,15 +236,13 @@ const ProjectCard = memo(
           live={false}
           className={coverClassName}
           // the date is part of the painting: set into a notch in its corner,
-          // on the card's surface, left-aligned with the caption below. Set
-          // like a readout — bold mono caps, tracked — so it holds its own
-          // against the art instead of whispering beside it
+          // on the card's surface, left-aligned with the caption below
           notch={
             <time
               dateTime={project.date.start}
-              className="block px-5 py-2 font-mono text-2xs leading-4 font-bold tracking-label text-foreground uppercase sm:px-6"
+              className="flex px-5 py-2 sm:px-6"
             >
-              {project.dateLabel}
+              <DateReadout {...projectDatePoints(project.date)} />
             </time>
           }
         >
@@ -286,7 +279,7 @@ const Projects = () => {
     [t],
   );
 
-  const all = useMemo(() => localizeProjects(t, language), [t, language]);
+  const all = useMemo(() => localizeProjects(t), [t]);
   const projects = useMemo(
     () =>
       sortProjects(
