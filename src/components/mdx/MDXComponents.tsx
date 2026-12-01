@@ -242,7 +242,9 @@ const html = {
 
   table: ({ children, className }: MdxProps) => (
     <div className="my-6">
-      <Table className={cn("text-xs", className)}>{children}</Table>
+      <Table className={cn("text-xs tabular-nums sm:text-sm", className)}>
+        {children}
+      </Table>
     </div>
   ),
 
@@ -257,20 +259,14 @@ const html = {
   ),
 
   th: ({ children, className }: MdxProps) => (
-    <TableHead
-      className={cn(
-        "h-10 text-xs font-medium text-(--prose-strong)",
-        className,
-      )}
-    >
-      {children}
-    </TableHead>
+    <TableHead className={className}>{children}</TableHead>
   ),
 
+  // the first column names the row
   td: ({ children, className }: MdxProps) => (
     <TableCell
       className={cn(
-        "whitespace-normal text-xs text-muted-foreground",
+        "leading-relaxed whitespace-normal text-muted-foreground first:text-(--prose-strong)",
         className,
       )}
     >
