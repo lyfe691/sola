@@ -494,6 +494,8 @@ export const ko = {
         tagline: "클라이언트 앱을 위한 작은 게임 17개",
         description:
           "클라이언트의 모바일 앱을 위한 게임 서버입니다. 카드 게임과 보드게임부터 퍼즐, 아케이드 고전까지 작은 게임 17개가 있고, 앱은 각 게임을 고유한 주소로 하나씩, 앱의 색상 그대로 엽니다. 그중 16개는 연결 없이도 할 수 있습니다. 순위표와 온라인 대전은 Nakama를 거치고, Nakama는 점수와 열린 방을 CockroachDB에 저장합니다. 게임과 Nakama는 하나의 Docker 이미지로 함께 배포되며, 릴리스마다 GitHub Actions가 이 이미지를 빌드합니다.",
+        overview:
+          "저는 2026년 5월과 6월에 nadlo에서 클라이언트의 모바일 앱을 위해 이 게임 서버를 만들었습니다. 작은 게임 17개와 그 뒤의 서버입니다. 게임들은 React와 TypeScript로 만든 하나의 앱이고 게임마다 라우트가 하나씩 있으며, 순위표와 온라인 방은 제가 쓴 Lua 모듈 두 개와 함께 Nakama 위에서 돌아갑니다.",
       },
       worklifesparring: {
         title: "worklifesparring.ch",

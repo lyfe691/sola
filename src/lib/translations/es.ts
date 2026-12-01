@@ -503,6 +503,8 @@ export const es = {
         tagline: "Diecisiete juegos pequeños para la app de un cliente",
         description:
           "Un servidor de juegos para la app móvil de un cliente: diecisiete juegos pequeños, desde juegos de cartas y de mesa hasta puzles y clásicos de arcade, que la app abre de uno en uno, cada uno en su propia dirección y con los colores de la app. Dieciséis de ellos también funcionan sin conexión. Las clasificaciones y las partidas en línea pasan por Nakama, que guarda las puntuaciones y las salas abiertas en CockroachDB, y los juegos y Nakama se entregan juntos en una sola imagen de Docker que GitHub Actions construye en cada versión.",
+        overview:
+          "Construí el servidor de juegos en nadlo en mayo y junio de 2026 para la app móvil de un cliente: diecisiete juegos pequeños y el servidor que hay detrás. Los juegos son una sola aplicación en React y TypeScript con una ruta para cada uno, y las clasificaciones y las salas en línea funcionan sobre Nakama, con dos módulos de Lua míos.",
       },
       worklifesparring: {
         title: "worklifesparring.ch",

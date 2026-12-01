@@ -487,6 +487,8 @@ export const zh = {
         tagline: "为客户应用做的十七款小游戏",
         description:
           "为一位客户的手机应用开发的游戏服务器：十七款小游戏，从纸牌和棋类游戏到益智游戏和街机经典，应用每次打开其中一款，每款都有自己的地址，并沿用应用的配色。其中十六款不联网也能玩。排行榜和在线对战通过 Nakama 进行，Nakama 把分数和开放的房间存在 CockroachDB 里。游戏和 Nakama 一起打包成一个 Docker 镜像发布，每次发布都由 GitHub Actions 构建。",
+        overview:
+          "我于 2026 年 5 月和 6 月在 nadlo 为一位客户的手机应用做了这个游戏服务器：十七款小游戏，以及它们背后的服务器。这些游戏是同一个用 React 和 TypeScript 写的应用，每款游戏一个路由；排行榜和在线房间运行在 Nakama 上，其中有两个我写的 Lua 模块。",
       },
       worklifesparring: {
         title: "worklifesparring.ch",
