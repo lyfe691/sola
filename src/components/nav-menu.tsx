@@ -64,11 +64,13 @@ if (
     void loadTerminalReplay();
   });
 
-/** A preview is drawn about this wide, whatever the window. */
-const PREVIEW_SIZES = "420px";
-/** Drawn as a window this wide, in px: about the preview's own width, so
- *  the bar and a terminal's text are close to their real size. */
-const PREVIEW_NOMINAL = 480;
+/** A preview's window in px, drawn at its own size from 24px inside the
+ *  well, which shows 412px of it. A browser is wider and runs off, address
+ *  bar and page; a terminal ends 12px past the edge, so its lines wrap in
+ *  view. That 12px (and -bottom-3) is the window's corner, --window-fit. */
+const PREVIEW_WIDTH = { browser: 610, terminal: 424 } as const;
+/** How wide that draws a capture: its card-size copy covers it at 2x. */
+const PREVIEW_SIZES = "600px";
 
 const MENU_PATHS = Object.entries(NAV_MENUS).flatMap(([path, key]) =>
   key ? [{ path, key }] : [],
@@ -205,29 +207,39 @@ function Menu({
           </div>
         </div>
       </div>
-      {/* Subtract the preview inset from the menu radius to align the corners. */}
-      <div className="flex min-h-(--nav-menu-preview-min-h) flex-1 p-2 pl-0 [--nav-menu-preview-min-h:min(var(--spacing)*80,var(--nav-menu-max-h))] [--window-fit:calc(var(--radius)*1.8_-_var(--spacing)*2)]">
-        <div aria-hidden="true" className="relative flex-1">
-          {entries.map((entry, index) => (
-            <div
-              key={entry.key}
-              className={cn(
-                "absolute inset-0 transition-opacity duration-200 ease-out",
-                index === active ? "opacity-100" : "opacity-0",
-              )}
-            >
-              <Suspense>
-                <LazyShotWindow
-                  shot={entry.shot}
-                  sizes={PREVIEW_SIZES}
-                  eager
-                  nominal={PREVIEW_NOMINAL}
-                  fill
-                  playing={shown && index === active}
-                />
-              </Suspense>
-            </div>
-          ))}
+      {/* A well, its corner the menu's less this p-2, and in it a look into
+          each window: the window starts inside the well and runs on past
+          its right and bottom edges, where it is cut. */}
+      <div className="flex min-h-(--nav-menu-preview-min-h) flex-1 p-2 pl-0 [--nav-menu-preview-min-h:min(var(--spacing)*80,var(--nav-menu-max-h))] [--well-corner:calc(var(--radius)*1.8_-_var(--spacing)*2)] [--window-fit:calc(var(--radius)*1.2)]">
+        <div
+          aria-hidden="true"
+          className="relative flex-1 overflow-hidden rounded-(--well-corner) bg-muted"
+        >
+          {entries.map((entry, index) => {
+            const width =
+              PREVIEW_WIDTH["session" in entry.shot ? "terminal" : "browser"];
+            return (
+              <div
+                key={entry.key}
+                className={cn(
+                  "absolute top-6 -bottom-3 left-6 w-(--window-w) transition-opacity duration-200 ease-out",
+                  index === active ? "opacity-100" : "opacity-0",
+                )}
+                style={{ "--window-w": `${width}px` } as CSSProperties}
+              >
+                <Suspense>
+                  <LazyShotWindow
+                    shot={entry.shot}
+                    sizes={PREVIEW_SIZES}
+                    eager
+                    nominal={width}
+                    fill
+                    playing={shown && index === active}
+                  />
+                </Suspense>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
