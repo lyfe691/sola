@@ -12,6 +12,7 @@ import { CommitLog, CommitLogSkeleton } from "@/components/changelog/CommitLog";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { Morph } from "@/components/Morph";
+import { PageIntro } from "@/components/page-intro";
 import { Reveal } from "@/components/Reveal";
 import { CHANGELOG_GITHUB, commitLogQuery } from "@/lib/github-commits";
 import { useTranslation } from "@/lib/language-provider";
@@ -53,12 +54,9 @@ export default function Changelog() {
     <div className="flex w-full min-w-0 max-w-3xl flex-col">
       <meta name="description" content={t.seo.changelog.description} />
 
-      <Reveal as="h1" className="mb-4 text-4xl font-bold">
-        {copy.title}
-      </Reveal>
-      <Reveal as="p" className="mb-10 max-w-2xl text-foreground/60">
+      <PageIntro title={copy.title} className="text-foreground/60">
         {copy.subtitle}
-      </Reveal>
+      </PageIntro>
 
       {failed && commits.length === 0 ? (
         <Reveal className="space-y-4">

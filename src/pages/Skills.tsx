@@ -17,6 +17,7 @@ import {
   type Skill,
   type SkillGroup,
 } from "@/config/skills";
+import { PageIntro } from "@/components/page-intro";
 import { Reveal } from "@/components/Reveal";
 import {
   SkillCards,
@@ -179,12 +180,9 @@ const Skills = () => {
     <div className="flex w-full flex-col">
       <meta name="description" content={t.seo.skills.description} />
 
-      <Reveal as="h1" className="mb-4 text-4xl font-bold">
-        {t.skills.title}
-      </Reveal>
-      <Reveal as="p" className="mb-12 max-w-2xl text-foreground/60">
+      <PageIntro title={t.skills.title} className="mb-12 text-foreground/60">
         {t.skills.subtitle}
-      </Reveal>
+      </PageIntro>
 
       <SkillCards enabled={!isMobile}>
         <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 xl:grid-cols-3">

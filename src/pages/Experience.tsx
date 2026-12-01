@@ -7,7 +7,7 @@
  */
 
 import { useLanguage, useTranslation } from "@/lib/language-provider";
-import { Reveal } from "@/components/Reveal";
+import { PageIntro } from "@/components/page-intro";
 import ExperienceSection from "@/components/experience/ExperienceSection";
 import { WORK, EDUCATION, resolveEntries } from "@/lib/experience";
 
@@ -23,12 +23,7 @@ const Experience = () => {
     <div className="flex w-full flex-col">
       <meta name="description" content={t.seo.experience.description} />
 
-      <Reveal as="h1" className="mb-4 text-4xl font-bold">
-        {t.experience.title}
-      </Reveal>
-      <Reveal as="p" className="mb-10 max-w-2xl text-muted-foreground">
-        {t.experience.subtitle}
-      </Reveal>
+      <PageIntro title={t.experience.title}>{t.experience.subtitle}</PageIntro>
 
       <div className="mb-16 sm:mb-24">
         <ExperienceSection

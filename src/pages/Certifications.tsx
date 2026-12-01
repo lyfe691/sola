@@ -14,6 +14,7 @@ import {
   type CSSProperties,
 } from "react";
 import { ArrowUpRightIcon, ArrowsOutSimpleIcon } from "@phosphor-icons/react";
+import { PageIntro } from "@/components/page-intro";
 import { Reveal } from "@/components/Reveal";
 import { FigureLightboxProvider } from "@/components/mdx/figure-lightbox";
 import { FigureLightboxContext } from "@/components/mdx/figure-lightbox-context";
@@ -160,12 +161,9 @@ export default function Certifications() {
     <div className="flex w-full flex-col">
       <meta name="description" content={t.seo.certifications.description} />
 
-      <Reveal as="h1" className="mb-4 text-4xl font-bold">
-        {t.certifications.title}
-      </Reveal>
-      <Reveal as="p" className="mb-12 max-w-2xl text-muted-foreground sm:mb-16">
+      <PageIntro title={t.certifications.title} className="mb-12 sm:mb-16">
         {t.certifications.subtitle}
-      </Reveal>
+      </PageIntro>
 
       {items.length === 0 ? (
         <p className="text-sm text-muted-foreground">
