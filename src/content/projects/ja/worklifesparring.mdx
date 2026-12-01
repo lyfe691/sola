@@ -1,0 +1,221 @@
+export const source = "242b969371f0";
+
+# perspectas.ch のアプリで動く、キャリアスパーリングのサイト
+
+[worklifesparring.ch](https://www.worklifesparring.ch) は、[perspectas.ch](/projects/perspectas) の会社である perspectas gmbh が、経験豊富な専門職や管理職に向けて提供しているキャリアスパーリングのウェブサイトです。私はこれを、フリーランスのプロジェクトとしてデザインして作りました。同じドメインにあった以前のサイトに代わって 2026 年 9 月末に公開され、その後も 11 月まで、クライアントと一緒に手を入れ続けました。
+
+これは 2 つ目のアプリではありません。会社のホスティングプランに含まれる Node.js サイトは 1 つだけで、そこではすでに perspectas.ch が動いていたので、worklifesparring.ch を同じ Next.js アプリの中に作りました。リクエストごとに、そのドメインが求めるサイトを返し、2 つのサイトはビルドもデプロイも Sanity プロジェクトもひとつを共有しています。
+
+<BrowserWindow
+  url="www.worklifesparring.ch"
+  src="/projects/worklifesparring/home-desktop.webp"
+  video="/projects/worklifesparring/home-desktop.mp4"
+  alt="表示されていく worklifesparring.ch のホームページ：バーが降りてきて、ぼかした 2 人の顔の横に Karriere- & Laufbahngestaltung für Fach- und Führungskräfte と書かれたピルが現れ、Potenziale erkennen. Entscheidungen treffen. Perspektiven gestalten. の文が 1 語ずつ入ってきて、それぞれの句点が黄色い点として着地します。段落がフェードインし、ページは、切り立った岩の塔の前に立つ男性の後ろ姿を写した横長の写真までスクロールします。写真にはカードに書かれた彼の言葉が添えられ、名前はぼかしてあります"
+  caption="3 つの文。どれもワードマークの点で終わります。"
+/>
+
+## ホームページは、ブリーフのとおりに
+
+ホームページは、クライアントのブリーフにあったセクションで、クライアントが決めた順に組み立てています。約束、なぜスパーリングなのか、メソッドがたどる 3 つの問い、パートナーとの無料のチェックイン、プラン、スパーリングとコーチングの違い、かつてのクライアント自身の言葉、そしてどのページも最後に投げかける問いです。読み手には「du」で語りかけ、perspectas.ch のほうは「Sie」を使います。
+
+デザインは、perspectas.ch の黄色い点と、本文の書体の Roboto を引き継ぎ、それ以外を変えています。見出しは worklifesparring のワードマークの書体である Poppins で組み、この書体はこのサイトだけが読み込みます。ページはオフホワイトの地と、パートナーのポートレートの撮影に使ったベージュの地を交互に重ね、セクションは、線ではなく、この地の切り替わりと余白で区切ります。点は、ヒーローの 3 つの文を締めくくり、ほかのすべてのページではタイトルの句点になります。
+
+スパーリングが結びつけるものは、2 × 2 に並んだ 4 枚のカードで、カードは 1 点で接し、そこに点が載っています。スマートフォンではカードが縦に積み重なり、接点はなくなります。
+
+<ProjectImage
+  src="/projects/worklifesparring/why-desktop.webp"
+  alt="短い段落の上に Berufliche Entwicklung beginnt mit Klarheit.、続いて Worklifesparring verbindet: の横に、Coaching、Beratung、Arbeitsmarkt- und Recruitingwissen、Umsetzung の 4 枚のベージュのカードがあり、その内側の角が黄色い点で接しています"
+  caption="4 枚のカードと、1 つの点。"
+  size="full"
+/>
+
+メソッドは 3 つの問いをたどります。「Wo stehe ich?」「Wo will ich hin?」「Wie komme ich dorthin?」です。それぞれが番号付きの円の付いたカードで、誰もがそこから始めるので最初の円だけが黄色く、カードの間のすき間には小さな矢印が架かっています。各ステップで使う手法は、カードの下端にタグとして並びます。横に並ぶと 3 枚のカードは行を共有するので、タイトル、本文、タグは、長さにかかわらず同じ線から始まります。プランのページでは、スパーリングの進め方を説明するのに同じカードを使い、そこでは黄色い最初のステップが無料のチェックインです。
+
+<ProjectImage
+  src="/projects/worklifesparring/method-desktop.webp"
+  alt="ベージュの帯の上、Du bestimmst, was als Nächstes kommt. の下に 1 から 3 の番号が付いた 3 枚の白いカードがあり、最初の円だけが黄色く、タイトルは Wo stehe ich?、Wo will ich hin?、Wie komme ich dorthin? です。それぞれの下端には手法がタグとして並び、カードの間のすき間には矢印があります"
+  caption="3 つの問いを、3 つのステップとして。"
+  size="full"
+/>
+
+さらに下には、どちらの配色でも暗いままの帯が 1 つあり、「Coaching ist gut. Sparring geht weiter.」の横に、ストックフォトではなく、パートナー自身の写真の 1 枚が置かれています。トレーニング前の、チョークを付けた手です。perspectas.ch と同じく、サイトは訪問者のライト・ダークの設定に従います。ここでは切り替えのスイッチがフッターの最後にあります。
+
+## 無料のチェックイン
+
+どのスパーリングも、オンラインでの 20 分間の無料のチェックインから始まります。ホームページでは、それが 2 人のパートナーのポートレートの横のカードになっています。大きく組んだ 20 分の文字、通話で明らかにする 4 つの問いを番号付きで並べた行、そして予約のボタンです。
+
+サイト上のチェックインのボタンは、バーにあっても、そのカードにあっても、プランにあっても、すべて同じシートを開きます。パソコンでは右から、スマートフォンでは下から現れます。シートはまず誰と話すかを尋ね、2 人のパートナーを並べて、それぞれがどんな人に向いているかを示します。1 人を選ぶと、シートはそのパートナーの予約カレンダーへとスライドします。カレンダーは、チェックインの名前を記したヘッダーの下に埋め込まれ、戻る手段と、カレンダー自体のページへのリンクが付きます。紹介ページの各プロフィールにあるボタンのように、すでにパートナーを指定しているボタンは、そのカレンダーを直接開きます。カレンダーが予約を知らせると、ヘッダーが予約の完了を伝えます。
+
+<ProjectImage
+  src="/projects/worklifesparring/check-in.webp"
+  video="/projects/worklifesparring/check-in.mp4"
+  alt="ホームページのチェックインのセクション：ぼかした 2 枚のポートレートの横に、20 Min.、Check-in, online und kostenlos と書かれたベージュのカードがあり、番号付きの 4 つの問いと 20 Minuten Check-in buchen のボタンがあります。ボタンを押すと、Mit wem möchtest du sprechen? というタイトルのシートが右からスライドして現れ、パートナーごとのカードが並びます（顔と名前はぼかしてあります）。ポインターが載るとそれぞれのカードの影が深まり、そのあとシートが閉じます"
+  caption="最初のステップにある、チェックインのシート。"
+  size="full"
+/>
+
+## 3 つのプランを並べて
+
+プランは、1 枚のベージュのトレイの上に 3 枚のカードとして並びます。1 回きりのセッションから、12 週間で 6 回のものまでです。各カードの先頭には区切りの入ったバーがあり、プランの中で最も多い回数のうち、そのプランのスパーリングが何回にあたるかを示すので、何かを読む前に違いが分かります。その下に、名前、料金、プランの目的、チェックインのボタン、そのプランならではの特徴、どのプランにも含まれるもの、そして向いている人が続きます。横に並ぶとカードは行を共有するので、これらの各部分が 3 枚とも同じ線から始まり、比較として読めます。
+
+<ProjectImage
+  src="/projects/worklifesparring/offers-desktop.webp"
+  alt="ベージュのトレイの上の 3 枚の白いカード、Individual、Package 1 Standort & Perspektive、Package 2 Perspektive & Umsetzung。それぞれの先頭のバーは、6 つの区切りのうち 1 つ、3 つ、6 つが黄色です。各カードには、CHF での料金（ここではぼかしてあります）、キャッチコピー、Check-in buchen ボタン、スパーリングの回数、期間、フォーカステーマ、共通の 3 つの含まれる項目、向いている人が表示されています"
+  caption="横に読み比べる 3 つのプラン。"
+  size="full"
+/>
+
+プランのページの残りの部分は、スパーリングの進め方を説明し、続いてメソッドボックスを示します。10 のフォーカステーマを番号付きのタイルとして並べたもので、プランにある「4 Fokusthemen」が何を数えたものかが分かるようにしています。細かな条件は、そのあとに質問と回答の形で続きます。クライアントは Studio で料金を非表示にでき、そうするとサイト上のあらゆる場所から料金が消えます。検索エンジンが読む構造化データからもです。
+
+## 本人の言葉で語られる声
+
+ホームページでは、1 つの声がベージュのパネルの上に大きく置かれ、その横にさらに 4 つが並びます。それぞれ 1 文と、それを語った人だけに切り詰め、タイマーで切り替えるのではなく、すべてを一度に見せています。声のページには、1 人につき 1 枚のカードで全文があります。ホームページが引用する文は、本文の上で繰り返しません。本文中のその位置で一段濃く示し、スクロールして視界に入ると、手で引いたような黄色の下線が付きます。幅の広い画面では、声の横に人の一覧が並び、いま読んでいる声の人のところへカードが滑るように移ります。その人とは、上端が画面の上から 30 パーセントの線を越えた声のうち、最後のものです。
+
+<ProjectImage
+  src="/projects/worklifesparring/stories.webp"
+  video="/projects/worklifesparring/stories.mp4"
+  alt="Stimmen aus dem Sparring. のページ：左に 6 人の一覧、右に白いカードに書かれたその人たちの声があります。ページをスクロールすると、一覧の白いカードが 1 人目から 2 人目、そして 3 人目へと滑るように移り、それぞれの声の 1 文が、視界に入ると黄色で下線を引かれます。名前と写真は、声の本文の中も含めてぼかしてあります"
+  caption="一覧は、いま読んでいる声についてきます。"
+  size="full"
+/>
+
+## ひとつのアプリと、2 つのドメイン
+
+どちらのドメインも同じアプリを指しています。perspectas.ch はバーから新しいサイトにリンクし、個人のお客様向けだった以前のページも、いまはそちらへつながっています。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/worklifesparring/perspectas-ch.webp",
+      frame: "browser",
+      url: "www.perspectas.ch",
+      alt: "perspectas.ch のホームページ：黄色い句点の付いた見出し perspectas gmbh – Partner für Personalfragen、Beratung. Recruiting. Projekte. の行、2 つのボタンがあり、その上のバーの最後のリンクは、矢印の付いた Worklifesparring です。パートナーの顔と名前はぼかしてあります",
+      caption: "バーに新しいサイトが加わった perspectas.ch。",
+    },
+    {
+      src: "/projects/worklifesparring/worklifesparring-ch.webp",
+      frame: "browser",
+      url: "www.worklifesparring.ch",
+      alt: "worklifesparring.ch のホームページ：Poppins で中央に組まれ、それぞれ黄色い点で終わる 3 つの文、その下の段落、写真の上部",
+      caption: "同じビルドから配信される worklifesparring.ch。",
+    },
+  ]}
+  columns={2}
+/>
+
+ページへのリクエストのたびに、Next.js はその前にアプリの `proxy.ts`（Next.js 16 でのミドルウェアの名前）を実行し、これが Host ヘッダーを読みます。worklifesparring.ch へのリクエストは、そのサイトのページを収めたフォルダーへ書き換えられるので、`/angebote` は `app/worklifesparring/angebote/page.tsx` から配信され、アドレスバーには `/angebote` が残ります。内部のパスには、どちらのドメインでも公開用のパスへの恒久的なリダイレクトで応えるので、2 つのアドレスを持つページはありません。それ以外のホストはすべて perspectas.ch で、手を加えずにそのまま通します。
+
+<CodeBlock
+  code={`export function proxy(request: NextRequest) {
+    const host = request.headers.get("host")
+    const { pathname, search } = request.nextUrl
+    const internal =
+      pathname === WLS_PREFIX || pathname.startsWith(\`\${WLS_PREFIX}/\`)
+    // the public form of an internal path: /worklifesparring/angebote → /angebote
+    const publicPathname = pathname.slice(WLS_PREFIX.length) || "/"
+    if (isWlsHost(host)) {
+      if (internal) {
+        const canonical = new URL(wlsUrl)
+        const scheme =
+          request.headers.get("x-forwarded-proto")?.split(",")[0].trim() ??
+          request.nextUrl.protocol.replace(":", "")
+        const origin =
+          host?.toLowerCase() === canonical.host
+            ? canonical.origin
+            : \`\${scheme}://\${host}\`
+        const target = new URL(publicPathname, origin)
+        target.search = search
+        return NextResponse.redirect(target, 308)
+      }
+      const url = request.nextUrl.clone()
+      url.pathname = pathname === "/" ? WLS_PREFIX : \`\${WLS_PREFIX}\${pathname}\`
+      return NextResponse.rewrite(url)
+    }
+    if (internal) {
+      // on the dev server, localhost:3000 hands over to worklifesparring.localhost:3000
+      const local = host?.startsWith("localhost")
+      const origin = local
+        ? \`\${request.nextUrl.protocol}//worklifesparring.\${host}\`
+        : wlsUrl
+      const target = new URL(publicPathname, origin)
+      target.search = search
+      return NextResponse.redirect(target, 308)
+    }
+    return NextResponse.next()
+  }`}
+  fileName="proxy.ts"
+  lang="ts"
+  highlight="8,20,22-24,34"
+/>
+
+リダイレクトは、リクエストの URL を信用しません。ホスティング先のリバースプロキシの後ろでは、URL が公開用のドメインもスキームも示していないことがあるからです。公開中のドメインでは正規のアドレスを、それ以外の場所では Host ヘッダーと X-Forwarded-Proto ヘッダーを使います。プロキシが見るのはページだけです。ビルドファイル、API ルート、ファイル拡張子の付いたものはどちらのドメインでも同じで、例外は `robots.txt` と `sitemap.xml` だけです。この 2 つには、それぞれのドメインが自分で応えます。私のマシンでは、`worklifesparring.localhost` で同じように振り分けが働きます。ブラウザは `*.localhost` のアドレスをすべてそのコンピューター自身へ送るからです。
+
+| リクエスト                                          | 応答                                                      |
+| --------------------------------------------------- | --------------------------------------------------------- |
+| `www.worklifesparring.ch/angebote`                  | プランのページ。`app/worklifesparring/angebote/` から配信 |
+| `worklifesparring.ch/angebote`                      | `www.worklifesparring.ch/angebote` への 308               |
+| `www.worklifesparring.ch/worklifesparring/angebote` | `www.worklifesparring.ch/angebote` への 308               |
+| `www.perspectas.ch/worklifesparring/angebote`       | `www.worklifesparring.ch/angebote` への 308               |
+| `www.perspectas.ch/privatkunden`                    | `www.worklifesparring.ch` への 308                        |
+| `www.worklifesparring.ch/projekte`                  | 404。このサイト自身のバーとフッターの中で表示             |
+| `/robots.txt` と `/sitemap.xml`                     | それぞれのドメイン自身のもので、自分のページを列挙します  |
+
+ルートレイアウトは両方のサイトの文書で、本文の書体、テーマ、スムーズスクロールを持ち、そのメタデータは perspectas.ch のものです。worklifesparring.ch のレイアウトは、そのすべての項目を置き換えます。タイトルテンプレート、説明文、Open Graph タグ、robots のルール、そしてプランを含めて専門サービスを記述する構造化データです。アイコンと共有用の画像は自分のフォルダーにあるファイルで、Next.js はルートのものよりそちらを優先します。`robots.txt` はルートハンドラーにしています。ファイル規約が使えるのはアプリのルートだけで、そこには perspectas.ch のものがあるからです。さらに、キャッチオールルートが未知のアドレスをすべて、このサイト自身のバーとフッターの中にある専用の 404 ページへ送ります。これがないと、Next.js は perspectas.ch の 404 ページを表示してしまいます。
+
+1 か所、注意が必要なところがありました。サーバーは worklifesparring のページを内部のパスでレンダリングしますが、ブラウザが表示するのは公開用のパスです。そのため、現在のページを示すバーのように、パスを読むものはどれも両側で違ってレンダリングされ、React がハイドレーションの不一致を報告してしまいます。両方のサイトで共有しているバーは、まずパスを公開用の形に変換する関数を受け取ります。
+
+## 両方のサイトに、ひとつの Studio
+
+2 つのサイトは、同じ Sanity Studio で編集します。worklifesparring.ch のテキストはすべて「Worklifesparring」という 1 つのドキュメントにあり、セクションはページの順に並び、開くまでは閉じています。セクションは、クライアントが探しそうなすべてのタブに表示されます。たとえば、ホームページのチェックインへの案内は、「Startseite」と「Check-in」の両方にあります。サイトに表示するテキストはすべて必須項目で、コードにはフォールバックがありません。ドキュメントがなければ、抜けのあるページを公開する代わりに、ビルドが止まります。
+
+2 つのサイトに共通するものは、1 度だけ入力します。パートナーの名前、ポートレート、連絡先、予約カレンダーは、perspectas.ch がすでに使っているチームのエントリーから取り、法務関連のページは同じテキストを共有します。声は perspectas.ch の推薦文から選んだもので、それぞれ参照によって選ばれ、ホームページ用の 1 文が付きます。その 1 文が引用の中に一字一句そのまま含まれていないと、Studio が警告を出し、サイトは引用の最初の文にフォールバックします。
+
+<CodeBlock
+  code={`export async function getStories(
+    picks: WlsContent["testimonials"]["stories"]
+  ): Promise<Story[]> {
+    const all = await getTestimonials()
+    return picks.flatMap(({ id, excerpt }) => {
+      const testimonial = all.find((entry) => entry._id === id)
+      if (!testimonial) return []
+      return [
+        {
+          ...testimonial,
+          excerpt: testimonial.quote.includes(excerpt)
+            ? excerpt
+            : firstSentence(testimonial.quote),
+        },
+      ]
+    })
+  }`}
+  fileName="lib/worklifesparring/data.ts"
+  lang="ts"
+  highlight="4,11-13"
+/>
+
+そのため、perspectas.ch で非表示にした推薦文は、worklifesparring.ch からも消えます。また、キャッシュしたページには、読み込んだドキュメントの種類のタグが付いているので、新しいポートレートを公開すると、両方のサイトでそれを表示しているページが更新されます。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/worklifesparring/offers-dark.webp",
+      frame: "browser",
+      url: "www.worklifesparring.ch/angebote",
+      alt: "ダークの配色のプランのページ：黄色い句点の付いたタイトル So viel Sparring, wie du brauchst.、短いリード文、暗いトレイの上の 3 枚のプランのカードの上部があり、区切られたバーは黄色で、料金はぼかしてあります",
+      caption: "ダークの配色のプラン。",
+    },
+    {
+      src: "/projects/worklifesparring/home-mobile.webp",
+      frame: "iphone",
+      alt: "スマートフォンでのホームページ：ぼかした 2 人の顔の横に Karriere- & Laufbahngestaltung と書かれたピル、黄色い点の付いた 5 行にわたる 3 つの文、段落、写真の上部",
+      caption: "スマートフォンでのホーム。",
+    },
+    {
+      src: "/projects/worklifesparring/check-in-mobile.webp",
+      frame: "iphone",
+      alt: "スマートフォンの下からせり上がったチェックインのシート：Mit wem möchtest du sprechen?、顔と名前をぼかした 2 枚のパートナーのカードにそれぞれ Termin wählen ボタンがあり、チェックインで明らかにする 4 つの問いが並んでいます",
+      caption: "スマートフォンでのチェックイン。",
+    },
+  ]}
+  columns={3}
+/>

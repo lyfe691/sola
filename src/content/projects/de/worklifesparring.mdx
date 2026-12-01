@@ -1,0 +1,221 @@
+export const source = "242b969371f0";
+
+# Eine Karriere-Sparring-Website, die in der App von perspectas.ch läuft
+
+[worklifesparring.ch](https://www.worklifesparring.ch) ist die Website des Karriere-Sparrings, das die perspectas gmbh, die Firma hinter [perspectas.ch](/projects/perspectas), erfahrenen Fach- und Führungskräften anbietet. Ich habe sie als Freelance-Projekt gestaltet und gebaut. Sie ging Ende September 2026 online, anstelle einer älteren Website unter derselben Domain, und bis in den November habe ich mit dem Kunden weiter daran gearbeitet.
+
+Eine zweite App ist es nicht. Das Hosting-Abo der Firma umfasst eine einzige Node.js-Website, und darauf lief schon perspectas.ch, also habe ich worklifesparring.ch in dieselbe Next.js-App eingebaut. Jede Anfrage bekommt die Website, nach der ihre Domain fragt, und die beiden teilen sich einen Build, ein Deployment und ein Sanity-Projekt.
+
+<BrowserWindow
+  url="www.worklifesparring.ch"
+  src="/projects/worklifesparring/home-desktop.webp"
+  video="/projects/worklifesparring/home-desktop.mp4"
+  alt="Die Startseite von worklifesparring.ch beim Laden: Die Leiste fällt herein, neben zwei unscharfen Gesichtern erscheint ein Badge mit der Aufschrift Karriere- & Laufbahngestaltung für Fach- und Führungskräfte, die Sätze Potenziale erkennen. Entscheidungen treffen. Perspektiven gestalten. laufen Wort für Wort ein, und jeder Schlusspunkt landet als gelber Punkt, ein Absatz blendet sich von unten ein, und die Seite scrollt zu einem breiten Foto eines Mannes, von hinten gesehen vor steilen Felstürmen, mit seinem Zitat auf einer Kachel und seinem Namen unscharf"
+  caption="Drei Sätze, und jeder endet mit dem Punkt der Wortmarke."
+/>
+
+## Die Startseite folgt dem Briefing
+
+Die Startseite ist aus den Abschnitten des Briefings gebaut, in der Reihenfolge, die der Kunde festgelegt hat: das Versprechen, warum Sparring, die drei Fragen, denen die Methode folgt, ein kostenloser Check-in mit den Partnern, die Angebote, was Sparring von Coaching unterscheidet, Menschen, die schon im Sparring waren, in eigenen Worten, und die Frage, mit der jede Seite endet. Dabei spricht sie die Leser mit «du» an, wo perspectas.ch «Sie» sagt.
+
+Das Design übernimmt von perspectas.ch den gelben Punkt und die Textschrift Roboto und ändert den Rest. Die Überschriften sind in Poppins gesetzt, der Schrift der Wortmarke von worklifesparring, die nur diese Website lädt. Die Seite wechselt zwischen einem gebrochen weissen Grund und dem Beige, vor dem die Porträts der Partner fotografiert sind, und die Abschnitte setzen sich durch diesen Wechsel des Grunds und durch Abstand voneinander ab, nie durch Linien. Der Punkt schliesst die drei Sätze des Hero-Bereichs, und auf jeder anderen Seite ist er der Schlusspunkt des Titels.
+
+Was das Sparring zusammenbringt, sind vier Kacheln, zwei mal zwei, die sich an einer einzigen Stelle treffen, und dort sitzt der Punkt. Auf dem Handy stapeln sie sich, und der Treffpunkt fällt weg.
+
+<ProjectImage
+  src="/projects/worklifesparring/why-desktop.webp"
+  alt="Berufliche Entwicklung beginnt mit Klarheit. über einem kurzen Absatz, dann Worklifesparring verbindet: neben vier beigen Kacheln, Coaching, Beratung, Arbeitsmarkt- und Recruitingwissen und Umsetzung, deren innere Ecken sich in einem gelben Punkt treffen"
+  caption="Vier Kacheln, ein Punkt."
+  size="full"
+/>
+
+Die Methode folgt drei Fragen: Wo stehe ich? Wo will ich hin? Wie komme ich dorthin? Jede ist eine Kachel mit einem nummerierten Kreis, der erste gelb, weil dort alle anfangen, und kleine Pfeile überbrücken die Lücken dazwischen. Die Methoden, mit denen ein Schritt arbeitet, stehen als Tags an seinem Fuss. Nebeneinander teilen sich die drei Kacheln ihre Zeilen, sodass Titel, Texte und Tags auf einer Linie beginnen, wie lang sie auch sind. Die Angebotsseite verwendet die Kacheln wieder, um zu zeigen, wie ein Sparring abläuft, und dort ist der gelbe erste Schritt der kostenlose Check-in.
+
+<ProjectImage
+  src="/projects/worklifesparring/method-desktop.webp"
+  alt="Auf dem beigen Band Du bestimmst, was als Nächstes kommt. über drei weissen Kacheln, nummeriert von 1 bis 3, der erste Kreis gelb, mit den Titeln Wo stehe ich?, Wo will ich hin? und Wie komme ich dorthin?, jede mit ihren Methoden als Tags am Fuss und mit Pfeilen in den Lücken zwischen den Kacheln"
+  caption="Drei Fragen als drei Schritte."
+  size="full"
+/>
+
+Weiter unten bleibt ein Band in beiden Farbschemata dunkel, mit «Coaching ist gut. Sparring geht weiter.» neben einem der eigenen Fotos der Partner, Hände voller Magnesia vor einem Training, statt eines Stockfotos. Wie perspectas.ch folgt die Website der Hell- oder Dunkeleinstellung des Besuchers; hier sitzt der Schalter am Ende des Footers.
+
+## Ein kostenloser Check-in
+
+Jedes Sparring beginnt mit einem kostenlosen Check-in von 20 Minuten, online. Auf der Startseite ist er eine Kachel neben den Porträts der beiden Partner: die zwanzig Minuten gross gesetzt, die vier Fragen, die das Gespräch klärt, als nummerierte Zeilen, und der Button, um ihn zu buchen.
+
+Jeder Check-in-Button der Website, ob in der Leiste, auf dieser Kachel oder bei einem Angebot, öffnet dasselbe Sheet, am Computer von rechts und auf dem Handy von unten. Es fragt zuerst, mit wem das Gespräch sein soll, und zeigt die beiden Partner nebeneinander, jeden mit der Angabe, für wen er da ist. Die Wahl lässt das Sheet weiter zum Buchungskalender dieses Partners gleiten, eingebettet unter einer Kopfzeile, die den Check-in nennt, mit einem Weg zurück und einem Link auf die eigene Seite des Kalenders. Ein Button, der schon einen Partner nennt, wie der auf jedem Profil der Seite Über uns, öffnet direkt dessen Kalender. Sobald der Kalender eine Buchung meldet, bestätigt die Kopfzeile sie.
+
+<ProjectImage
+  src="/projects/worklifesparring/check-in.webp"
+  video="/projects/worklifesparring/check-in.mp4"
+  alt="Der Check-in-Abschnitt der Startseite: zwei unscharfe Porträts neben einer beigen Kachel mit der Aufschrift 20 Min., Check-in, online und kostenlos, mit vier nummerierten Fragen und dem Button 20 Minuten Check-in buchen; der Button lässt von rechts ein Sheet mit dem Titel Mit wem möchtest du sprechen? hereingleiten, mit einer Kachel für jeden Partner, Gesichter und Namen unscharf, und der Schatten jeder Kachel wird tiefer, während der Zeiger auf ihr ruht, bevor sich das Sheet schliesst"
+  caption="Das Check-in-Sheet bei seinem ersten Schritt."
+  size="full"
+/>
+
+## Drei Angebote nebeneinander
+
+Die Angebote liegen als drei Kacheln auf einer beigen Fläche, von einem einzelnen Sparring bis zu sechs in zwölf Wochen. Jede Kachel beginnt mit einem Balken aus Segmenten, der ihre Zahl an Sparrings an dem Angebot mit den meisten misst, sodass der Unterschied sichtbar ist, bevor man etwas liest. Darunter folgen der Name, der Preis, wofür das Angebot da ist, der Check-in-Button, die Eckdaten, die es unterscheiden, was jedes Angebot enthält und für wen es passt. Nebeneinander teilen sich die Kacheln ihre Zeilen, sodass jeder dieser Teile in allen dreien auf einer Linie beginnt und sie sich wie ein Vergleich lesen.
+
+<ProjectImage
+  src="/projects/worklifesparring/offers-desktop.webp"
+  alt="Drei weisse Kacheln auf einer beigen Fläche, Individual, Package 1 Standort & Perspektive und Package 2 Perspektive & Umsetzung, jede unter einem Balken, auf dem eines, drei und sechs von sechs Segmenten gelb sind; jede zeigt ihren Preis in CHF, hier unscharf, einen Claim, einen Button Check-in buchen, die Zahl der Sparrings, die Dauer und die Fokusthemen, dieselben drei enthaltenen Leistungen und für wen sie passt"
+  caption="Drei Angebote, quer gelesen."
+  size="full"
+/>
+
+Der Rest der Angebotsseite erklärt, wie ein Sparring abläuft, und legt dann die Methodenbox aus: zehn Fokusthemen als nummerierte Kacheln, damit «4 Fokusthemen» bei einem Angebot etwas hat, woran es sich abzählen lässt. Das Kleingedruckte folgt als Fragen und Antworten. Der Kunde kann die Preise im Studio ausschalten, und dann verschwinden sie überall, auch aus den strukturierten Daten, die Suchmaschinen lesen.
+
+## Geschichten in eigenen Worten
+
+Auf der Startseite steht eine Geschichte gross auf einer beigen Fläche, und vier weitere stehen daneben, jede auf einen einzigen Satz gekürzt und darauf, wer ihn gesagt hat, alle auf einmal statt nacheinander im Takt eines Timers. Die Seite mit den Geschichten zeigt sie vollständig, jede auf einer eigenen Kachel. Der Satz, den die Startseite zitiert, wird über der Geschichte nicht wiederholt. Er ist dort markiert, wo er im Text steht, eine Spur dunkler, und wird im Gelb wie von Hand unterstrichen, wenn er ins Bild scrollt. Auf einem breiten Bildschirm stehen die Personen in einer Liste neben ihren Geschichten, und eine Kachel gleitet zu der Person, deren Geschichte Sie gerade lesen: der letzten, deren Oberkante eine Linie bei 30 Prozent der Bildschirmhöhe passiert hat.
+
+<ProjectImage
+  src="/projects/worklifesparring/stories.webp"
+  video="/projects/worklifesparring/stories.mp4"
+  alt="Die Seite Stimmen aus dem Sparring.: links eine Liste mit sechs Personen und rechts ihre Geschichten auf weissen Kacheln; beim Scrollen gleitet eine weisse Kachel in der Liste von der ersten Person zur zweiten und dann zur dritten, und in jeder Geschichte wird ein Satz gelb unterstrichen, sobald er ins Bild kommt; Namen und Fotos sind unscharf, auch in den Geschichten"
+  caption="Die Liste folgt der Geschichte, die Sie gerade lesen."
+  size="full"
+/>
+
+## Eine App, zwei Domains
+
+Beide Domains zeigen auf dieselbe App. perspectas.ch verlinkt die neue Website aus ihrer Leiste, und ihre alte Seite für Privatkunden führt jetzt dorthin.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/worklifesparring/perspectas-ch.webp",
+      frame: "browser",
+      url: "www.perspectas.ch",
+      alt: "Die Startseite von perspectas.ch: die Überschrift perspectas gmbh – Partner für Personalfragen mit einem gelben Schlusspunkt, die Zeile Beratung. Recruiting. Projekte. und zwei Buttons, unter einer Leiste, deren letzter Link Worklifesparring mit einem Pfeil ist; Gesichter und Namen der Partner sind unscharf",
+      caption: "perspectas.ch, mit der neuen Website in der Leiste.",
+    },
+    {
+      src: "/projects/worklifesparring/worklifesparring-ch.webp",
+      frame: "browser",
+      url: "www.worklifesparring.ch",
+      alt: "Die Startseite von worklifesparring.ch: die drei Sätze zentriert in Poppins, jeder mit einem gelben Punkt am Ende, darunter ein Absatz und der obere Teil des Fotos",
+      caption: "worklifesparring.ch, aus demselben Build.",
+    },
+  ]}
+  columns={2}
+/>
+
+Vor jeder Seitenanfrage führt Next.js die Datei `proxy.ts` der App aus, so heisst Middleware in Next.js 16, und sie liest den Host-Header. Eine Anfrage für worklifesparring.ch wird in den Ordner mit den Seiten dieser Website umgeschrieben, sodass `app/worklifesparring/angebote/page.tsx` die Adresse `/angebote` ausliefert, während die Adressleiste `/angebote` behält. Der interne Pfad antwortet auf beiden Domains mit einer permanenten Weiterleitung auf den öffentlichen, sodass keine Seite zwei Adressen hat. Jeder andere Host ist perspectas.ch und geht unverändert durch.
+
+<CodeBlock
+  code={`export function proxy(request: NextRequest) {
+    const host = request.headers.get("host")
+    const { pathname, search } = request.nextUrl
+    const internal =
+      pathname === WLS_PREFIX || pathname.startsWith(\`\${WLS_PREFIX}/\`)
+    // the public form of an internal path: /worklifesparring/angebote → /angebote
+    const publicPathname = pathname.slice(WLS_PREFIX.length) || "/"
+    if (isWlsHost(host)) {
+      if (internal) {
+        const canonical = new URL(wlsUrl)
+        const scheme =
+          request.headers.get("x-forwarded-proto")?.split(",")[0].trim() ??
+          request.nextUrl.protocol.replace(":", "")
+        const origin =
+          host?.toLowerCase() === canonical.host
+            ? canonical.origin
+            : \`\${scheme}://\${host}\`
+        const target = new URL(publicPathname, origin)
+        target.search = search
+        return NextResponse.redirect(target, 308)
+      }
+      const url = request.nextUrl.clone()
+      url.pathname = pathname === "/" ? WLS_PREFIX : \`\${WLS_PREFIX}\${pathname}\`
+      return NextResponse.rewrite(url)
+    }
+    if (internal) {
+      // on the dev server, localhost:3000 hands over to worklifesparring.localhost:3000
+      const local = host?.startsWith("localhost")
+      const origin = local
+        ? \`\${request.nextUrl.protocol}//worklifesparring.\${host}\`
+        : wlsUrl
+      const target = new URL(publicPathname, origin)
+      target.search = search
+      return NextResponse.redirect(target, 308)
+    }
+    return NextResponse.next()
+  }`}
+  fileName="proxy.ts"
+  lang="ts"
+  highlight="8,20,22-24,34"
+/>
+
+Die Weiterleitung traut der URL der Anfrage nicht, denn hinter dem Reverse Proxy des Hosters nennt diese womöglich weder die Domain noch das Schema: Auf der Live-Domain nimmt sie die kanonische Adresse, überall sonst die Header Host und X-Forwarded-Proto. Der Proxy sieht nur Seiten: Build-Dateien, API-Routen und alles mit einer Dateiendung sind auf beiden Domains gleich, ausser `robots.txt` und `sitemap.xml`, die jede Domain für sich beantwortet. Auf meinem Rechner funktioniert die Aufteilung genauso unter `worklifesparring.localhost`, denn Browser schicken jede Adresse unter `*.localhost` an den Computer selbst.
+
+| Anfrage                                             | Antwort                                                         |
+| --------------------------------------------------- | --------------------------------------------------------------- |
+| `www.worklifesparring.ch/angebote`                  | Die Angebotsseite, aus `app/worklifesparring/angebote/`         |
+| `worklifesparring.ch/angebote`                      | 308 auf `www.worklifesparring.ch/angebote`                      |
+| `www.worklifesparring.ch/worklifesparring/angebote` | 308 auf `www.worklifesparring.ch/angebote`                      |
+| `www.perspectas.ch/worklifesparring/angebote`       | 308 auf `www.worklifesparring.ch/angebote`                      |
+| `www.perspectas.ch/privatkunden`                    | 308 auf `www.worklifesparring.ch`                               |
+| `www.worklifesparring.ch/projekte`                  | 404, in der eigenen Leiste und im eigenen Footer dieser Website |
+| `/robots.txt` und `/sitemap.xml`                    | Für jede Domain ihre eigene, mit ihren eigenen Seiten           |
+
+Das Root-Layout ist das Dokument für beide Websites, mit der Textschrift, dem Theme und dem sanften Scrollen, und seine Metadaten sind die von perspectas.ch. Das Layout von worklifesparring.ch ersetzt jedes Feld davon: die Titelvorlage, die Beschreibung, die Open-Graph-Tags, die Robots-Regel und strukturierte Daten, die eine professionelle Dienstleistung mit ihren Angeboten beschreiben. Seine Icons und sein Vorschaubild zum Teilen sind Dateien im eigenen Ordner, die Next.js denen im Root vorzieht. Seine `robots.txt` ist ein Route Handler, denn die Dateikonvention gibt es nur im Root der App, wo die von perspectas.ch liegt. Und eine Catch-all-Route schickt jede unbekannte Adresse auf die eigene 404-Seite der Website, mit ihrer Leiste und ihrem Footer; ohne sie würde Next.js die von perspectas.ch zeigen.
+
+Eine Stelle brauchte Sorgfalt. Der Server rendert eine Seite von worklifesparring unter ihrem internen Pfad, während der Browser den öffentlichen zeigt. Alles, was den Pfad liest, wie die Leiste, die die aktuelle Seite markiert, würde also auf Server und Browser unterschiedlich gerendert, und React würde einen Hydration-Mismatch melden. Die Leiste, die beide Websites teilen, bekommt deshalb eine Funktion, die den Pfad zuerst in seine öffentliche Form übersetzt.
+
+## Ein Studio für beide
+
+Beide Websites werden im selben Sanity Studio bearbeitet. Jeder Text auf worklifesparring.ch steht in einem einzigen Dokument, «Worklifesparring», mit seinen Abschnitten in der Reihenfolge der Seite, zugeklappt, bis man sie öffnet. Ein Abschnitt erscheint unter jedem Tab, unter dem der Kunde ihn suchen könnte: Die Check-in-Einladung auf der Startseite steht sowohl unter «Startseite» als auch unter «Check-in». Jeder Text, den die Website ausgibt, ist ein Pflichtfeld, und der Code hat keinen Ersatztext: Ohne das Dokument bricht ein Build ab, statt Seiten mit Lücken zu veröffentlichen.
+
+Was die beiden Websites gemeinsam haben, wird einmal erfasst. Namen, Porträts, Kontaktangaben und Buchungskalender der Partner kommen aus den Team-Einträgen, die perspectas.ch schon verwendet, und die rechtlichen Seiten teilen sich ihren Text. Die Geschichten sind eine Auswahl aus den Referenzen von perspectas.ch, jede über einen Verweis ausgewählt, mit einem Satz für die Startseite. Das Studio warnt, wenn dieser Satz nicht wörtlich im Zitat steht, und die Website greift dann auf den ersten Satz des Zitats zurück:
+
+<CodeBlock
+  code={`export async function getStories(
+    picks: WlsContent["testimonials"]["stories"]
+  ): Promise<Story[]> {
+    const all = await getTestimonials()
+    return picks.flatMap(({ id, excerpt }) => {
+      const testimonial = all.find((entry) => entry._id === id)
+      if (!testimonial) return []
+      return [
+        {
+          ...testimonial,
+          excerpt: testimonial.quote.includes(excerpt)
+            ? excerpt
+            : firstSentence(testimonial.quote),
+        },
+      ]
+    })
+  }`}
+  fileName="lib/worklifesparring/data.ts"
+  lang="ts"
+  highlight="4,11-13"
+/>
+
+So verschwindet eine Referenz, die auf perspectas.ch ausgeblendet ist, auch von worklifesparring.ch. Und weil die zwischengespeicherten Seiten mit den Dokumenttypen getaggt sind, die sie lesen, aktualisiert ein neu veröffentlichtes Porträt die Seiten, die es zeigen, auf beiden Websites.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/worklifesparring/offers-dark.webp",
+      frame: "browser",
+      url: "www.worklifesparring.ch/angebote",
+      alt: "Die Angebotsseite im dunklen Farbschema: der Titel So viel Sparring, wie du brauchst. mit einem gelben Schlusspunkt, ein kurzer Einstieg und der obere Teil der drei Angebotskacheln auf einer dunklen Fläche, mit gelben Segmentbalken und unscharfen Preisen",
+      caption: "Die Angebote im dunklen Farbschema.",
+    },
+    {
+      src: "/projects/worklifesparring/home-mobile.webp",
+      frame: "iphone",
+      alt: "Die Startseite auf einem Handy: das Badge mit Karriere- & Laufbahngestaltung neben zwei unscharfen Gesichtern, die drei Sätze auf fünf Zeilen mit ihren gelben Punkten, der Absatz und der obere Teil des Fotos",
+      caption: "Die Startseite auf dem Handy.",
+    },
+    {
+      src: "/projects/worklifesparring/check-in-mobile.webp",
+      frame: "iphone",
+      alt: "Das Check-in-Sheet, vom unteren Rand eines Handys hochgefahren: Mit wem möchtest du sprechen?, zwei Partnerkacheln mit unscharfen Gesichtern und Namen und je einem Button Termin wählen, und die vier Fragen, die der Check-in klärt",
+      caption: "Der Check-in auf dem Handy.",
+    },
+  ]}
+  columns={3}
+/>

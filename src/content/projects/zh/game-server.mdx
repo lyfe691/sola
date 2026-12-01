@@ -1,0 +1,353 @@
+export const source = "2657f3c7fd5d";
+
+# 十七款小游戏，和它们共用的服务器
+
+在 nadlo，也就是我正在实习的巴登网站开发公司，我为一位客户的手机应用开发了其中的游戏，以及它们背后的服务器：十七款小游戏，从国际象棋、四子棋到扫雷、2048，以及一款 3D 过马路游戏。应用每次打开其中一款，每款都有自己的地址，并沿用应用自己的配色。排行榜和在线房间运行在开源游戏服务器 Nakama 上，搭配我写的两个 Lua 模块，背后是 CockroachDB；其中十六款游戏不需要它也能玩。游戏和 Nakama 一起打包成一个 Docker 镜像发布。我在 2026 年 5 月和 6 月完成了这个项目。
+
+这些游戏是为平板电脑做的，竖着横着都行，也能适应任何屏幕，所以这里的配图都以手机尺寸展示。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/chess.webp",
+      frame: "iphone",
+      alt: "中等难度下与电脑对弈国际象棋，后翼弃兵开局走了几步：白方的 e 兵被选中，e3 和 e4 上的圆点标出它能走的位置，电脑一方的面板显示它多一个兵",
+      caption: "与电脑对弈国际象棋。",
+    },
+    {
+      src: "/projects/game-server/crossy.webp",
+      video: "/projects/game-server/crossy.mp4",
+      frame: "iphone",
+      alt: "3D 过马路游戏：一只白色的鸡从起点向前跳，穿过树丛，跨过两个方向都有车驶来的马路，分数从 0 涨到 16",
+      caption: "过马路游戏。",
+    },
+    {
+      src: "/projects/game-server/2048.webp",
+      frame: "iphone",
+      alt: "2048，盘面上有一个 64、一个 32 和一个 16，66 步后得到 520 分",
+      caption: "2048。",
+    },
+  ]}
+  columns={3}
+/>
+
+## 每款游戏一个地址
+
+应用用一个 iframe 显示游戏，iframe 指向游戏的地址，比如 `/chess` 或 `/2048`。这十七款游戏分为五类：
+
+| 类型           | 游戏                                                           | 联网功能           |
+| -------------- | -------------------------------------------------------------- | ------------------ |
+| 棋类和纸牌游戏 | 国际象棋、四子棋、黑白棋、海战棋和一款四人纸牌游戏             | 房间，或与电脑对战 |
+| 绘画           | 你画我猜，两人玩                                               | 只有房间           |
+| 益智           | 数独、扫雷、2048、一款单词游戏、一款数字连线谜题和一款记忆游戏 | 一个排行榜         |
+| 街机           | 贪吃蛇、下落方块、过马路游戏和一款飞行游戏                     | 一个排行榜         |
+| 骰子           | 一款最多四人玩的骰子游戏                                       | 一个排行榜         |
+
+同一个地址还告诉游戏该长什么样，所以应用启动一款游戏不需要别的东西：
+
+| 地址里的参数 | 设定的内容                       | 示例                   |
+| ------------ | -------------------------------- | ---------------------- |
+| `lang`       | 四种语言之一                     | `?lang=en`             |
+| `accent`     | 一个品牌色                       | `?accent=0f766e`       |
+| `theme`      | 一整套浅色和深色配色，经过编码   | 由下文介绍的目录页写入 |
+| `scheme`     | 浅色、深色，或两者都有、跟随设备 | `?scheme=dark`         |
+| `room`       | 进入时要加入的房间               | `?room=K7M2Q`          |
+
+它们一开始并不是一个应用。最初，每款游戏都是一个把所有内容内联进去的 HTML 文件，客户的应用把它当作一段粘贴进来的标记嵌入。到了第一批在线房间，这个做法就行不通了：国际象棋里的房间列表也会显示在四子棋里开的房间，点其中一个，就得把房间码带到另一款游戏里。粘贴进来的文件没有自己的源（origin），所以没法把房间码传过去。于是我把这些游戏搬进了一个 Web 应用，每款游戏一个路由，先是多人游戏，然后是其余的。现在点击另一款游戏的房间，会在同一个 iframe 里切换路由，那款游戏打开时就会加入房间。每款游戏仍然是单独下载的，打开它的地址时才获取，所以国际象棋永远不用等 3D 引擎。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/minesweeper.webp",
+      frame: "iphone",
+      alt: "开局十二秒的扫雷：盘面中间翻开了一片空地，五面旗插在数字已经证明是地雷的格子上，底部的提示写着 Tap to reveal · long-press to flag",
+      caption: "扫雷。",
+    },
+    {
+      src: "/projects/game-server/pairs.webp",
+      frame: "iphone",
+      alt: "记忆游戏：八对里已经找到五对，分别是山、太阳、星星、鱼和月亮，还有六张牌背面朝上，用了 8 步、13 秒",
+      caption: "记忆游戏。",
+    },
+    {
+      src: "/projects/game-server/tetris.webp",
+      frame: "iphone",
+      alt: "正在进行的下落方块：深色井底堆着一摞彩色方块，右边排着接下来的四块，分数是 288",
+      caption: "下落方块。",
+    },
+  ]}
+  columns={3}
+/>
+
+## 用应用的配色
+
+应用可以用两种粒度传入自己的品牌：一个强调色，或者一整套由 shadcn 颜色令牌组成的配色，浅色一套、深色一套。它可以在游戏打开时放在地址里传入，也可以作为消息发给已经打开的游戏，游戏会原地切换，不需要重新加载。
+
+<IPhone
+  src="/projects/game-server/theme.webp"
+  video="/projects/game-server/theme.mp4"
+  alt="进行中的 2048：方块滑动的同时，页面、盘面上的空格和重新开始按钮从默认的黑白变成青绿色，再变成紫罗兰色，然后是琥珀色，接着琥珀色配色切换到它的深色那一套"
+  caption="在游戏中途发来的配色。"
+/>
+
+每款游戏的页面、卡片、按钮和边框都取自同一组令牌，所以一套配色就能覆盖全部十七款。标记选中格子或上一步的淡色，是用配色的主色调出来的，所以也会跟着变。让每款游戏成为它自己的那些东西保持不变：2048 的方块、四子棋的棋子、3D 游戏的场景。在 canvas 或 WebGL 里绘制的游戏，会在配色或浅色与深色模式变化时重新读取颜色。明暗方案设为浅色或深色时，会锁定模式，并隐藏游戏自带的模式切换开关。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/palette-dice.webp",
+      frame: "iphone",
+      alt: "青绿色配色下的骰子游戏：第一次掷出后的五颗骰子，一个青绿色的 Roll again 按钮，还剩 2 次，以及两名玩家的计分卡，Player 1 那一列染成了青绿色",
+      caption: "骰子游戏。",
+    },
+    {
+      src: "/projects/game-server/palette-connect4.webp",
+      frame: "iphone",
+      alt: "同样的青绿色配色下与电脑对战四子棋：页面和空着的棋孔染成了青绿色，红色和黄色的棋子不变",
+      caption: "四子棋。",
+    },
+    {
+      src: "/projects/game-server/palette-sudoku.webp",
+      frame: "iphone",
+      alt: "同样的青绿色配色下的数独：选中的格子及其所在的行、列和宫都染了色，数字键是浅青绿色，重新开始按钮是青绿色",
+      caption: "数独。",
+    },
+  ]}
+  columns={3}
+/>
+
+这些链接不必手写。服务器上有一个玩家永远看不到的目录页：选好语言、明暗方案和强调色，或者粘贴一个 shadcn 主题，就能在控件旁的预览里看它用在一款游戏上的效果，然后复制每款游戏的链接，链接里带着完整的配色。还有一个向导，可以把一两个品牌色变成给 ChatGPT 的提示词，ChatGPT 的回答可以直接粘贴回来。
+
+## 不靠 Nakama 也能玩
+
+游戏一旦加载完成，就完全在设备上运行，十七款里有十六款不需要别的东西就能玩。没有房间的十一款把分数保存在设备上，棋类和纸牌游戏都有电脑对手，只有你画我猜需要另一个人在线。
+
+一局结束后，分数会发送到这款游戏的排行榜。连不上 Nakama 时，分数会在设备上等着，下次任何一款游戏连上 Nakama 时，等待中的分数也会一起发出去。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/offline-gameover.webp",
+      frame: "iphone",
+      alt: "方块堆到顶之后的下落方块：一张卡片写着 A new best. 和 You raised your high score.，得分和最高分都是 286，还有 Play again 和 Leaderboard 按钮",
+      caption: "分数在等待。",
+    },
+    {
+      src: "/projects/game-server/offline-leaderboard.webp",
+      frame: "iphone",
+      alt: "排行榜对话框写着 Couldn't reach the leaderboard.，带一个 Try again 按钮，底部是玩家 Player_4F2A，还有改名和切换玩家的按钮",
+      caption: "排行榜如实告知。",
+    },
+  ]}
+  columns={2}
+/>
+
+没有人需要登录。几个人可以共用一台设备，各用各的名字，每个名字在这台设备上都有自己的 ID，Nakama 把它当作设备登录来接受。所以每位玩家都有自己的账号，在排行榜上也有自己的位置。改名会把你在这款游戏排行榜上的记录移到新名字下；如果 Nakama 说这个名字已被占用，就会恢复旧名字。
+
+同一个镜像也可以在关掉 Nakama 部分功能的情况下运行，供不需要排行榜或不需要房间的部署使用。容器启动时会读取两个开关，第三个开关则一次把两者都关掉：
+
+| 关掉的部分 | 有什么变化                                         |
+| ---------- | -------------------------------------------------- |
+| 排行榜     | 单人游戏里的最高分按钮和排行榜消失                 |
+| 多人       | 棋类和纸牌游戏只能与电脑对战，你画我猜被标为不可用 |
+| 两者都关   | 玩家名字和玩家名单也会消失                         |
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/offline-lobby.webp",
+      frame: "iphone",
+      alt: "关掉房间后的国际象棋：游戏卡片写着 Play against the computer.，只有一个 Vs computer 按钮，没有房间列表，也没有创建房间的入口",
+      caption: "国际象棋，只能对战电脑。",
+    },
+    {
+      src: "/projects/game-server/offline-drawguess.webp",
+      frame: "iphone",
+      alt: "关掉房间后的你画我猜：一个被划掉的信号图标，以及提示 Not available in this deployment 和 This game needs online features, which are turned off here.",
+      caption: "你画我猜，不可用。",
+    },
+  ]}
+  columns={2}
+/>
+
+## 与电脑对战
+
+国际象棋、四子棋和黑白棋各有自己的搜索，运行在 Web Worker 里，所以电脑思考时棋盘照样响应点按。搜索每次加深一步，直到达到设定的深度或用完时间，而难度决定这两者：
+
+| 游戏     | 简单                | 中等                | 困难                |
+| -------- | ------------------- | ------------------- | ------------------- |
+| 国际象棋 | 搜索 2 步，250 毫秒 | 搜索 4 步，700 毫秒 | 在 2.2 秒内尽可能深 |
+| 四子棋   | 搜索 2 步，150 毫秒 | 搜索 6 步，500 毫秒 | 搜索 10 步，1.2 秒  |
+| 黑白棋   | 搜索 2 步，200 毫秒 | 搜索 5 步，600 毫秒 | 搜索 8 步，1.5 秒   |
+
+这里的一步指一方走一次。较低的难度还会留一点运气的余地：简单难度的国际象棋会在与最佳着法相差 80 个百分兵（不到一个兵）以内的着法里挑一个，四子棋和黑白棋在简单和中等难度下会给每一步的评分加上一点随机扰动。四子棋优先看中间几列，黑白棋优先看角落，这样搜索就能剪掉更多分支。
+
+<IPhone
+  src="/projects/game-server/connect4.webp"
+  video="/projects/game-server/connect4.mp4"
+  alt="中等难度下与电脑对战四子棋：红色棋子一列一列地投下，电脑片刻之后就用一枚黄色棋子回应每一步，最下面几行逐渐填满"
+  caption="中等难度的四子棋。"
+/>
+
+海战棋的电脑不做搜索。简单难度下它随机开炮，中等难度下命中之后会沿着船身的方向继续打，困难难度下它还会按棋盘格的模式搜寻，并跳过已击沉船只周围的水域，因为规则不允许那里有别的船。在纸牌游戏里，电脑玩家会坐满空位。
+
+## 实现方式
+
+这些游戏是一个 Vite 应用，用 React 19 和严格模式的 TypeScript 编写，共用的部分用基于 Base UI 的 shadcn 和 Tailwind。每款游戏都在自己的文件夹里，附带一份小小的清单：它的 logo、它的颜色和一个加载它的函数。添加一款游戏，就是加上这个文件夹、在注册表里加一行，再加上它在四种语言里的名称和标语；如果它有排行榜或房间，服务器上还要加一行。共享工具包里放着单人游戏的共同部分：游戏循环、浮层、设置、排行榜和玩家名单。在此之上，每款游戏用最适合自己的方式绘制：棋盘和纸牌用 DOM，贪吃蛇、下落方块、飞行游戏和画板用 2D canvas，过马路游戏用 three.js。所有音效都在浏览器里合成，所以游戏不附带任何音频文件。143 个 Vitest 测试覆盖了游戏引擎、配色处理和联网开关。
+
+### 跨所有游戏的房间
+
+Nakama 把对局保存在内存里并转发它的消息，所以没有哪款游戏有自己的服务器代码。它需要我做的，是一份每款游戏都能读取的开放房间列表。`mp_lobby.lua` 把这份列表存成 Nakama 存储里的若干行，只有服务器能读写，游戏则通过五个会检查每个字段的调用来访问它：登记房间、按房间码查找房间、更新已占的座位数、移除房间，以及列出所有房间。
+
+房间码由五个字符组成，取自一个去掉了 0、O、1、I 和 B 的字符集，因为这几个字符容易看错。列表会略去超过三十分钟的房间、它不认识的游戏的房间，以及已满的房间。它也从不直接交出对局本身：加入要经过查找，而查找会在那一刻再次检查房间开了多久。以下摘自列出房间的调用，有删节：
+
+<CodeBlock
+  code={`for _, entry in ipairs(results) do
+    local raw = entry.value
+    local val = (type(raw) == "table") and raw or {}
+    local seats = sanitize_seats(val.seats)
+    local filled = sanitize_filled(val.filled, seats)
+    if type(val.match_id) == "string"
+      and type(val.ts) == "number"
+      and (now - val.ts) <= MP_ROOMS_TTL_MS
+      and val.game and ALLOWED_GAMES[val.game]
+      and filled < seats then
+      out[#out + 1] = {
+        game = val.game,
+        code = entry.key,
+        tc = val.tc or "",
+        host = val.host or "",
+        ts = val.ts,
+        seats = seats,
+        filled = filled,
+      }
+    end
+  end`}
+  fileName="nakama/modules/mp_lobby.lua"
+  lang="lua"
+  highlight="8-10"
+/>
+
+每个大厅在显示期间每四秒请求一次列表，可以只显示本游戏的房间，也可以显示所有游戏的房间。
+
+### 谁来裁定一步棋
+
+因为 Nakama 只负责转发，游戏之间要自己商定谁说了算，而这取决于每位玩家被允许看到什么：
+
+| 游戏                     | 由谁裁定                   | 原因                                                                     |
+| ------------------------ | -------------------------- | ------------------------------------------------------------------------ |
+| 国际象棋、四子棋、黑白棋 | 双方的游戏，各自检查每一步 | 双方都能看到整个棋盘，所以各自运行自己的引擎                             |
+| 海战棋                   | 被攻击的一方               | 舰队从不发送出去，所以只有防守方的游戏知道一炮是否命中                   |
+| 你画我猜                 | 正在画的人                 | 只有画画一方的游戏知道答案词，所以由它检查猜测、给出提示、计分并结束回合 |
+| 四人纸牌游戏             | 开房间的玩家               | 由该玩家的游戏发牌并执行规则，再给每位玩家发送一个只包含该玩家手牌的视图 |
+
+谁先走不靠消息决定：两边的游戏都比较两位玩家的 ID，较小的一方先走，这样双方不用互相询问就能达成一致。掉线后回来的玩家会向另一方索取到目前为止的对局并重建它，计时的游戏还会一并恢复时钟。
+
+### 等待 Nakama 的分数
+
+分数写不进去时，会进入本地存储里的一个队列，队列保留最近的五十条。每一条都带着它所属的排行榜，以及这个排行榜的计分方向，所以任何一款游戏都能发送其他任何一款游戏的分数。清空队列时，每个排行榜只发送等待中的最佳分数：八个排行榜越高越好，三个越低越好，即记忆游戏的最少步数，以及扫雷和数独的最快用时；在记忆游戏里，步数相同时由用时决定高低。
+
+<CodeBlock
+  code={`export function drainQueue(): Entry[] {
+    const q = readQueue();
+    if (q.length === 0) return [];
+    writeQueue([]);
+    const optimal = new Map<string, Entry>();
+    for (const e of q) {
+      const prev = optimal.get(e.leaderboardId);
+      if (!prev || isBetter(e, prev)) optimal.set(e.leaderboardId, e);
+    }
+    return Array.from(optimal.values());
+  }
+  function isBetter(a: Entry, b: Entry): boolean {
+    if (a.sort === 'asc') {
+      if (a.score !== b.score) return a.score < b.score;
+      return a.subscore < b.subscore;
+    }
+    if (a.score !== b.score) return a.score > b.score;
+    return a.subscore > b.subscore;
+  }`}
+  fileName="app/src/nakama/queue.ts"
+  lang="ts"
+  highlight="8,13-15"
+/>
+
+### 配色在生效前先经过检查
+
+无论是从地址还是从消息传来的东西，在绘制任何内容之前都要经过同一个函数。配色以一个注入的样式表生效，浅色一条规则、深色一条规则，所以 `sanitizeTokens` 只保留品牌可以设置的 25 个令牌，并丢弃任何可能突破其声明的值：分号、花括号、引号、反斜杠、注释开头符、尖括号，或任何超过 64 个字符的值。每种表面色都和它的文字颜色成对出现，只设了一半的颜色对会被整个丢弃，所以品牌背景色上永远不会出现默认的文字颜色。单独传入的强调色还会设置焦点环，并根据它的明度为按钮选择白色或近黑色的文字。
+
+<CodeBlock
+  code={`export function composeTheme(intent: ThemeIntent): ComposedTheme {
+    const rawLight = sanitizeTokens(intent.light ?? {})
+    const rawDark = sanitizeTokens(intent.dark ?? {})
+    const hasPalette = Object.keys(rawLight).length > 0 || Object.keys(rawDark).length > 0
+    const palLight = lockUnpairedSurfaces(rawLight)
+    const palDark = lockUnpairedSurfaces(rawDark)
+    const accent = normalizeAccent(intent.accent)
+    let light: TokenMap = { ...palLight }
+    let dark: TokenMap = { ...palDark }
+    if (accent) {
+      const fg = accentForeground(accent)
+      const derived: TokenMap = {
+        "--primary": accent, "--ring": accent,
+        "--sidebar-primary": accent, "--sidebar-ring": accent,
+        "--primary-foreground": fg, "--sidebar-primary-foreground": fg,
+      }
+      light = { ...derived, ...light }
+      dark = { ...derived, ...dark }
+    }
+    const mode = hasPalette ? "full" : accent ? "accent" : null
+    return { mode, light, dark }
+  }`}
+  fileName="app/src/theme-tokens.ts"
+  lang="ts"
+  highlight="2-3,5-6,17-18"
+/>
+
+### 一个镜像
+
+一个形如 `vYYYY.MM.NNN` 的标签会触发一个 GitHub Actions 工作流，构建镜像并推送到 GitHub 的容器镜像仓库，主机拉取镜像即完成更新。镜像里装着放在 nginx 后面的已构建游戏，以及带着 Lua 模块的 Nakama，两者都由 supervisord 保持运行。CockroachDB 在旁边自己的容器里运行，它的卷在每次更新后都保留着排行榜和房间。Nakama 的二进制文件是从 Heroic Labs 的官方镜像里复制出来、放到 Debian 基础镜像上的，因为它在 Alpine 的 musl 上跑不起来。有删节：
+
+<CodeBlock
+  code={`FROM node:24-alpine AS build
+  WORKDIR /build
+  COPY app/package.json app/package-lock.json ./app/
+  RUN npm --prefix app ci --no-audit --no-fund
+  COPY app ./app
+  # Sentinel base — the container rewrites /__BASE__/ to BASE_PATH at start.
+  RUN VITE_BASE=/__BASE__/ npm --prefix app run build
+  # Debian (glibc) base — the Nakama binary is glibc-linked and won't run on musl.
+  FROM nginx:1.27 AS runtime
+  COPY --from=heroiclabs/nakama:3.22.0 /nakama/nakama /usr/local/bin/nakama
+  COPY nakama/modules /nakama/data/modules
+  COPY --from=build /build/app/dist /opt/spa`}
+  fileName="production.Dockerfile"
+  lang="dockerfile"
+  highlight="7,10-11"
+/>
+
+构建时无法知道游戏将在哪个路径下提供，所以先针对一个占位路径构建，再由容器在启动时改写为真实路径。每次启动都会从一份未经改动的副本重新生成对外提供的文件，所以重启永远不会把它们改写两次。同一次启动还会把浏览器端的设置，也就是 Nakama 的地址和那两个开关，写进一个小小的 `config.js`，然后等待数据库、运行 Nakama 的迁移，再交给 supervisord。因此，同一个镜像无需重新构建，就能在任何路径、以任何开关组合提供服务，它的健康检查会同时询问 Nakama 和 nginx 是否在运行。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/dark-battleship.webp",
+      frame: "iphone",
+      alt: "深色主题下与电脑对战海战棋：上方是敌方水域，命中处标成橙色，未命中处是圆圈，下方是玩家自己的舰队，上面有电脑的命中",
+      caption: "深色主题下的海战棋。",
+    },
+    {
+      src: "/projects/game-server/dark-bumble.webp",
+      frame: "iphone",
+      alt: "深色主题下飞行游戏的开始画面：像素风花园上方的一张深色卡片，上面有圆框里的一只蜜蜂、最高分、玩家名字、所选的蜜蜂和一个绿色的 Play 按钮",
+      caption: "飞行游戏。",
+    },
+    {
+      src: "/projects/game-server/dark-trail.webp",
+      frame: "iphone",
+      alt: "深色主题下数字连线谜题的开始画面：一条穿过数字 1、2 和 3 的路径，一行文字 Connect the numbers. Fill every cell.，以及 Puzzle 1 和一个 Play 按钮",
+      caption: "数字连线谜题。",
+    },
+  ]}
+  columns={3}
+/>

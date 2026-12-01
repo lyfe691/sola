@@ -1,0 +1,221 @@
+export const source = "242b969371f0";
+
+# Un sitio de sparring de carrera que funciona en la app de perspectas.ch
+
+[worklifesparring.ch](https://www.worklifesparring.ch) es el sitio web del sparring de carrera que perspectas gmbh, la firma detrás de [perspectas.ch](/projects/perspectas), ofrece a especialistas y directivos con experiencia. Lo diseñé y construí como proyecto freelance. Salió en línea a finales de septiembre de 2026, en lugar de un sitio anterior en el mismo dominio, y seguí trabajando en él con el cliente hasta noviembre.
+
+No es una segunda app. El plan de hosting de la firma incluye un solo sitio de Node.js, y perspectas.ch ya funcionaba en él, así que construí worklifesparring.ch dentro de la misma aplicación de Next.js. Cada solicitud recibe el sitio que pide su dominio, y los dos comparten un build, un despliegue y un proyecto de Sanity.
+
+<BrowserWindow
+  url="www.worklifesparring.ch"
+  src="/projects/worklifesparring/home-desktop.webp"
+  video="/projects/worklifesparring/home-desktop.mp4"
+  alt="La página de inicio de worklifesparring.ch apareciendo: la barra baja, una píldora que dice Karriere- & Laufbahngestaltung für Fach- und Führungskräfte aparece junto a dos caras desenfocadas, las frases Potenziale erkennen. Entscheidungen treffen. Perspektiven gestalten. entran palabra por palabra y cada punto final aterriza como un punto amarillo, un párrafo aparece con un fundido, y la página se desplaza hasta una fotografía ancha de un hombre visto de espaldas frente a escarpadas torres de roca, con una frase suya en una tarjeta y su nombre desenfocado"
+  caption="Tres frases, cada una cerrada por el punto del logotipo."
+/>
+
+## La página de inicio sigue el briefing
+
+La página de inicio se construye con las secciones del briefing del cliente, en el orden que el cliente fijó: la promesa, por qué sparring, las tres preguntas que sigue el método, un check-in gratuito con los socios, las ofertas, en qué se diferencia el sparring del coaching, antiguos clientes con sus propias palabras y la pregunta con la que termina cada página. Tutea al lector con «du», mientras que perspectas.ch le habla de usted, con «Sie».
+
+El diseño conserva el punto amarillo de perspectas.ch y su tipografía de texto, Roboto, y cambia el resto. Los títulos van en Poppins, la tipografía del logotipo de worklifesparring, que solo carga este sitio. La página alterna entre un fondo blanco roto y el beige sobre el que están fotografiados los retratos de los socios, y las secciones se separan por ese cambio de fondo y por el espacio, nunca con líneas. El punto cierra las tres frases de la cabecera, y en todas las demás páginas es el punto final del título.
+
+Lo que el sparring une son cuatro tarjetas, en dos filas de dos, que se encuentran en un solo lugar, y ahí se sitúa el punto. En un teléfono se apilan y ese punto de encuentro desaparece.
+
+<ProjectImage
+  src="/projects/worklifesparring/why-desktop.webp"
+  alt="Berufliche Entwicklung beginnt mit Klarheit. sobre un párrafo breve, y después Worklifesparring verbindet: junto a cuatro tarjetas beige, Coaching, Beratung, Arbeitsmarkt- und Recruitingwissen y Umsetzung, cuyas esquinas interiores se encuentran en un punto amarillo"
+  caption="Cuatro tarjetas, un punto."
+  size="full"
+/>
+
+El método sigue tres preguntas: Wo stehe ich? Wo will ich hin? Wie komme ich dorthin? Cada una es una tarjeta con un disco numerado, el primero amarillo porque ahí empieza todo el mundo, y unas pequeñas flechas salvan los huecos entre ellas. Los métodos con los que trabaja cada paso aparecen al pie como etiquetas. Una al lado de otra, las tres tarjetas comparten sus filas, así que los títulos, los textos y las etiquetas empiezan en la misma línea sea cual sea su longitud. La página de ofertas reutiliza las tarjetas para explicar cómo se desarrolla un sparring, y allí el primer paso amarillo es el check-in gratuito.
+
+<ProjectImage
+  src="/projects/worklifesparring/method-desktop.webp"
+  alt="Sobre la franja beige, Du bestimmst, was als Nächstes kommt. encima de tres tarjetas blancas numeradas del 1 al 3, con el primer disco amarillo, tituladas Wo stehe ich?, Wo will ich hin? y Wie komme ich dorthin?, cada una con sus métodos como etiquetas al pie y flechas en los huecos entre las tarjetas"
+  caption="Tres preguntas como tres pasos."
+  size="full"
+/>
+
+Más abajo, una franja se mantiene oscura en los dos esquemas, con «Coaching ist gut. Sparring geht weiter.» junto a una fotografía propia de los socios, unas manos con magnesio antes de un entrenamiento, en lugar de una foto de stock. Como perspectas.ch, el sitio sigue el ajuste claro u oscuro del visitante; aquí el interruptor está al final del pie de página.
+
+## Un check-in gratuito
+
+Todo sparring empieza con un check-in gratuito de 20 minutos, en línea. En la página de inicio es una tarjeta junto a los retratos de los dos socios: los veinte minutos en grande, las cuatro preguntas que aclara la llamada como filas numeradas y el botón para reservarlo.
+
+Cada botón de check-in del sitio, en la barra, en esa tarjeta o en una oferta, abre el mismo panel, desde la derecha en un ordenador y desde abajo en un teléfono. Primero pregunta con quién es la llamada y muestra a los dos socios uno al lado del otro, indicando para quién es cada uno. Al elegir uno, el panel avanza hasta el calendario de reservas de ese socio, integrado bajo una cabecera que nombra el check-in, con una forma de volver y un enlace a la página propia del calendario. Un botón que ya nombra a un socio, como el de cada perfil en la página de presentación, abre directamente ese calendario. Cuando el calendario informa de una reserva, la cabecera la confirma.
+
+<ProjectImage
+  src="/projects/worklifesparring/check-in.webp"
+  video="/projects/worklifesparring/check-in.mp4"
+  alt="La sección de check-in de la página de inicio: dos retratos desenfocados junto a una tarjeta beige que dice 20 Min., Check-in, online und kostenlos, con cuatro preguntas numeradas y el botón 20 Minuten Check-in buchen; el botón hace entrar desde la derecha un panel titulado Mit wem möchtest du sprechen?, con una tarjeta para cada socio, con caras y nombres desenfocados, y la sombra de cada tarjeta se intensifica cuando el puntero se posa en ella, antes de que el panel se cierre"
+  caption="El panel del check-in, en su primer paso."
+  size="full"
+/>
+
+## Tres ofertas, una al lado de otra
+
+Las ofertas están sobre una misma bandeja beige como tres tarjetas, desde una sola sesión hasta seis en doce semanas. Una barra de segmentos encabeza cada tarjeta, con su número de sparrings sobre el máximo que tiene cualquier oferta, para que la diferencia se vea antes de leer nada. Debajo vienen el nombre, el precio, para qué es la oferta, el botón de check-in, los datos que la distinguen, lo que incluye cada oferta y a quién le conviene. Una al lado de otra, las tarjetas comparten sus filas, así que cada una de esas partes empieza en la misma línea en las tres y se leen como una comparación.
+
+<ProjectImage
+  src="/projects/worklifesparring/offers-desktop.webp"
+  alt="Tres tarjetas blancas sobre una bandeja beige, Individual, Package 1 Standort & Perspektive y Package 2 Perspektive & Umsetzung, encabezadas por barras con uno, tres y seis de seis segmentos en amarillo; cada una muestra su precio en CHF, aquí desenfocado, un lema, un botón Check-in buchen, el número de sparrings, la duración y los temas clave, los mismos tres elementos incluidos y a quién le conviene"
+  caption="Tres ofertas, leídas en horizontal."
+  size="full"
+/>
+
+El resto de la página de ofertas explica cómo se desarrolla un sparring y después presenta la caja de métodos: diez temas clave como mosaicos numerados, para que, cuando una oferta dice «4 Fokusthemen», haya algo con lo que contarlos. La letra pequeña sigue como preguntas y respuestas. El cliente puede desactivar los precios en el Studio, y entonces desaparecen de todas partes, incluidos los datos estructurados que leen los buscadores.
+
+## Historias con sus propias palabras
+
+En la página de inicio, una historia aparece en grande sobre un panel beige y otras cuatro se sitúan a su lado, cada una reducida a una sola frase y a quién la dijo, todas a la vez y no rotando con un temporizador. La página de historias las tiene enteras, una tarjeta para cada una. La frase que cita la página de inicio no se repite encima de la historia. Se marca donde está en el texto, un tono más oscura, y se subraya en amarillo como a mano cuando entra en pantalla con el desplazamiento. En una pantalla ancha, las personas aparecen en una lista junto a sus historias, y una tarjeta se desliza hasta la persona cuya historia estás leyendo: la última cuya parte superior ha pasado una línea situada al 30 por ciento de la altura de la pantalla.
+
+<ProjectImage
+  src="/projects/worklifesparring/stories.webp"
+  video="/projects/worklifesparring/stories.mp4"
+  alt="La página Stimmen aus dem Sparring.: una lista de seis personas a la izquierda y sus historias en tarjetas blancas a la derecha; al desplazarse la página, una tarjeta blanca de la lista se desliza de la primera persona a la segunda y luego a la tercera, y una frase de cada historia se subraya en amarillo al entrar en pantalla; los nombres y las fotos están desenfocados, también dentro de las historias"
+  caption="La lista sigue la historia que estás leyendo."
+  size="full"
+/>
+
+## Una app, dos dominios
+
+Los dos dominios apuntan a la misma app. perspectas.ch enlaza al nuevo sitio desde su barra, y su antigua página para clientes particulares ahora lleva allí.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/worklifesparring/perspectas-ch.webp",
+      frame: "browser",
+      url: "www.perspectas.ch",
+      alt: "La página de inicio de perspectas.ch: el titular perspectas gmbh – Partner für Personalfragen con un punto final amarillo, la línea Beratung. Recruiting. Projekte. y dos botones, bajo una barra cuyo último enlace es Worklifesparring con una flecha; las caras y los nombres de los socios están desenfocados",
+      caption: "perspectas.ch, con el nuevo sitio en su barra.",
+    },
+    {
+      src: "/projects/worklifesparring/worklifesparring-ch.webp",
+      frame: "browser",
+      url: "www.worklifesparring.ch",
+      alt: "La página de inicio de worklifesparring.ch: las tres frases centradas en Poppins, cada una terminada en un punto amarillo, un párrafo debajo y la parte superior de la fotografía",
+      caption: "worklifesparring.ch, desde el mismo build.",
+    },
+  ]}
+  columns={2}
+/>
+
+Antes de cada solicitud de página, Next.js ejecuta el `proxy.ts` de la app, el nombre que Next.js 16 da al middleware, y este lee la cabecera Host. Una solicitud a worklifesparring.ch se reescribe hacia la carpeta que contiene las páginas de ese sitio, así que `/angebote` lo sirve `app/worklifesparring/angebote/page.tsx` mientras la barra de direcciones conserva `/angebote`. La ruta interna responde con una redirección permanente a la pública en cualquiera de los dos dominios, así que ninguna página tiene dos direcciones. Cualquier otro host es perspectas.ch y pasa sin cambios.
+
+<CodeBlock
+  code={`export function proxy(request: NextRequest) {
+    const host = request.headers.get("host")
+    const { pathname, search } = request.nextUrl
+    const internal =
+      pathname === WLS_PREFIX || pathname.startsWith(\`\${WLS_PREFIX}/\`)
+    // the public form of an internal path: /worklifesparring/angebote → /angebote
+    const publicPathname = pathname.slice(WLS_PREFIX.length) || "/"
+    if (isWlsHost(host)) {
+      if (internal) {
+        const canonical = new URL(wlsUrl)
+        const scheme =
+          request.headers.get("x-forwarded-proto")?.split(",")[0].trim() ??
+          request.nextUrl.protocol.replace(":", "")
+        const origin =
+          host?.toLowerCase() === canonical.host
+            ? canonical.origin
+            : \`\${scheme}://\${host}\`
+        const target = new URL(publicPathname, origin)
+        target.search = search
+        return NextResponse.redirect(target, 308)
+      }
+      const url = request.nextUrl.clone()
+      url.pathname = pathname === "/" ? WLS_PREFIX : \`\${WLS_PREFIX}\${pathname}\`
+      return NextResponse.rewrite(url)
+    }
+    if (internal) {
+      // on the dev server, localhost:3000 hands over to worklifesparring.localhost:3000
+      const local = host?.startsWith("localhost")
+      const origin = local
+        ? \`\${request.nextUrl.protocol}//worklifesparring.\${host}\`
+        : wlsUrl
+      const target = new URL(publicPathname, origin)
+      target.search = search
+      return NextResponse.redirect(target, 308)
+    }
+    return NextResponse.next()
+  }`}
+  fileName="proxy.ts"
+  lang="ts"
+  highlight="8,20,22-24,34"
+/>
+
+La redirección no se fía de la URL de la solicitud, que detrás del proxy inverso del hosting puede no nombrar ni el dominio ni el protocolo: en el dominio en producción usa la dirección canónica, y en cualquier otro sitio, las cabeceras Host y X-Forwarded-Proto. El proxy solo ve páginas: los archivos del build, las rutas de API y todo lo que tiene extensión de archivo son iguales en los dos dominios, salvo `robots.txt` y `sitemap.xml`, que cada dominio responde por su cuenta. En mi máquina, la separación funciona igual en `worklifesparring.localhost`, porque los navegadores envían cualquier dirección `*.localhost` al propio ordenador.
+
+| Solicitud                                           | Respuesta                                                        |
+| --------------------------------------------------- | ---------------------------------------------------------------- |
+| `www.worklifesparring.ch/angebote`                  | La página de ofertas, desde `app/worklifesparring/angebote/`     |
+| `worklifesparring.ch/angebote`                      | 308 a `www.worklifesparring.ch/angebote`                         |
+| `www.worklifesparring.ch/worklifesparring/angebote` | 308 a `www.worklifesparring.ch/angebote`                         |
+| `www.perspectas.ch/worklifesparring/angebote`       | 308 a `www.worklifesparring.ch/angebote`                         |
+| `www.perspectas.ch/privatkunden`                    | 308 a `www.worklifesparring.ch`                                  |
+| `www.worklifesparring.ch/projekte`                  | 404, dentro de la barra y el pie de página propios de este sitio |
+| `/robots.txt` y `/sitemap.xml`                      | Los propios de cada dominio, con sus propias páginas             |
+
+El layout raíz es el documento de los dos sitios, con la tipografía de texto, el tema y el desplazamiento suave, y sus metadatos son los de perspectas.ch. El layout de worklifesparring.ch reemplaza cada uno de sus campos: la plantilla del título, la descripción, las etiquetas Open Graph, la regla de robots y unos datos estructurados que describen un servicio profesional con sus ofertas. Sus iconos y su imagen para compartir son archivos de su propia carpeta, que Next.js prefiere a los de la raíz. Su `robots.txt` es un route handler, porque la convención de archivos solo existe en la raíz de la app, donde vive el de perspectas.ch. Y una ruta catch-all envía cualquier dirección desconocida a la página 404 propia del sitio, dentro de su barra y su pie de página; sin ella, Next.js mostraría la de perspectas.ch.
+
+Una parte requirió cuidado. El servidor renderiza una página de worklifesparring en su ruta interna, mientras que el navegador muestra la pública, así que todo lo que lee la ruta, como la barra que marca la página actual, se renderizaría distinto en los dos lados, y React informaría de un desajuste de hidratación. La barra, que comparten los dos sitios, recibe una función que primero convierte la ruta a su forma pública.
+
+## Un solo Studio para los dos
+
+Los dos sitios se editan en el mismo Sanity Studio. Todos los textos de worklifesparring.ch están en un solo documento, «Worklifesparring», con sus secciones en el orden de la página y cerradas hasta que se abren. Una sección aparece bajo cada pestaña donde el cliente podría buscarla: la invitación al check-in de la página de inicio está tanto en «Startseite» como en «Check-in». Cada texto que muestra el sitio es un campo obligatorio, y el código no tiene ningún valor de reserva: sin el documento, un build se detiene en lugar de publicar páginas con huecos.
+
+Lo que los dos sitios tienen en común se introduce una sola vez. Los nombres, retratos, datos de contacto y calendarios de reservas de los socios vienen de las entradas del equipo que perspectas.ch ya usa, y las páginas legales comparten su texto. Las historias son una selección de los testimonios de perspectas.ch, cada uno elegido por referencia y con una frase para la página de inicio. El Studio avisa cuando esa frase no está palabra por palabra en la cita, y el sitio recurre entonces a la primera frase de la cita:
+
+<CodeBlock
+  code={`export async function getStories(
+    picks: WlsContent["testimonials"]["stories"]
+  ): Promise<Story[]> {
+    const all = await getTestimonials()
+    return picks.flatMap(({ id, excerpt }) => {
+      const testimonial = all.find((entry) => entry._id === id)
+      if (!testimonial) return []
+      return [
+        {
+          ...testimonial,
+          excerpt: testimonial.quote.includes(excerpt)
+            ? excerpt
+            : firstSentence(testimonial.quote),
+        },
+      ]
+    })
+  }`}
+  fileName="lib/worklifesparring/data.ts"
+  lang="ts"
+  highlight="4,11-13"
+/>
+
+Así, un testimonio oculto en perspectas.ch desaparece también de worklifesparring.ch. Y como las páginas en caché están etiquetadas con los tipos de documento que leen, publicar un retrato nuevo actualiza en los dos sitios las páginas que lo muestran.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/worklifesparring/offers-dark.webp",
+      frame: "browser",
+      url: "www.worklifesparring.ch/angebote",
+      alt: "La página de ofertas en el esquema oscuro: el título So viel Sparring, wie du brauchst. con un punto final amarillo, una breve entradilla y la parte superior de las tres tarjetas de ofertas sobre una bandeja oscura, con barras de segmentos amarillas y los precios desenfocados",
+      caption: "Las ofertas en el esquema oscuro.",
+    },
+    {
+      src: "/projects/worklifesparring/home-mobile.webp",
+      frame: "iphone",
+      alt: "La página de inicio en un teléfono: la píldora que dice Karriere- & Laufbahngestaltung junto a dos caras desenfocadas, las tres frases repartidas en cinco líneas con sus puntos amarillos, el párrafo y la parte superior de la fotografía",
+      caption: "Inicio, en un teléfono.",
+    },
+    {
+      src: "/projects/worklifesparring/check-in-mobile.webp",
+      frame: "iphone",
+      alt: "El panel del check-in subido desde la parte inferior de un teléfono: Mit wem möchtest du sprechen?, dos tarjetas de socios con caras y nombres desenfocados y un botón Termin wählen en cada una, y las cuatro preguntas que aclara el check-in",
+      caption: "El check-in, en un teléfono.",
+    },
+  ]}
+  columns={3}
+/>

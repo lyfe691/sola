@@ -1,0 +1,221 @@
+export const source = "242b969371f0";
+
+# perspectas.ch의 앱 안에서 돌아가는 커리어 스파링 사이트
+
+[worklifesparring.ch](https://www.worklifesparring.ch)는 [perspectas.ch](/projects/perspectas)를 운영하는 회사 perspectas gmbh가 경험 많은 전문가와 관리자에게 제공하는 커리어 스파링의 웹사이트입니다. 저는 이 사이트를 프리랜서 프로젝트로 디자인하고 만들었습니다. 사이트는 2026년 9월 말, 같은 도메인에 있던 예전 사이트를 대신해 공개되었고, 저는 11월까지 클라이언트와 함께 작업을 이어 갔습니다.
+
+두 번째 앱은 아닙니다. 회사의 호스팅 요금제에는 Node.js 사이트가 하나만 포함되어 있고 perspectas.ch가 이미 그 위에서 돌아가고 있었기 때문에, 저는 worklifesparring.ch를 같은 Next.js 앱 안에 만들었습니다. 요청마다 그 도메인에 해당하는 사이트가 응답하고, 두 사이트는 빌드 하나, 배포 하나, Sanity 프로젝트 하나를 함께 씁니다.
+
+<BrowserWindow
+  url="www.worklifesparring.ch"
+  src="/projects/worklifesparring/home-desktop.webp"
+  video="/projects/worklifesparring/home-desktop.mp4"
+  alt="worklifesparring.ch 홈 화면이 나타나는 모습: 상단 바가 내려오고, 흐리게 처리된 두 얼굴 옆에 “Karriere- & Laufbahngestaltung für Fach- und Führungskräfte”라고 적힌 알약 모양 라벨이 나타나며, 문장 “Potenziale erkennen. Entscheidungen treffen. Perspektiven gestalten.”이 한 단어씩 들어오면서 마침표마다 노란 점으로 내려앉습니다. 이어서 문단 하나가 떠오르고, 페이지는 가파른 바위 봉우리들 앞에 선 남자의 뒷모습을 담은 넓은 사진까지 스크롤되며, 그의 말은 카드에 적혀 있고 이름은 흐리게 처리되어 있습니다"
+  caption="워드마크의 점으로 끝나는 세 문장."
+/>
+
+## 브리프대로 짠 홈 화면
+
+홈 화면은 클라이언트의 브리프에 있는 섹션들로, 클라이언트가 정한 순서대로 구성되어 있습니다. 약속, 왜 스파링인가, 방법론이 따르는 세 가지 질문, 파트너와의 무료 체크인, 서비스, 스파링이 코칭과 어떻게 다른가, 스파링을 거친 고객들이 직접 전하는 이야기, 그리고 모든 페이지가 마지막에 던지는 질문입니다. 이 사이트는 독자를 “du”로 부르고, perspectas.ch는 “Sie”로 부릅니다.
+
+디자인은 perspectas.ch의 노란 점과 본문 서체인 Roboto를 그대로 두고 나머지를 바꿨습니다. 제목은 worklifesparring 워드마크의 서체인 Poppins로 짰는데, 이 서체는 이 사이트에서만 불러옵니다. 페이지는 오프화이트 바탕과, 파트너들의 인물 사진을 찍은 베이지색 바탕을 번갈아 쓰고, 섹션은 선이 아니라 바탕의 변화와 여백만으로 나뉩니다. 점은 히어로의 세 문장을 마무리하고, 다른 모든 페이지에서는 제목의 마침표가 됩니다.
+
+스파링이 한데 묶는 것들은 카드 네 장으로, 2×2로 모여 한 점에서 만나고, 그 위에 노란 점이 놓입니다. 휴대폰에서는 카드가 세로로 쌓이고 만나는 점은 사라집니다.
+
+<ProjectImage
+  src="/projects/worklifesparring/why-desktop.webp"
+  alt="짧은 문단 위의 “Berufliche Entwicklung beginnt mit Klarheit.”, 그리고 “Coaching”, “Beratung”, “Arbeitsmarkt- und Recruitingwissen”, “Umsetzung”이라고 적힌 베이지색 카드 네 장 옆의 “Worklifesparring verbindet:”; 카드들의 안쪽 모서리가 노란 점에서 만납니다"
+  caption="카드 넷, 점 하나."
+  size="full"
+/>
+
+방법론은 세 가지 질문을 따릅니다. “Wo stehe ich?” “Wo will ich hin?” “Wie komme ich dorthin?” 질문마다 번호가 매겨진 원이 있는 카드가 하나씩 있는데, 모두가 거기서 시작하기 때문에 첫 번째 원은 노란색이고, 작은 화살표가 카드 사이의 틈을 잇습니다. 각 단계에서 쓰는 기법은 카드 아래쪽에 태그로 붙어 있습니다. 세 카드를 나란히 놓으면 행을 공유하므로, 제목, 본문, 태그가 길이와 상관없이 같은 줄에서 시작합니다. 서비스 페이지는 스파링의 진행 방식을 설명하는 데 이 카드를 다시 쓰고, 거기서 노란 첫 단계는 무료 체크인입니다.
+
+<ProjectImage
+  src="/projects/worklifesparring/method-desktop.webp"
+  alt="베이지색 띠 위에 “Du bestimmst, was als Nächstes kommt.”, 그 아래에 1부터 3까지 번호가 매겨진 흰 카드 세 장이 있고 첫 번째 원은 노란색입니다. 카드의 제목은 “Wo stehe ich?”, “Wo will ich hin?”, “Wie komme ich dorthin?”이고, 카드마다 아래쪽에 기법이 태그로 붙어 있으며 카드 사이의 틈에는 화살표가 있습니다"
+  caption="세 단계가 된 세 질문."
+  size="full"
+/>
+
+더 아래에는 라이트와 다크 어느 쪽에서도 어둡게 남는 띠가 하나 있습니다. “Coaching ist gut. Sparring geht weiter.”라는 문장이 스톡 사진 대신 파트너들의 사진 중 한 장, 훈련 전 초크를 묻힌 두 손 옆에 놓여 있습니다. perspectas.ch처럼 이 사이트도 방문자의 라이트 또는 다크 설정을 따르며, 여기서는 전환 스위치가 푸터 끝에 있습니다.
+
+## 무료 체크인
+
+모든 스파링은 온라인으로 하는 무료 20분 체크인으로 시작합니다. 홈 화면에서는 두 파트너의 인물 사진 옆에 놓인 카드입니다. 20분이라는 시간이 크게 적혀 있고, 통화에서 정리할 네 가지 질문이 번호 매긴 줄로 나오며, 체크인을 예약하는 버튼이 있습니다.
+
+상단 바에 있든, 그 카드에 있든, 서비스에 있든, 사이트의 모든 체크인 버튼은 같은 시트를 엽니다. 시트는 컴퓨터에서는 오른쪽에서, 휴대폰에서는 아래에서 나옵니다. 시트는 먼저 누구와 통화할지 묻고 두 파트너를 나란히 보여 주며, 각자 어떤 사람을 위한 파트너인지 함께 적혀 있습니다. 한 명을 고르면 시트가 그 파트너의 예약 캘린더로 넘어갑니다. 캘린더는 체크인을 명시한 헤더 아래에 삽입되어 있고, 돌아가는 방법과 캘린더 자체 페이지로 가는 링크가 함께 있습니다. 소개 페이지의 각 프로필에 있는 버튼처럼 이미 파트너가 정해진 버튼은 곧바로 그 캘린더로 열립니다. 캘린더가 예약을 알려 오면 헤더가 예약을 확인해 줍니다.
+
+<ProjectImage
+  src="/projects/worklifesparring/check-in.webp"
+  video="/projects/worklifesparring/check-in.mp4"
+  alt="홈 화면의 체크인 섹션: 흐리게 처리된 인물 사진 두 장 옆에 “20 Min.”과 “Check-in, online und kostenlos”라고 적힌 베이지색 카드가 있고, 번호가 매겨진 질문 네 개와 버튼 “20 Minuten Check-in buchen”이 있습니다. 버튼을 누르면 오른쪽에서 “Mit wem möchtest du sprechen?”이라는 제목의 시트가 밀려 들어오고, 파트너마다 카드가 있으며 얼굴과 이름은 흐리게 처리되어 있습니다. 포인터가 머무는 카드마다 그림자가 짙어지고, 이어서 시트가 닫힙니다"
+  caption="첫 단계의 체크인 시트."
+  size="full"
+/>
+
+## 나란히 놓인 세 가지 서비스
+
+서비스는 베이지색 트레이 하나 위에 카드 세 장으로 놓여 있고, 한 번의 세션부터 12주에 걸친 여섯 번까지 있습니다. 각 카드 맨 위에는 칸으로 나뉜 막대가 있어, 서비스 중 가장 많은 횟수에 견주어 그 서비스의 스파링 횟수를 보여 주므로, 아무것도 읽기 전에 차이가 보입니다. 그 아래로 이름, 가격, 서비스의 목적, 체크인 버튼, 그 서비스만의 특징, 모든 서비스에 포함된 것, 어떤 사람에게 맞는지가 이어집니다. 나란히 놓인 카드는 행을 공유하므로, 이 부분들이 세 카드 모두에서 같은 줄에서 시작해 하나의 비교처럼 읽힙니다.
+
+<ProjectImage
+  src="/projects/worklifesparring/offers-desktop.webp"
+  alt="베이지색 트레이 위의 흰 카드 세 장 “Individual”, “Package 1 Standort & Perspektive”, “Package 2 Perspektive & Umsetzung”: 맨 위의 막대는 여섯 칸 중 각각 한 칸, 세 칸, 여섯 칸이 노란색입니다. 카드마다 CHF로 적힌 가격(여기서는 흐리게 처리됨), 한 줄 문구, “Check-in buchen” 버튼, 스파링 횟수, 기간, 포커스 주제, 똑같이 포함된 세 가지 항목, 그리고 어떤 사람에게 맞는지가 있습니다"
+  caption="가로로 읽는 세 가지 서비스."
+  size="full"
+/>
+
+서비스 페이지의 나머지 부분은 스파링이 어떻게 진행되는지 설명한 다음 방법론 박스를 펼쳐 보입니다. 열 가지 포커스 주제를 번호 붙은 타일로 보여 주므로, 서비스에 적힌 “4 Fokusthemen”을 세어 볼 기준이 생깁니다. 세부 조건은 그 뒤에 질문과 답으로 이어집니다. 클라이언트는 Studio에서 가격 표시를 끌 수 있고, 그러면 검색 엔진이 읽는 구조화 데이터를 포함해 모든 곳에서 가격이 사라집니다.
+
+## 자신의 말로 전하는 이야기
+
+홈 화면에서는 이야기 하나가 베이지색 패널 위에 크게 놓이고, 그 옆에 네 개가 더 있습니다. 각 이야기는 한 문장과 그 말을 한 사람만 남기고 줄였으며, 타이머로 넘어가지 않고 한꺼번에 보입니다. 이야기 페이지에는 이야기마다 카드 한 장씩, 전문이 실려 있습니다. 홈 화면이 인용한 문장은 이야기 위에 다시 적지 않습니다. 대신 본문 속 제자리에서 한 단계 진하게 표시되고, 스크롤되어 보이면 손으로 그은 듯한 노란색 밑줄이 그어집니다. 넓은 화면에서는 사람들이 이야기 옆에 목록으로 서 있고, 지금 읽고 있는 이야기의 주인공에게 카드가 미끄러져 갑니다. 기준은 윗부분이 화면 위에서 30% 지점의 선을 지난 마지막 이야기입니다.
+
+<ProjectImage
+  src="/projects/worklifesparring/stories.webp"
+  video="/projects/worklifesparring/stories.mp4"
+  alt="“Stimmen aus dem Sparring.” 페이지: 왼쪽에 여섯 사람의 목록, 오른쪽에 흰 카드에 담긴 그들의 이야기가 있습니다. 페이지가 스크롤되면 목록의 흰 카드가 첫 번째 사람에서 두 번째, 세 번째 사람으로 미끄러져 가고, 이야기마다 문장 하나가 보이는 순간 노란색으로 밑줄이 그어집니다. 이름과 사진은 이야기 안에서도 흐리게 처리되어 있습니다"
+  caption="읽고 있는 이야기를 따라가는 목록."
+  size="full"
+/>
+
+## 앱 하나, 도메인 둘
+
+두 도메인은 같은 앱을 가리킵니다. perspectas.ch는 상단 바에서 새 사이트로 연결하고, 개인 고객을 위한 예전 페이지는 이제 그쪽으로 이어집니다.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/worklifesparring/perspectas-ch.webp",
+      frame: "browser",
+      url: "www.perspectas.ch",
+      alt: "perspectas.ch 홈 화면: 노란 마침표가 찍힌 헤드라인 “perspectas gmbh – Partner für Personalfragen”, 문구 “Beratung. Recruiting. Projekte.”, 버튼 두 개가 있고, 그 위의 상단 바는 화살표가 붙은 “Worklifesparring” 링크로 끝납니다. 파트너들의 얼굴과 이름은 흐리게 처리되어 있습니다",
+      caption: "상단 바에 새 사이트가 들어간 perspectas.ch.",
+    },
+    {
+      src: "/projects/worklifesparring/worklifesparring-ch.webp",
+      frame: "browser",
+      url: "www.worklifesparring.ch",
+      alt: "worklifesparring.ch 홈 화면: Poppins로 가운데 정렬된 세 문장이 각각 노란 점으로 끝나고, 그 아래에 문단과 사진의 윗부분이 있습니다",
+      caption: "같은 빌드에서 나온 worklifesparring.ch.",
+    },
+  ]}
+  columns={2}
+/>
+
+페이지 요청이 들어올 때마다 Next.js는 먼저 앱의 `proxy.ts`를 실행합니다. Next.js 16에서 미들웨어를 부르는 이름으로, 이 파일이 Host 헤더를 읽습니다. worklifesparring.ch로 온 요청은 그 사이트의 페이지가 있는 폴더로 재작성되므로, `/angebote`는 `app/worklifesparring/angebote/page.tsx`가 응답하고 주소창에는 `/angebote`가 그대로 남습니다. 내부 경로로 들어오면 어느 도메인에서든 공개 경로로 영구 리디렉션되므로, 어떤 페이지도 주소를 두 개 갖지 않습니다. 그 밖의 모든 호스트는 perspectas.ch이고, 아무것도 바뀌지 않은 채 그대로 통과합니다.
+
+<CodeBlock
+  code={`export function proxy(request: NextRequest) {
+    const host = request.headers.get("host")
+    const { pathname, search } = request.nextUrl
+    const internal =
+      pathname === WLS_PREFIX || pathname.startsWith(\`\${WLS_PREFIX}/\`)
+    // the public form of an internal path: /worklifesparring/angebote → /angebote
+    const publicPathname = pathname.slice(WLS_PREFIX.length) || "/"
+    if (isWlsHost(host)) {
+      if (internal) {
+        const canonical = new URL(wlsUrl)
+        const scheme =
+          request.headers.get("x-forwarded-proto")?.split(",")[0].trim() ??
+          request.nextUrl.protocol.replace(":", "")
+        const origin =
+          host?.toLowerCase() === canonical.host
+            ? canonical.origin
+            : \`\${scheme}://\${host}\`
+        const target = new URL(publicPathname, origin)
+        target.search = search
+        return NextResponse.redirect(target, 308)
+      }
+      const url = request.nextUrl.clone()
+      url.pathname = pathname === "/" ? WLS_PREFIX : \`\${WLS_PREFIX}\${pathname}\`
+      return NextResponse.rewrite(url)
+    }
+    if (internal) {
+      // on the dev server, localhost:3000 hands over to worklifesparring.localhost:3000
+      const local = host?.startsWith("localhost")
+      const origin = local
+        ? \`\${request.nextUrl.protocol}//worklifesparring.\${host}\`
+        : wlsUrl
+      const target = new URL(publicPathname, origin)
+      target.search = search
+      return NextResponse.redirect(target, 308)
+    }
+    return NextResponse.next()
+  }`}
+  fileName="proxy.ts"
+  lang="ts"
+  highlight="8,20,22-24,34"
+/>
+
+리디렉션은 요청 URL을 믿지 않습니다. 호스팅 업체의 리버스 프록시 뒤에서는 요청 URL에 도메인도 스킴도 제대로 담겨 있지 않을 수 있기 때문입니다. 그래서 라이브 도메인에서는 정규 주소를 쓰고, 그 밖의 곳에서는 Host 헤더와 X-Forwarded-Proto 헤더를 씁니다. 프록시는 페이지만 봅니다. 빌드 파일, API 라우트, 파일 확장자가 있는 모든 것은 두 도메인에서 똑같고, 예외는 도메인마다 따로 응답하는 `robots.txt`와 `sitemap.xml`뿐입니다. 제 컴퓨터에서도 `worklifesparring.localhost`에서 똑같이 나뉘어 동작합니다. 브라우저는 모든 `*.localhost` 주소를 그 컴퓨터 자신에게 보내기 때문입니다.
+
+| 요청                                                | 응답                                              |
+| --------------------------------------------------- | ------------------------------------------------- |
+| `www.worklifesparring.ch/angebote`                  | `app/worklifesparring/angebote/`의 서비스 페이지  |
+| `worklifesparring.ch/angebote`                      | `www.worklifesparring.ch/angebote`로 308 리디렉션 |
+| `www.worklifesparring.ch/worklifesparring/angebote` | `www.worklifesparring.ch/angebote`로 308 리디렉션 |
+| `www.perspectas.ch/worklifesparring/angebote`       | `www.worklifesparring.ch/angebote`로 308 리디렉션 |
+| `www.perspectas.ch/privatkunden`                    | `www.worklifesparring.ch`로 308 리디렉션          |
+| `www.worklifesparring.ch/projekte`                  | 404, 이 사이트 자체의 상단 바와 푸터 안에서       |
+| `/robots.txt`와 `/sitemap.xml`                      | 도메인마다 자기 페이지를 나열한 자체 파일         |
+
+루트 레이아웃은 본문 서체, 테마, 부드러운 스크롤을 담은 두 사이트 공통의 문서이고, 그 메타데이터는 perspectas.ch의 것입니다. worklifesparring.ch의 레이아웃은 그 모든 필드를 바꿉니다. 제목 템플릿, 설명, Open Graph 태그, robots 규칙, 그리고 전문 서비스 업체와 그 서비스들을 설명하는 구조화 데이터입니다. 아이콘과 공유 이미지는 이 사이트 폴더 안의 파일이고, Next.js는 루트의 것보다 이 파일들을 우선합니다. `robots.txt`는 라우트 핸들러입니다. 파일 규칙은 앱의 루트에만 있는데, 그 자리는 perspectas.ch의 파일이 차지하고 있기 때문입니다. 그리고 캐치올 라우트가 알 수 없는 주소를 모두 이 사이트의 상단 바와 푸터 안에 있는 자체 404 페이지로 보냅니다. 이 라우트가 없으면 Next.js는 perspectas.ch의 404 페이지를 보여 줄 것입니다.
+
+한 부분은 신경을 써야 했습니다. 서버는 worklifesparring 페이지를 내부 경로에서 렌더링하지만 브라우저는 공개 경로를 보여 주므로, 현재 페이지를 표시하는 상단 바처럼 경로를 읽는 것은 무엇이든 양쪽에서 다르게 렌더링되고, React가 하이드레이션 불일치를 보고하게 됩니다. 그래서 두 사이트가 함께 쓰는 상단 바는 경로를 먼저 공개 형태로 바꿔 주는 함수를 받습니다.
+
+## 두 사이트를 위한 Studio 하나
+
+두 사이트는 같은 Sanity Studio에서 편집합니다. worklifesparring.ch의 모든 텍스트는 “Worklifesparring”이라는 문서 하나에 있고, 섹션은 페이지 순서대로 나열되어 있으며 열기 전까지는 닫혀 있습니다. 섹션은 클라이언트가 찾아볼 만한 모든 탭 아래에 나타납니다. 홈 화면의 체크인 안내는 “Startseite”와 “Check-in” 양쪽에 있습니다. 사이트가 출력하는 모든 텍스트는 필수 필드이고, 코드에는 대체 문구가 없습니다. 문서가 없으면 빈칸이 있는 페이지를 게시하는 대신 빌드가 멈춥니다.
+
+두 사이트에 공통된 내용은 한 번만 입력합니다. 파트너들의 이름, 인물 사진, 연락처, 예약 캘린더는 perspectas.ch가 이미 쓰는 팀 항목에서 가져오고, 법적 고지 페이지는 텍스트를 함께 씁니다. 이야기는 perspectas.ch의 추천사 중에서 고른 것으로, 각각 참조로 선택하고 홈 화면에 쓸 문장 하나를 붙입니다. 그 문장이 인용문에 글자 그대로 들어 있지 않으면 Studio가 경고하고, 사이트는 인용문의 첫 문장으로 대신합니다:
+
+<CodeBlock
+  code={`export async function getStories(
+    picks: WlsContent["testimonials"]["stories"]
+  ): Promise<Story[]> {
+    const all = await getTestimonials()
+    return picks.flatMap(({ id, excerpt }) => {
+      const testimonial = all.find((entry) => entry._id === id)
+      if (!testimonial) return []
+      return [
+        {
+          ...testimonial,
+          excerpt: testimonial.quote.includes(excerpt)
+            ? excerpt
+            : firstSentence(testimonial.quote),
+        },
+      ]
+    })
+  }`}
+  fileName="lib/worklifesparring/data.ts"
+  lang="ts"
+  highlight="4,11-13"
+/>
+
+그래서 perspectas.ch에서 숨긴 추천사는 worklifesparring.ch에서도 사라집니다. 또 캐시된 페이지에는 그 페이지가 읽는 문서 유형이 태그로 붙어 있으므로, 새 인물 사진을 게시하면 두 사이트에서 그 사진을 보여 주는 페이지가 새로 고쳐집니다.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/worklifesparring/offers-dark.webp",
+      frame: "browser",
+      url: "www.worklifesparring.ch/angebote",
+      alt: "다크 모드의 서비스 페이지: 노란 마침표가 찍힌 제목 “So viel Sparring, wie du brauchst.”, 짧은 리드 문단, 그리고 어두운 트레이 위에 놓인 서비스 카드 세 장의 윗부분이 있으며, 칸 막대는 노란색이고 가격은 흐리게 처리되어 있습니다",
+      caption: "다크 모드의 서비스.",
+    },
+    {
+      src: "/projects/worklifesparring/home-mobile.webp",
+      frame: "iphone",
+      alt: "휴대폰에서 본 홈 화면: 흐리게 처리된 두 얼굴 옆에 “Karriere- & Laufbahngestaltung”이라고 적힌 알약 모양 라벨, 노란 점과 함께 다섯 줄에 걸친 세 문장, 문단, 그리고 사진의 윗부분이 있습니다",
+      caption: "휴대폰에서 본 홈.",
+    },
+    {
+      src: "/projects/worklifesparring/check-in-mobile.webp",
+      frame: "iphone",
+      alt: "휴대폰 아래쪽에서 올라온 체크인 시트: “Mit wem möchtest du sprechen?”, 얼굴과 이름이 흐리게 처리되고 각각 “Termin wählen” 버튼이 있는 파트너 카드 두 장, 그리고 체크인에서 정리할 네 가지 질문이 있습니다",
+      caption: "휴대폰에서 본 체크인.",
+    },
+  ]}
+  columns={3}
+/>

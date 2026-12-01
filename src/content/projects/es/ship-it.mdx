@@ -1,0 +1,248 @@
+export const source = "0d1ea7638752";
+
+# Un juego de diciembre sobre hacer crecer una agencia, una puerta al día
+
+Ship It by Christmas es la campaña de Navidad de nadlo, la agencia web de Baden donde hago mis prácticas: un juego de navegador en el que diriges una pequeña agencia digital durante diciembre. Empiezas en un garaje con un portátil, tomas encargos de un tablón de corcho, contratas a un equipo y te mudas a oficinas más grandes, y cada día del 1 al 24 se abre una puerta del calendario de Adviento con algo para la agencia detrás. Lo construí en nadlo, y abrió en [shipit.nadlo.ch](https://shipit.nadlo.ch) el 1 de diciembre de 2026, en inglés, alemán, francés e italiano.
+
+El juego sigue el calendario real. Un día en el juego es un día de diciembre, y el equipo sigue trabajando mientras nadie mira, así que una visita puede ser un minuto con un café o una tarde frente al tablón. Quienes inician sesión con LinkedIn o Google compiten en una clasificación pública, y en Navidad nadlo envía por correo un pequeño premio a los tres primeros.
+
+<ProjectImage
+  src="/projects/ship-it/hero.webp"
+  video="/projects/ship-it/hero.mp4"
+  alt="El loft el 9 de diciembre, un equipo de nueve en sus mesas bajo guirnaldas de luces: un clic en el tablón de corcho desliza la cámara hasta él, un clic en el encargo pequeño Wolkenschlitten abre su oferta en el portapapeles, Take the job lo clava bajo Small jobs, y una serie de clics le echa tazas, con el contador de café bajando, hasta que se entrega en una lluvia de confeti y el dinero llega a los contadores"
+  caption="Tomar un encargo pequeño y echarle café hasta entregarlo."
+  size="full"
+/>
+
+Las imágenes de esta página vienen de una copia local del juego, compilada desde su código fuente. Salvo la de ponerle nombre, que empieza una agencia nueva, muestran agencias que la propia simulación de temporada del juego había jugado hasta ese día. Las capturas de la primera pantalla, al final, son del sitio en producción.
+
+## Ponerle nombre a la agencia
+
+La primera pantalla está sobre el garaje, en una calle nevada, y lo primero que hace quien juega es ponerle nombre a la agencia. El juego sugiere uno, como «Scope Creep & Sons» o «Final_v7_REAL», y **Another one** saca el siguiente. **Open the garage** desliza la cámara hasta la puerta de entrada, donde el nombre se escribe solo en tinta sobre un cartel de papel, carácter a carácter, y de vuelta en el garaje llegan los muebles. Después, seis personas de nadlo, dibujadas como pegatinas, acompañan al nuevo jefe en los primeros encargos.
+
+<ProjectImage
+  src="/projects/ship-it/naming.webp"
+  video="/projects/ship-it/naming.mp4"
+  alt="La hoja del nombre en el portapapeles sobre el garaje, con Mulled Pixels escrito; Open the garage desliza la cámara hasta la puerta de entrada verde, donde el nombre se escribe solo en tinta sobre un cartel de papel bajo la corona, y luego vuelve al garaje mientras aparecen las mesas, el calendario, el árbol y el tablón"
+  caption="El nombre llega a la puerta."
+  size="full"
+/>
+
+## El tablón y el café
+
+El trabajo llega al tablón de corcho. Las ofertas vienen en tres tamaños, cada una con su paga, y cada encargo tiene dos tipos de trabajo: desarrollo, la barra azul, y diseño, la verde. Los desarrolladores van más rápido en lo primero y los diseñadores en lo segundo, y cualquiera de ellos ayuda con lo otro a media velocidad. Un encargo pequeño está pensado para unos tres minutos de trabajo del equipo y uno mediano para quince, así que quien se queda entrega algo cada pocos minutos, mientras que uno grande puede llevar horas.
+
+El equipo trabaja por su cuenta, y el café lo acelera. En el primer plano del tablón, un clic en un encargo en curso le echa una taza, y cada taza vale una décima de minuto de trabajo de todo el equipo; la máquina rellena una taza por minuto. La propia máquina se puede mejorar a lo largo de diez niveles, y cada uno prepara un café más fuerte.
+
+Un encargo mediano o grande también se puede prometer para una hora. La hora que se ofrece llega una décima parte antes de lo que el equipo lograría por sí solo, así que cumplirla requiere café, una formación o una contratación, y la hoja dice cuál. Si se cumple, el trabajo que queda se paga una vez y media y el cliente vuelve como habitual; si llega tarde, se paga una quinta parte menos. Mientras hay alguien en la oficina, de vez en cuando llega un mensajero a la puerta de entrada con un encargo urgente, por el que el equipo lo deja todo, y se vuelve a marchar si nadie abre.
+
+<IPhone
+  src="/projects/ship-it/phone-offer.webp"
+  alt="Una oferta en un teléfono: el portapapeles subido desde abajo sobre el tablón del estudio, para Leihtanne, árboles de Navidad de alquiler que se recogen en enero, por CHF 1274, 42 de reputación y 16 minutos de trabajo, con Promise 17:14 por CHF 1911 en rojo, Just take it por CHF 1274 y una nota a lápiz que dice Pays more on time, less when late"
+  caption="Una oferta, con una hora que prometer."
+/>
+
+## Un equipo, y oficinas más grandes
+
+Una mesa vacía es una contratación. Los desarrolladores y los diseñadores hacen el trabajo; un ejecutivo de cuentas trae una oferta más al tablón y sube la paga de cada oferta nueva, y un responsable de marketing suma reputación en su lugar. Todos se forman hasta el nivel 10, y los cinco últimos niveles aportan menos y cuestan mucho más. Cada contratación normal es una de las diecisiete personas de nadlo que aceptaron salir en el juego, que van saliendo al azar hasta que las diecisiete están en el equipo, y después vienen personajes inventados. La persona contratada entra por la puerta de entrada, cuelga el abrigo y se sienta en la mesa en la que se hizo clic.
+
+Por el camino, la reputación abre nuevos tipos de cliente, desde tiendas locales y startups hasta scale-ups, grandes empresas y, por último, el Polo Norte, y cada tipo nuevo abre la siguiente oficina:
+
+| Oficina           | Mesas y huecos     | Para mudarse                          |
+| ----------------- | ------------------ | ------------------------------------- |
+| Garaje            | 2 mesas, 1 hueco   | Donde empieza toda agencia            |
+| Estudio           | 4 mesas, 2 huecos  | 30 de reputación y CHF 1000           |
+| Loft              | 8 mesas, 3 huecos  | 16 000 de reputación y CHF 15 000     |
+| Planta de agencia | 14 mesas, 4 huecos | 125 000 de reputación y CHF 300 000   |
+| Oficina de nadlo  | 20 mesas, 5 huecos | 440 000 de reputación y CHF 1 000 000 |
+
+Contratar y formar cuesta cinco veces más en cada oficina que en la anterior. Cada oficina está en su propia calle: el garaje junto a una casa con una valla de jardín, el estudio en una buhardilla sobre dos tiendas, el loft junto a un patio con guirnaldas de luces, y la planta de agencia sobre una panadería y una librería, frente a los puestos del mercado.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/ship-it/garage.webp",
+      alt: "El garaje en la tarde del 1 de diciembre: dos personas en sus mesas entre cajas, una bicicleta en la pared, el tablón, el calendario y un pequeño árbol, junto a una casa con una valla de jardín en la nieve; la nota bajo los contadores dice The studio is ready: click the moving flyer",
+      caption: "El garaje, el día 1.",
+    },
+    {
+      src: "/projects/ship-it/studio.webp",
+      alt: "El estudio el 3 de diciembre: una oficina en una buhardilla con cuatro personas en sus mesas, sobre dos tiendas con toldos de rayas en una calle nevada; la nota bajo los contadores dice To the loft, 6,157 of 16,000 reputation",
+      caption: "El estudio, el día 3.",
+    },
+    {
+      src: "/projects/ship-it/loft.webp",
+      alt: "El loft el 9 de diciembre: una oficina de paredes de ladrillo con nueve personas a lo largo de una fila de mesas, un rincón con sofá y un árbol, junto a un patio con guirnaldas de luces",
+      caption: "El loft, el día 9.",
+    },
+    {
+      src: "/projects/ship-it/agency-floor.webp",
+      alt: "La planta de agencia el 14 de diciembre: dieciséis personas en sus mesas, una sala de reuniones de cristal y una mesa de ping-pong, sobre una panadería y una librería, al otro lado de la calle de unos puestos de mercado",
+      caption: "La planta de agencia, el día 14.",
+    },
+  ]}
+  columns={2}
+/>
+
+El folleto de mudanza del tablón avisa cuando la siguiente oficina está lista. **Pack the boxes** aleja la cámara de la oficina antigua, la nueva se construye surgiendo de la noche y el equipo entra hasta sus mesas. La última mudanza es a la oficina de nadlo, junto a una torre con reloj y unas montañas pintadas detrás.
+
+<ProjectImage
+  src="/projects/ship-it/move.webp"
+  video="/projects/ship-it/move.mp4"
+  alt="El tablón de la planta de agencia con el folleto de mudanza a la oficina de nadlo iluminado; su hoja enumera 20 mesas y 5 huecos para proyectos, el Polo Norte completado y CHF 1 000 000; Pack the boxes aleja la cámara de la planta de agencia, la oficina de nadlo se construye desde el suelo surgiendo de la noche, y el equipo va hasta sus mesas bajo una torre con reloj con montañas detrás"
+  caption="La mudanza a la oficina de nadlo."
+  size="full"
+/>
+
+## Veinticuatro puertas
+
+El calendario de Adviento cuelga en la pared de la oficina con las puertas desordenadas, como en uno de verdad, y la puerta de hoy brilla en rojo. Detrás de cada una hay una de seis clases de cosas:
+
+| Detrás de la puerta  | Puertas              | Qué da                                                                                    |
+| -------------------- | -------------------- | ----------------------------------------------------------------------------------------- |
+| Un regalo            | 1, 6, 13, 20         | Dinero, lo que valen dos horas de trabajo del equipo                                      |
+| Una decoración       | 2, 9, 19             | Guirnaldas de luces, una bola de nieve y un perro de oficina, en la oficina desde ese día |
+| Un cliente especial  | 3, 7, 11, 14, 17, 22 | Un encargo que se paga una vez y media, para un cliente con su propio sitio web           |
+| Un dilema            | 4, 8, 12, 15, 18, 23 | Elegir entre dinero y reputación                                                          |
+| Un refuerzo navideño | 5, 10, 16, 21        | Un desarrollador o diseñador de nivel 3, que trae su propia mesa                          |
+| Nochebuena           | 24                   | La tarjeta de la temporada, con la posición de la agencia                                 |
+
+Una puerta que no se abre en su día se puede abrir después, por lo que valía en su propio día, y cada puerta abierta en su día cuelga un adorno en el árbol de la oficina.
+
+<ProjectImage
+  src="/projects/ship-it/holiday-hire.webp"
+  video="/projects/ship-it/holiday-hire.mp4"
+  alt="El loft en la mañana del 10 de diciembre, con Open door 10 en la nota bajo los contadores; un clic en el calendario de Adviento desliza la cámara hasta él, la puerta 10 brilla en rojo y se abre sobre un refuerzo navideño, un desarrollador de nivel 3 descrito como un ingeniero de teleféricos jubilado que comenta cada línea de código, y de vuelta en la oficina la nueva incorporación entra por la puerta de entrada y cruza la sala"
+  caption="Puerta 10: un refuerzo navideño, que trae su mesa."
+  size="full"
+/>
+
+Los dilemas son pequeñas historias de la vida en una agencia, cada una con una respuesta por dinero y otra por reputación. El día 12, el pequeño cambio que pide un cliente antes del lanzamiento resulta ser un proceso de pago entero nuevo: facturarlo como solicitud de cambio, o encontrar dentro el pequeño cambio.
+
+<IPhone
+  src="/projects/ship-it/dilemma.webp"
+  alt="En un teléfono, el calendario de Adviento del loft con la puerta 12 recién abierta, y encima el portapapeles subido con el dilema Just one small change: A tweak before launch, the client says. It turns out to be a whole new checkout. Sus respuestas son Bill it as a change request por CHF 78 447 y Find the small change in it por 1307 de reputación, con Decide later debajo"
+  caption="El dilema de la puerta 12, en un teléfono."
+/>
+
+## Clientes que contestan
+
+Cada encargo entregado se cuelga en la pared de clientes como una página web enmarcada, el más reciente primero. El cliente de un encargo mediano o grande escribe además una tarjeta de agradecimiento, metida en el marco como un sobre hasta que se lee. Las tarjetas se eligen, no se escriben sobre la marcha: el juego trae 170, cada una etiquetada con los hechos a los que se ajusta, como el tamaño del encargo, si salió en línea de noche o en fin de semana, si el cliente es habitual y si se cumplió una promesa, y la semilla de la agencia elige una de las que encajan. Cada palabra que lee quien juega viene con el juego; nada se genera mientras el juego está en marcha.
+
+<ProjectImage
+  src="/projects/ship-it/thank-you-card.webp"
+  alt="La pared de clientes en primer plano, con el marco de Docht & Söhne, marcado con una estrella dorada, abierto en el portapapeles: una tienda online de velas hechas a mano por inmersión, entregada el 7 de diciembre, con la tarjeta del cliente escrita a mano, On time, as promised. Reto lit a candle for it, which in our shop is the highest honour, firmada por Margrit y con el sello On time, sobre CHF 69 255 y 3375 de reputación y los botones Open the site y Save card"
+  caption="El marco de un cliente especial, con su tarjeta de agradecimiento."
+  size="full"
+/>
+
+Los seis clientes especiales del calendario reciben más. Sus marcos llevan una estrella dorada, y **Open the site** abre el sitio web del cliente en una ventana de navegador sobre la oficina: un sitio completo escrito para el juego, desde la tienda de los fabricantes de velas hasta las reservas de la cabaña de fondue, firmado con el nombre de la agencia.
+
+<ProjectImage
+  src="/projects/ship-it/client-site.webp"
+  alt="El sitio web de Docht & Söhne abierto en una ventana de navegador sobre la oficina: Hand-dipped candles from Kerzlingen since 1931, el titular Candles dipped thirty times, by hand, since 1931, un botón Shop the candles y un dibujo de cuatro velas encendidas, con Built by Mulled Pixels en la esquina"
+  caption="El sitio de los fabricantes de velas, hecho por la agencia."
+  size="full"
+/>
+
+## Volver
+
+El equipo trabaja hasta un día después de la última visita, y cuando nadie ha hecho nada durante un cuarto de hora y queda un hueco libre, toma él mismo del tablón el encargo que más reputación da. Lo entregado mientras tanto no llega enseguida a los contadores: espera junto a la puerta de entrada en forma de paquetes, uno por encargo, bajo una nota que dice lo que ha llegado, y **Unpack** lo pasa a los contadores.
+
+<ProjectImage
+  src="/projects/ship-it/away.webp"
+  alt="El loft tras una noche fuera, con paquetes junto a la puerta de entrada y la nota While you were away: siete clientes contestaron, siete proyectos entregados por CHF 237 006 y 11 550 de reputación, el equipo aceptó siete encargos, y un botón rojo Unpack por CHF 237 006"
+  caption="De vuelta tras una noche fuera."
+  size="full"
+/>
+
+## Cómo está hecho
+
+El juego es una aplicación de Next.js. La oficina es una escena de Three.js dibujada con React Three Fiber, y todo lo que hay encima, de los contadores al portapapeles, es HTML hecho para parecer papel. Cada regla del juego es una función pura de TypeScript que depende del estado de la agencia, la hora y una semilla, en un módulo sin código de navegador, al que llaman tanto el navegador como el servidor. Supabase guarda las cuentas y la clasificación, y GitHub Actions despliega cada push a main que pasa las comprobaciones.
+
+### Una sala sin archivos de modelos
+
+Nada de la oficina se carga desde un modelo o una textura. Cada mesa, coche, árbol y persona se construye en código a partir de formas simples, como cajas redondeadas y cápsulas, y las personas son una sola figura, vestida para cada una. Cada oficina es su propio módulo, que se carga cuando la agencia se muda a ella y se libera de la memoria un momento después de dejarla. Settings tiene un selector de calidad de baja a alta, y en automático un vigilante de la tasa de fotogramas rebaja la sala en un dispositivo que no da abasto. En un teléfono, la sala llena la pantalla, el portapapeles sube desde el borde inferior y la cámara mantiene por encima de él lo que se tocó; las dos disposiciones se componen por separado, en lugar de estirar una hasta convertirla en la otra.
+
+Los sonidos, desde una taza que se sirve hasta el pestillo de una puerta, se generan en el navegador con la Web Audio API, y la única grabación es un disco de bossa nova con licencia que suena suave por debajo.
+
+### Las mismas reglas en los dos lados
+
+Una clasificación para un juego que corre en el navegador vale lo que valen sus puntuaciones, y a un navegador se le puede hacer afirmar cualquier cosa. Por eso la página de quien ha iniciado sesión registra cada llamada que hace a las reglas, con su hora, desde una taza de café hasta una puerta abierta, y las sube. Una ruta del servidor las vuelve a jugar con el mismo módulo de reglas del mismo build, a partir del último estado que verificó, y compara dónde termina esa repetición con lo que la página dice tener. Solo el resultado del servidor entra en la clasificación. El paso del tiempo no necesita ninguna entrada, porque las reglas juegan con exactitud los minutos entre dos llamadas.
+
+Para que una repetición llegue a los mismos números, las reglas no pueden usar nada que difiera entre motores de JavaScript. `Math.pow` es una de esas cosas: la especificación permite que sea aproximada, así que las reglas elevan un número a una potencia con multiplicaciones simples.
+
+<CodeBlock
+  code={`/**
+   * base * mult^n by repeated multiplication. Math.pow is only approximated by
+   * the spec and may differ by one ulp between engines (Safari's and the
+   * server's); plain multiplication is exact everywhere, so a replay on the
+   * server lands on the same numbers as the player's browser.
+   */
+  function repeatMul(base: number, mult: number, n: number): number {
+    let v = base;
+    for (let i = 0; i < n; i++) v *= mult;
+    return v;
+  }
+  /** LEVEL_MULT for every level up to SENIOR_LEVEL, SENIOR_MULT for every one above it. */
+  function levelOutput(level: number): number {
+    const junior = repeatMul(BASE_OUTPUT, LEVEL_MULT, Math.min(level, SENIOR_LEVEL) - 1);
+    return repeatMul(junior, SENIOR_MULT, level - SENIOR_LEVEL);
+  }`}
+  fileName="src/rules/queries.ts"
+  lang="ts"
+  highlight="9"
+/>
+
+Lo que puede encontrarse una subida en el servidor:
+
+| La subida                                                  | Qué hace el servidor                                             |
+| ---------------------------------------------------------- | ---------------------------------------------------------------- |
+| Sus llamadas, repetidas, llegan a lo que muestra la página | La puntuación verificada entra en la clasificación               |
+| La repetición termina en otro sitio                        | Devuelve su propio estado a la página, que lo adopta             |
+| Una llamada que el juego nunca podría haber registrado     | La rechaza                                                       |
+| Una agencia que ya tiene otra cuenta                       | La rechaza: la semilla es todo el juego, una agencia por semilla |
+| Una segunda agencia en la misma cuenta                     | Quien juega elige cuál se queda                                  |
+
+Las clasificaciones se cierran a las 18:00 del 24 de diciembre, y la tarjeta de temporada de la puerta 24 muestra la posición final una vez que el servidor la ha contado.
+
+### Equilibrado por simulación
+
+Un juego al que se puede jugar una vez al día o toda la tarde tiene que ser justo con ambos. `pnpm sim` juega temporadas enteras con las reglas, con jugadores simulados de hábitos fijos, en worker threads y sobre 30 semillas, y contrasta cada cambio en lo que pagan las reglas con estos objetivos:
+
+| Jugador simulado                                          | Objetivo en la temporada                                             |
+| --------------------------------------------------------- | -------------------------------------------------------------------- |
+| Una visita de diez minutos al día, a las 08:00            | Se muda los días 2, 6, 12 y 19, cada vez con un día de margen        |
+| Cuatro visitas de cinco minutos al día                    | Entre 1,3 y 1,5 veces la reputación del jugador de una visita al día |
+| Las mismas cuatro visitas, una de ellas de veinte minutos | Como mucho el doble que el jugador de una visita al día              |
+| Presente todo el día                                      | Como mucho el doble que el jugador de una visita al día              |
+| Un autoclicker                                            | Como mucho 1,1 veces lo del jugador de veinte minutos                |
+
+La misma simulación traza la línea de recuperación. Una agencia que está por debajo del 70 por ciento de lo que tiene a esa hora el jugador de una visita al día, porque empezó tarde, recibe el impulso de startup: su equipo trabaja el doble de rápido y gana el doble de reputación hasta volver a la línea, así que quien se une a mitad de diciembre todavía puede quedar bien clasificado.
+
+La comprobación de tipos, ESLint y las pruebas unitarias de Vitest se ejecutan en cada push. Partidas guionizadas en Chromium headless, escritas con Playwright, juegan los dos primeros minutos como lo hace un visitante nuevo, una temporada entera por las cinco oficinas, un inicio tardío el día 20, regresos tras un tiempo fuera y promesas, y comprueban lo que muestra la pantalla en cada paso.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/ship-it/intro-desktop.webp",
+      frame: "browser",
+      url: "shipit.nadlo.ch",
+      alt: "La primera pantalla en producción en shipit.nadlo.ch: el garaje en su calle invernal y, en el portapapeles, A December game by nadlo, Ship It by Christmas, One garage, one laptop and twenty-four days to grow an agency, un botón rojo Start y Already playing? Sign in",
+      caption: "La primera pantalla, en producción.",
+    },
+    {
+      src: "/projects/ship-it/intro-phone.webp",
+      frame: "iphone",
+      alt: "La misma primera pantalla en un teléfono, con el portapapeles subido desde el borde inferior bajo el garaje",
+      caption: "En producción, en un teléfono.",
+    },
+    {
+      src: "/projects/ship-it/phone-office.webp",
+      frame: "iphone",
+      alt: "La oficina de nadlo en un teléfono, con la torre del reloj encima y los contadores en CHF 2M, 1.1M de reputación y 250 tazas",
+      caption: "El día 22, en un teléfono.",
+    },
+  ]}
+  columns={3}
+/>

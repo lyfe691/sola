@@ -1,0 +1,221 @@
+export const source = "242b969371f0";
+
+# 运行在 perspectas.ch 应用里的职业陪练网站
+
+[worklifesparring.ch](https://www.worklifesparring.ch) 是 perspectas gmbh 职业陪练服务的网站，这项服务面向资深专业人员和管理者，而 perspectas gmbh 就是 [perspectas.ch](/projects/perspectas) 背后的那家公司。作为一个自由职业项目，我设计并搭建了这个网站。它于 2026 年 9 月底上线，取代了同一域名上的一个旧网站，之后我又和客户一起继续完善它，一直到 11 月。
+
+它并不是第二个应用。这家公司的托管方案只包含一个 Node.js 站点，而 perspectas.ch 已经跑在上面，所以我把 worklifesparring.ch 建进了同一个 Next.js 应用。每个请求得到的是它的域名所对应的网站，两个网站共用一次构建、一次部署和一个 Sanity 项目。
+
+<BrowserWindow
+  url="www.worklifesparring.ch"
+  src="/projects/worklifesparring/home-desktop.webp"
+  video="/projects/worklifesparring/home-desktop.mp4"
+  alt="worklifesparring.ch 首页登场：导航栏落下，两张模糊的面孔旁出现一枚写着 Karriere- & Laufbahngestaltung für Fach- und Führungskräfte 的胶囊标签，Potenziale erkennen. Entscheidungen treffen. Perspektiven gestalten. 几句话逐词出现，每个句号都落成一个黄点，一段文字淡入上升，随后页面滚动到一张宽幅照片：一个男人背对镜头站在陡峭的岩塔前，他说的话写在一张卡片上，名字已做模糊处理"
+  caption="三个句子，每句都以文字标志里的那个点收尾。"
+/>
+
+## 首页依照需求简报
+
+首页由客户需求简报里的各个板块组成，顺序也是客户定的：承诺、为什么要陪练、这套方法遵循的三个问题、与合伙人的免费初次沟通、服务套餐、陪练与教练辅导有何不同、过往客户用自己的话讲述的经历，以及每个页面最后都会提出的那个问题。它用“du”称呼读者，而 perspectas.ch 用的是“Sie”。
+
+设计保留了 perspectas.ch 的黄点和它的正文字体 Roboto，其余都换了。标题用 Poppins 排版，这是 worklifesparring 文字标志的字体，只有这个网站会加载它。页面在米白色底和合伙人肖像照所用的米色背景之间交替，各个板块靠底色的变化和留白来区分，从不用线条。首屏的三个句子以黄点结尾，在其他每个页面上，黄点则是标题的句号。
+
+陪练所融合的几个方面，是四张两两排列、交汇于一点的卡片，黄点就落在这个交汇点上。在手机上，卡片纵向堆叠，交汇点也随之消失。
+
+<ProjectImage
+  src="/projects/worklifesparring/why-desktop.webp"
+  alt="Berufliche Entwicklung beginnt mit Klarheit. 位于一小段文字上方，接着是 Worklifesparring verbindet:，旁边是四张米色卡片：Coaching、Beratung、Arbeitsmarkt- und Recruitingwissen 和 Umsetzung，它们的内角交汇于一个黄点"
+  caption="四张卡片，一个点。"
+  size="full"
+/>
+
+这套方法遵循三个问题：“Wo stehe ich?”“Wo will ich hin?”和“Wie komme ich dorthin?”。每个问题是一张带编号圆标的卡片，第一个圆标是黄色的，因为每个人都从那里开始，卡片之间的空隙由小箭头连接。每一步用到的方法以标签的形式放在卡片底部。三张卡片并排时共用行，所以无论长短，标题、正文和标签都从同一条线开始。服务套餐页面也用这些卡片来讲一次陪练如何进行，那里黄色的第一步就是免费的初次沟通。
+
+<ProjectImage
+  src="/projects/worklifesparring/method-desktop.webp"
+  alt="米色色带上，Du bestimmst, was als Nächstes kommt. 位于三张编号为 1 到 3 的白色卡片上方，第一个圆标是黄色的，卡片标题分别是 Wo stehe ich?、Wo will ich hin? 和 Wie komme ich dorthin?，每张卡片底部以标签列出它的方法，卡片之间的空隙里有箭头"
+  caption="三个问题，三个步骤。"
+  size="full"
+/>
+
+再往下，有一条色带在两种配色方案下都保持深色，上面写着“Coaching ist gut. Sparring geht weiter.”，旁边是一位合伙人自己拍的照片：训练前抹了镁粉的双手，而不是图库照片。和 perspectas.ch 一样，网站跟随访客的浅色或深色设置；这里的切换开关放在页脚的末尾。
+
+## 免费的初次沟通
+
+每一次陪练都从一次 20 分钟的免费在线初次沟通开始。在首页上，它是两位合伙人肖像旁的一张卡片：大字写着二十分钟，通话要理清的四个问题排成带编号的几行，还有预约它的按钮。
+
+网站上的每一个初次沟通按钮，无论在导航栏里、在那张卡片上还是在某个套餐上，打开的都是同一个面板：在电脑上从右侧滑出，在手机上从底部升起。它先问你想和谁通话，并把两位合伙人并排展示，各自注明适合什么样的人。选中一位后，面板会滑到这位合伙人的预约日历，日历嵌在一个写明本次初次沟通的标题栏下方，标题栏里有返回的入口，以及指向日历自身页面的链接。已经指明合伙人的按钮，比如关于页面上每份个人简介里的那个，会直接打开对应的日历。日历一报告预约成功，标题栏就会确认。
+
+<ProjectImage
+  src="/projects/worklifesparring/check-in.webp"
+  video="/projects/worklifesparring/check-in.mp4"
+  alt="首页的初次沟通板块：两张模糊的肖像旁是一张米色卡片，写着 20 Min.、Check-in、online und kostenlos，还有四个带编号的问题和 20 Minuten Check-in buchen 按钮；按钮从右侧滑出一个标题为 Mit wem möchtest du sprechen? 的面板，每位合伙人一张卡片，面孔和名字已做模糊处理，指针停在卡片上时，它的阴影会加深，随后面板关闭"
+  caption="初次沟通面板的第一步。"
+  size="full"
+/>
+
+## 三个套餐，并排对照
+
+三个套餐以三张卡片的形式放在同一块米色托盘上，从单次陪练到十二周内六次。每张卡片顶部是一条分段条，显示它包含的陪练次数占所有套餐中最多次数的多少，所以还没读任何文字，差别就已经看得出来。下面依次是名称、价格、套餐的用途、初次沟通按钮、让它与众不同的要点、每个套餐都包含的内容，以及适合谁。三张卡片并排时共用行，所以每一部分在三张卡片里都从同一条线开始，读起来就是一份对照。
+
+<ProjectImage
+  src="/projects/worklifesparring/offers-desktop.webp"
+  alt="米色托盘上的三张白色卡片：Individual、Package 1 Standort & Perspektive 和 Package 2 Perspektive & Umsetzung，顶部的分段条在六格中分别有一格、三格和六格是黄色的；每张卡片都显示以 CHF 计的价格（此处已做模糊处理）、一句宣传语、一个 Check-in buchen 按钮、陪练次数、时长和重点主题、同样的三项包含内容，以及适合的人群"
+  caption="三个套餐，横向对照着读。"
+  size="full"
+/>
+
+套餐页面的其余部分先讲一次陪练如何进行，然后列出方法工具箱：十个重点主题，做成带编号的方块，这样套餐里写的“4 Fokusthemen”就有了可以对照着数的东西。接下来是以问答形式呈现的细则。客户可以在 Studio 里关掉价格，关掉之后，价格会从所有地方消失，包括搜索引擎读取的结构化数据。
+
+## 用自己的话讲述的经历
+
+首页上，一段经历大大地放在一块米色面板上，旁边还有另外四段，每段只截取一句话和说这句话的人，全部同时显示，而不是定时轮播。经历页面则完整收录每一段，一段一张卡片。首页引用的那句话不会在经历上方重复出现，而是在正文里它原本的位置被标出来：颜色深一档，滚动进入视野时还会像手写一样画上一道黄色下划线。在宽屏上，人物排成一列放在各自的经历旁边，一张卡片会滑到你正在读的那段经历的主人那里：也就是顶部已经越过屏幕 30% 高度那条线的最后一段。
+
+<ProjectImage
+  src="/projects/worklifesparring/stories.webp"
+  video="/projects/worklifesparring/stories.mp4"
+  alt="Stimmen aus dem Sparring. 页面：左边是六个人的列表，右边是写在白色卡片上的他们的经历；页面滚动时，列表里的一张白色卡片从第一个人滑到第二个人，再滑到第三个人，每段经历里都有一句话在进入视野时画上黄色下划线；名字和照片已做模糊处理，经历正文里的也是"
+  caption="列表跟着你正在读的经历走。"
+  size="full"
+/>
+
+## 一个应用，两个域名
+
+两个域名都指向同一个应用。perspectas.ch 在导航栏里链接到新网站，它原来面向私人客户的页面现在也会跳转过去。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/worklifesparring/perspectas-ch.webp",
+      frame: "browser",
+      url: "www.perspectas.ch",
+      alt: "perspectas.ch 的首页：带黄色句号的标题 perspectas gmbh – Partner für Personalfragen、Beratung. Recruiting. Projekte. 一行字和两个按钮，上方导航栏的最后一个链接是带箭头的 Worklifesparring；合伙人的面孔和名字已做模糊处理",
+      caption: "perspectas.ch，导航栏里有新网站的链接。",
+    },
+    {
+      src: "/projects/worklifesparring/worklifesparring-ch.webp",
+      frame: "browser",
+      url: "www.worklifesparring.ch",
+      alt: "worklifesparring.ch 的首页：用 Poppins 居中排版的三个句子，每句都以一个黄点结尾，下面是一段文字和照片的顶部",
+      caption: "worklifesparring.ch，出自同一次构建。",
+    },
+  ]}
+  columns={2}
+/>
+
+每次页面请求之前，Next.js 都会运行应用的 `proxy.ts`（Next.js 16 对中间件的新叫法），由它读取 Host 请求头。发往 worklifesparring.ch 的请求会被重写到存放该网站页面的文件夹里，所以 `/angebote` 由 `app/worklifesparring/angebote/page.tsx` 提供，而地址栏里仍然是 `/angebote`。在任一域名上访问内部路径，都会得到一个指向公开路径的永久重定向，所以没有哪个页面有两个地址。其他所有主机都是 perspectas.ch，原样放行。
+
+<CodeBlock
+  code={`export function proxy(request: NextRequest) {
+    const host = request.headers.get("host")
+    const { pathname, search } = request.nextUrl
+    const internal =
+      pathname === WLS_PREFIX || pathname.startsWith(\`\${WLS_PREFIX}/\`)
+    // the public form of an internal path: /worklifesparring/angebote → /angebote
+    const publicPathname = pathname.slice(WLS_PREFIX.length) || "/"
+    if (isWlsHost(host)) {
+      if (internal) {
+        const canonical = new URL(wlsUrl)
+        const scheme =
+          request.headers.get("x-forwarded-proto")?.split(",")[0].trim() ??
+          request.nextUrl.protocol.replace(":", "")
+        const origin =
+          host?.toLowerCase() === canonical.host
+            ? canonical.origin
+            : \`\${scheme}://\${host}\`
+        const target = new URL(publicPathname, origin)
+        target.search = search
+        return NextResponse.redirect(target, 308)
+      }
+      const url = request.nextUrl.clone()
+      url.pathname = pathname === "/" ? WLS_PREFIX : \`\${WLS_PREFIX}\${pathname}\`
+      return NextResponse.rewrite(url)
+    }
+    if (internal) {
+      // on the dev server, localhost:3000 hands over to worklifesparring.localhost:3000
+      const local = host?.startsWith("localhost")
+      const origin = local
+        ? \`\${request.nextUrl.protocol}//worklifesparring.\${host}\`
+        : wlsUrl
+      const target = new URL(publicPathname, origin)
+      target.search = search
+      return NextResponse.redirect(target, 308)
+    }
+    return NextResponse.next()
+  }`}
+  fileName="proxy.ts"
+  lang="ts"
+  highlight="8,20,22-24,34"
+/>
+
+重定向不信任请求的 URL，因为在托管方的反向代理后面，这个 URL 给出的可能既不是真实的域名，也不是真实的协议：在线上域名上，重定向使用规范地址，在其他任何地方则使用 Host 和 X-Forwarded-Proto 请求头。proxy 只处理页面：构建文件、API 路由以及任何带文件扩展名的东西，在两个域名上都一样，只有 `robots.txt` 和 `sitemap.xml` 例外，由各个域名自己响应。在我自己的电脑上，这种拆分在 `worklifesparring.localhost` 上同样有效，因为浏览器会把每个 `*.localhost` 地址都发送到本机。
+
+| 请求                                                | 响应                                            |
+| --------------------------------------------------- | ----------------------------------------------- |
+| `www.worklifesparring.ch/angebote`                  | 套餐页面，来自 `app/worklifesparring/angebote/` |
+| `worklifesparring.ch/angebote`                      | 308 重定向到 `www.worklifesparring.ch/angebote` |
+| `www.worklifesparring.ch/worklifesparring/angebote` | 308 重定向到 `www.worklifesparring.ch/angebote` |
+| `www.perspectas.ch/worklifesparring/angebote`       | 308 重定向到 `www.worklifesparring.ch/angebote` |
+| `www.perspectas.ch/privatkunden`                    | 308 重定向到 `www.worklifesparring.ch`          |
+| `www.worklifesparring.ch/projekte`                  | 404，套在本网站自己的导航栏和页脚里             |
+| `/robots.txt` 和 `/sitemap.xml`                     | 每个域名各自的版本，列出各自的页面              |
+
+根布局是两个网站共用的文档，包含正文字体、主题和平滑滚动，它的元数据属于 perspectas.ch。worklifesparring.ch 的布局替换了其中的每一个字段：标题模板、描述、Open Graph 标签、robots 规则，以及把它描述为一项带有各个套餐的专业服务的结构化数据。它的图标和分享图片是它自己文件夹里的文件，Next.js 会优先使用它们，而不是根目录里的。它的 `robots.txt` 是一个路由处理程序，因为这种文件约定只在应用的根目录下有效，而 perspectas.ch 的就在那里。还有一个全捕获路由，会把任何未知地址送到本网站自己的 404 页面，套在它自己的导航栏和页脚里；没有它，Next.js 就会显示 perspectas.ch 的 404 页面。
+
+有一处需要格外小心。服务器按内部路径渲染 worklifesparring 的页面，而浏览器显示的是公开路径，所以任何读取路径的东西，比如标出当前页面的导航栏，在两端会渲染得不一样，React 就会报告水合不匹配。因此，两个网站共用的导航栏接收一个函数，先把路径映射成它的公开形式。
+
+## 两个网站，一个 Studio
+
+两个网站都在同一个 Sanity Studio 里编辑。worklifesparring.ch 上的所有文字都在一个名为“Worklifesparring”的文档里，各个板块按页面顺序排列，打开之前都是收起的。一个板块会出现在客户可能去找它的每一个标签页下：首页上的初次沟通邀请同时出现在“Startseite”和“Check-in”两个标签页下。网站显示的每一段文字都是必填字段，代码里也没有后备内容：缺了这个文档，构建就会中止，而不是发布带空缺的页面。
+
+两个网站共有的内容只录入一次。合伙人的名字、肖像、联系方式和预约日历都来自 perspectas.ch 已在使用的团队条目，法律页面也共用同一份文字。这些经历是从 perspectas.ch 的客户评价里挑选出来的，每一条都通过引用选中，并附上一句用在首页上的话。如果这句话没有一字不差地出现在原话里，Studio 会发出警告，网站则退而使用原话的第一句：
+
+<CodeBlock
+  code={`export async function getStories(
+    picks: WlsContent["testimonials"]["stories"]
+  ): Promise<Story[]> {
+    const all = await getTestimonials()
+    return picks.flatMap(({ id, excerpt }) => {
+      const testimonial = all.find((entry) => entry._id === id)
+      if (!testimonial) return []
+      return [
+        {
+          ...testimonial,
+          excerpt: testimonial.quote.includes(excerpt)
+            ? excerpt
+            : firstSentence(testimonial.quote),
+        },
+      ]
+    })
+  }`}
+  fileName="lib/worklifesparring/data.ts"
+  lang="ts"
+  highlight="4,11-13"
+/>
+
+所以，在 perspectas.ch 上隐藏的客户评价，也会从 worklifesparring.ch 上消失。而且由于缓存的页面按它们读取的文档类型打上了标签，发布一张新肖像，就会刷新两个网站上所有显示它的页面。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/worklifesparring/offers-dark.webp",
+      frame: "browser",
+      url: "www.worklifesparring.ch/angebote",
+      alt: "深色方案下的套餐页面：带黄色句号的标题 So viel Sparring, wie du brauchst.、一段简短的导语，以及深色托盘上三张套餐卡片的顶部，带着黄色的分段条，价格已做模糊处理",
+      caption: "深色方案下的套餐。",
+    },
+    {
+      src: "/projects/worklifesparring/home-mobile.webp",
+      frame: "iphone",
+      alt: "手机上的首页：两张模糊的面孔旁是写着 Karriere- & Laufbahngestaltung 的胶囊标签，三个句子分成五行，带着各自的黄点，然后是那段文字和照片的顶部",
+      caption: "手机上的首页。",
+    },
+    {
+      src: "/projects/worklifesparring/check-in-mobile.webp",
+      frame: "iphone",
+      alt: "从手机底部升起的初次沟通面板：Mit wem möchtest du sprechen?，两张合伙人卡片，面孔和名字已做模糊处理，各带一个 Termin wählen 按钮，以及初次沟通要理清的四个问题",
+      caption: "手机上的初次沟通。",
+    },
+  ]}
+  columns={3}
+/>

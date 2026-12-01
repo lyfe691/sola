@@ -1,0 +1,353 @@
+export const source = "2657f3c7fd5d";
+
+# Diecisiete juegos pequeños y el servidor que comparten
+
+En nadlo, la agencia web de Baden donde hago mis prácticas, construí los juegos que hay dentro de la app móvil de un cliente y el servidor que hay detrás: diecisiete juegos pequeños, del ajedrez y el cuatro en raya al buscaminas, el 2048 y un juego en 3D de cruzar la carretera. La app abre los juegos de uno en uno, cada uno en su propia dirección y con los colores de la propia app. Las clasificaciones y las salas en línea funcionan sobre Nakama, un servidor de juegos de código abierto, con dos módulos de Lua míos y CockroachDB detrás, y dieciséis de los juegos no lo necesitan para jugar. Los juegos y Nakama se entregan juntos en una sola imagen de Docker. Lo construí en mayo y junio de 2026.
+
+Los juegos se hicieron para tabletas, en vertical o en horizontal, y se adaptan a cualquier pantalla, así que las imágenes de esta página los muestran a tamaño de teléfono.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/chess.webp",
+      frame: "iphone",
+      alt: "Ajedrez contra el ordenador en nivel medio, a pocas jugadas de un gambito de dama: el peón e de las blancas está seleccionado, con puntos en e3 y e4, adonde puede moverse, y el panel del ordenador lo muestra con un peón de ventaja",
+      caption: "Ajedrez contra el ordenador.",
+    },
+    {
+      src: "/projects/game-server/crossy.webp",
+      video: "/projects/game-server/crossy.mp4",
+      frame: "iphone",
+      alt: "El juego de cruzar la carretera en 3D: una gallina blanca avanza a saltos desde la salida, entre árboles y a través de carreteras con coches en ambos sentidos, mientras la puntuación sube de 0 a 16",
+      caption: "El juego de cruzar la carretera.",
+    },
+    {
+      src: "/projects/game-server/2048.webp",
+      frame: "iphone",
+      alt: "2048 con un 64, un 32 y un 16 en el tablero, con 520 puntos tras 66 movimientos",
+      caption: "2048.",
+    },
+  ]}
+  columns={3}
+/>
+
+## Una dirección por juego
+
+La app muestra un juego en un iframe que apunta a su dirección, como `/chess` o `/2048`. Los diecisiete se dividen en cinco tipos:
+
+| Tipo                       | Juegos                                                                                         | En línea                           |
+| -------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Juegos de mesa y de cartas | Ajedrez, cuatro en raya, reversi, batalla naval y un juego de cartas para cuatro               | Salas, o jugar contra el ordenador |
+| Dibujo                     | Dibujar y adivinar, para dos                                                                   | Solo salas                         |
+| Puzles                     | Sudoku, buscaminas, 2048, un juego de palabras, un puzle de unir números y un juego de memoria | Una clasificación                  |
+| Arcade                     | Snake, bloques que caen, el juego de cruzar la carretera y un juego de vuelo                   | Una clasificación                  |
+| Dados                      | Un juego de dados para hasta cuatro jugadores                                                  | Una clasificación                  |
+
+La misma dirección le dice al juego qué aspecto tener, así que la app no necesita nada más para abrir uno:
+
+| En la dirección | Define                                              | Ejemplo                             |
+| --------------- | --------------------------------------------------- | ----------------------------------- |
+| `lang`          | Uno de cuatro idiomas                               | `?lang=en`                          |
+| `accent`        | Un color de marca                                   | `?accent=0f766e`                    |
+| `theme`         | Una paleta completa para claro y oscuro, codificada | La escribe el catálogo de más abajo |
+| `scheme`        | Claro, oscuro o ambos, según el dispositivo         | `?scheme=dark`                      |
+| `room`          | Una sala a la que unirse al llegar                  | `?room=K7M2Q`                       |
+
+No empezaron siendo una sola app. Al principio cada juego era un único archivo HTML con todo incrustado, que la app del cliente integraba como marcado pegado. Eso dejó de funcionar con las primeras salas en línea: la lista de salas del ajedrez también muestra las salas abiertas en el cuatro en raya, y tocar una tiene que llevar el código de la sala al otro juego. Un archivo pegado se ejecuta sin un origen propio, así que no podía pasar el código. Por eso trasladé los juegos a una sola aplicación web con una ruta para cada uno, primero los multijugador y después el resto. Ahora, tocar una sala de otro juego cambia la ruta dentro del mismo iframe, y ese juego se une a la sala al abrirse. Cada juego sigue siendo su propia descarga, que se pide cuando se abre su dirección, así que el ajedrez nunca espera al motor 3D.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/minesweeper.webp",
+      frame: "iphone",
+      alt: "Buscaminas a los doce segundos: un claro despejado en el centro del tablero, cinco banderas en casillas que los números demuestran que son minas, y la pista Tap to reveal · long-press to flag abajo",
+      caption: "Buscaminas.",
+    },
+    {
+      src: "/projects/game-server/pairs.webp",
+      frame: "iphone",
+      alt: "El juego de memoria con cinco de ocho parejas encontradas, montañas, soles, estrellas, peces y lunas, y seis cartas todavía boca abajo, tras 8 movimientos en 13 segundos",
+      caption: "El juego de memoria.",
+    },
+    {
+      src: "/projects/game-server/tetris.webp",
+      frame: "iphone",
+      alt: "Bloques que caen, en plena partida: una pila de piezas de colores en el fondo de un pozo oscuro, las cuatro piezas siguientes en fila a la derecha y una puntuación de 288",
+      caption: "Bloques que caen.",
+    },
+  ]}
+  columns={3}
+/>
+
+## Con los colores de la app
+
+La app puede pasar su marca en uno de dos tamaños: un solo color de acento, o una paleta completa de los tokens de color de shadcn, con un conjunto para el modo claro y otro para el oscuro. Llega en la dirección cuando se abre un juego, o como un mensaje a un juego que ya está abierto, que cambia en el sitio sin recargar.
+
+<IPhone
+  src="/projects/game-server/theme.webp"
+  video="/projects/game-server/theme.mp4"
+  alt="2048 en plena partida: mientras las fichas se deslizan, la página, las casillas vacías del tablero y el botón de reinicio pasan del blanco y negro por defecto al verde azulado, luego al violeta y después al ámbar, y la paleta ámbar cambia a su conjunto oscuro"
+  caption="Paletas enviadas a mitad de partida."
+/>
+
+Todos los juegos toman su página, sus tarjetas, botones y bordes de los mismos tokens, así que una paleta llega a los diecisiete. Los tintes que marcan una casilla seleccionada o la última jugada se mezclan a partir del color principal de la paleta, así que también la siguen. Lo que hace que cada juego sea él mismo se queda como está: las fichas del 2048, los discos del cuatro en raya, el paisaje del juego en 3D. Los juegos que dibujan en un canvas o en WebGL vuelven a leer los colores cada vez que cambia la paleta o el modo claro u oscuro. Un esquema claro u oscuro fija el modo y oculta el interruptor propio del juego para cambiarlo.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/palette-dice.webp",
+      frame: "iphone",
+      alt: "El juego de dados con una paleta verde azulado: cinco dados tras la primera tirada, un botón Roll again verde azulado con 2 restantes, y la hoja de puntuación para dos jugadores con la columna de Player 1 teñida de verde azulado",
+      caption: "El juego de dados.",
+    },
+    {
+      src: "/projects/game-server/palette-connect4.webp",
+      frame: "iphone",
+      alt: "Cuatro en raya contra el ordenador con la misma paleta verde azulado: la página y los huecos vacíos teñidos de verde azulado, los discos rojos y amarillos sin cambios",
+      caption: "Cuatro en raya.",
+    },
+    {
+      src: "/projects/game-server/palette-sudoku.webp",
+      frame: "iphone",
+      alt: "Sudoku con la misma paleta verde azulado: la casilla seleccionada y su fila, columna y caja teñidas, las teclas numéricas en verde azulado pálido y el botón de reinicio en verde azulado",
+      caption: "Sudoku.",
+    },
+  ]}
+  columns={3}
+/>
+
+Los enlaces no hay que escribirlos a mano. El servidor tiene una página de catálogo que los jugadores nunca ven: eliges un idioma, un esquema y un acento o pegas un tema de shadcn, lo ves en un juego en una vista previa junto a los controles y copias el enlace de cada juego, que lleva dentro la paleta completa. Un asistente también puede convertir uno o dos colores de marca en un prompt para ChatGPT, cuya respuesta se pega de vuelta directamente.
+
+## Jugar sin Nakama
+
+Una vez cargado, un juego funciona por completo en el dispositivo, y dieciséis de los diecisiete no necesitan nada más para jugar. Los once sin salas guardan sus puntuaciones en el dispositivo, todos los juegos de mesa y de cartas tienen un rival controlado por el ordenador, y solo el juego de dibujar y adivinar necesita a una segunda persona en línea.
+
+Una partida terminada envía su puntuación a la clasificación de ese juego. Cuando no se puede llegar a Nakama, la puntuación espera en el dispositivo, y la próxima vez que cualquiera de los juegos llega a Nakama, se envían también las puntuaciones pendientes.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/offline-gameover.webp",
+      frame: "iphone",
+      alt: "Bloques que caen después de que la pila llegara arriba: una tarjeta que dice A new best., You raised your high score., una puntuación y un récord de 286, y los botones Play again y Leaderboard",
+      caption: "La puntuación espera.",
+    },
+    {
+      src: "/projects/game-server/offline-leaderboard.webp",
+      frame: "iphone",
+      alt: "El diálogo de la clasificación, que dice Couldn't reach the leaderboard., con un botón Try again, y el jugador Player_4F2A abajo con botones para cambiar el nombre y cambiar de jugador",
+      caption: "La clasificación lo dice.",
+    },
+  ]}
+  columns={2}
+/>
+
+Nadie inicia sesión. Varias personas pueden compartir un dispositivo, cada una con su propio nombre, y cada nombre tiene un ID propio en ese dispositivo, que Nakama acepta como inicio de sesión por dispositivo. Así, cada jugador tiene su propia cuenta y su propio puesto en las clasificaciones. Cambiar de nombre mueve tu récord en la clasificación del juego al nombre nuevo, y si Nakama dice que el nombre está ocupado, vuelve el anterior.
+
+Una misma imagen también funciona con partes de Nakama desactivadas, para una instalación que quiera los juegos sin clasificaciones o sin salas. El contenedor lee dos interruptores al arrancar, y un tercero apaga los dos a la vez:
+
+| Desactivado     | Qué cambia                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Clasificaciones | Los botones de récords y las clasificaciones desaparecen de los juegos para un jugador                             |
+| Multijugador    | Los juegos de mesa y de cartas solo se juegan contra el ordenador, y dibujar y adivinar aparece como no disponible |
+| Ambos           | Los nombres de jugador y la lista de jugadores también desaparecen                                                 |
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/offline-lobby.webp",
+      frame: "iphone",
+      alt: "Ajedrez con las salas desactivadas: la tarjeta del juego, que dice Play against the computer., y un único botón Vs computer, sin lista de salas ni nada para crear una sala",
+      caption: "Ajedrez, solo contra el ordenador.",
+    },
+    {
+      src: "/projects/game-server/offline-drawguess.webp",
+      frame: "iphone",
+      alt: "Dibujar y adivinar con las salas desactivadas: un icono de señal tachado y el mensaje Not available in this deployment, This game needs online features, which are turned off here.",
+      caption: "Dibujar y adivinar, no disponible.",
+    },
+  ]}
+  columns={2}
+/>
+
+## Contra el ordenador
+
+El ajedrez, el cuatro en raya y el reversi tienen cada uno su propia búsqueda, que se ejecuta en un Web Worker para que el tablero siga respondiendo a los toques mientras el ordenador piensa. Va profundizando de jugada en jugada hasta alcanzar su profundidad o agotar su tiempo, y la dificultad fija ambos:
+
+| Juego          | Fácil                            | Medio                            | Difícil                                |
+| -------------- | -------------------------------- | -------------------------------- | -------------------------------------- |
+| Ajedrez        | 2 jugadas de profundidad, 250 ms | 4 jugadas de profundidad, 700 ms | Toda la profundidad que permitan 2,2 s |
+| Cuatro en raya | 2 jugadas de profundidad, 150 ms | 6 jugadas de profundidad, 500 ms | 10 jugadas de profundidad, 1,2 s       |
+| Reversi        | 2 jugadas de profundidad, 200 ms | 5 jugadas de profundidad, 600 ms | 8 jugadas de profundidad, 1,5 s        |
+
+Aquí, una jugada es el turno de un bando. Los niveles más fáciles también dejan sitio al azar: el ajedrez en fácil elige entre las jugadas que quedan a 80 centipeones o menos de la mejor, menos de un peón, y el cuatro en raya y el reversi añaden un pequeño empujón aleatorio a la puntuación de cada jugada en fácil y en medio. El cuatro en raya mira primero las columnas centrales y el reversi las esquinas, lo que permite a la búsqueda podar más ramas.
+
+<IPhone
+  src="/projects/game-server/connect4.webp"
+  video="/projects/game-server/connect4.mp4"
+  alt="Cuatro en raya contra el ordenador en nivel medio: se dejan caer discos rojos columna a columna, el ordenador responde a cada uno con un disco amarillo un momento después, y las filas de abajo se van llenando"
+  caption="Cuatro en raya en nivel medio."
+/>
+
+El ordenador de la batalla naval no busca. En fácil dispara al azar, en medio sigue un impacto a lo largo de la línea del barco, y en difícil además rastrea siguiendo un patrón de tablero de ajedrez y se salta el agua alrededor de los barcos hundidos, donde las reglas no permiten ningún otro barco. En el juego de cartas, jugadores controlados por el ordenador ocupan los asientos vacíos.
+
+## Cómo está hecho
+
+Los juegos son una sola app de Vite en React 19 y TypeScript estricto, con shadcn sobre Base UI y Tailwind para las partes compartidas. Cada juego vive en su propia carpeta con un pequeño manifiesto: su logo, su color y una función que lo carga. Añadir un juego es esa carpeta, una línea en el registro y su nombre y su eslogan en los cuatro idiomas, más una línea en el servidor si tiene clasificación o salas. Un kit compartido reúne lo que tienen en común los juegos para un jugador: el bucle del juego, las capas superpuestas, los ajustes, la clasificación y la lista de jugadores. Dentro de eso, cada juego dibuja como mejor le va: el DOM para los tableros y las cartas, un canvas 2D para snake, los bloques que caen, el juego de vuelo y la pizarra de dibujo, y three.js para el juego de cruzar la carretera. Todos los sonidos se sintetizan en el navegador, así que los juegos no incluyen archivos de audio. Hay 143 pruebas de Vitest que cubren los motores de los juegos, el manejo de las paletas y los interruptores en línea.
+
+### Salas entre todos los juegos
+
+Nakama mantiene una partida en memoria y retransmite sus mensajes, así que ningún juego tiene código de servidor propio. Lo que necesitaba de mí era una única lista de salas abiertas que todos los juegos pudieran leer. `mp_lobby.lua` la guarda como filas en el almacenamiento de Nakama que solo el servidor puede leer o escribir, y los juegos llegan a ella a través de cinco llamadas que comprueban cada campo: registrar una sala, buscar una por su código, actualizar cuántos asientos están ocupados, eliminarla y listarlas todas.
+
+Un código de sala son cinco caracteres de un conjunto sin 0, O, 1, I ni B, que se confunden con facilidad. La lista deja fuera las salas de más de treinta minutos, las de juegos que no conoce y las que están llenas. Tampoco entrega nunca la partida en sí: unirse pasa por la búsqueda por código, que vuelve a comprobar la antigüedad de la sala en ese momento. Abreviado de la llamada que lista las salas:
+
+<CodeBlock
+  code={`for _, entry in ipairs(results) do
+    local raw = entry.value
+    local val = (type(raw) == "table") and raw or {}
+    local seats = sanitize_seats(val.seats)
+    local filled = sanitize_filled(val.filled, seats)
+    if type(val.match_id) == "string"
+      and type(val.ts) == "number"
+      and (now - val.ts) <= MP_ROOMS_TTL_MS
+      and val.game and ALLOWED_GAMES[val.game]
+      and filled < seats then
+      out[#out + 1] = {
+        game = val.game,
+        code = entry.key,
+        tc = val.tc or "",
+        host = val.host or "",
+        ts = val.ts,
+        seats = seats,
+        filled = filled,
+      }
+    end
+  end`}
+  fileName="nakama/modules/mp_lobby.lua"
+  lang="lua"
+  highlight="8-10"
+/>
+
+Cada lobby pide la lista cada cuatro segundos mientras está en pantalla, y muestra las salas de su propio juego o las de todos.
+
+### Quién decide una jugada
+
+Como Nakama solo retransmite, los juegos acuerdan entre ellos qué palabra cuenta, y eso depende de lo que cada jugador puede ver:
+
+| Juego                            | Quién decide                                                | Por qué                                                                                                                   |
+| -------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Ajedrez, cuatro en raya, reversi | Los juegos de los dos jugadores, que comprueban cada jugada | Los dos ven todo el tablero, así que cada uno ejecuta su propio motor                                                     |
+| Batalla naval                    | El jugador que recibe el disparo                            | Las flotas nunca se envían, así que solo el juego del defensor sabe si un disparo acierta                                 |
+| Dibujar y adivinar               | Quien dibuja                                                | Solo el juego de quien dibuja conoce la palabra, así que comprueba los intentos, revela pistas, puntúa y termina el turno |
+| El juego de cartas para cuatro   | El jugador que abrió la sala                                | Su juego reparte y aplica las reglas, y envía a cada jugador una vista que solo contiene su propia mano                   |
+
+Ningún mensaje decide quién empieza: los dos juegos comparan los ID de ambos jugadores, y empieza el menor, así que se ponen de acuerdo sin preguntarse. Un jugador que se desconecta y vuelve pide al otro lado la partida hasta ese momento y la reconstruye, junto con los relojes en los juegos con tiempo.
+
+### Puntuaciones que esperan a Nakama
+
+Cuando una puntuación no se puede escribir, va a una cola en el almacenamiento local, que guarda las cincuenta últimas. Cada entrada lleva su clasificación y en qué sentido cuenta esa clasificación, así que cualquier juego puede enviar las puntuaciones de cualquier otro. Al vaciar la cola solo se envía la mejor puntuación pendiente de cada clasificación: ocho clasificaciones cuentan hacia arriba y tres hacia abajo, el menor número de movimientos en el juego de memoria y el menor tiempo en el buscaminas y el sudoku, y en el juego de memoria el tiempo desempata entre partidas con los mismos movimientos.
+
+<CodeBlock
+  code={`export function drainQueue(): Entry[] {
+    const q = readQueue();
+    if (q.length === 0) return [];
+    writeQueue([]);
+    const optimal = new Map<string, Entry>();
+    for (const e of q) {
+      const prev = optimal.get(e.leaderboardId);
+      if (!prev || isBetter(e, prev)) optimal.set(e.leaderboardId, e);
+    }
+    return Array.from(optimal.values());
+  }
+  function isBetter(a: Entry, b: Entry): boolean {
+    if (a.sort === 'asc') {
+      if (a.score !== b.score) return a.score < b.score;
+      return a.subscore < b.subscore;
+    }
+    if (a.score !== b.score) return a.score > b.score;
+    return a.subscore > b.subscore;
+  }`}
+  fileName="app/src/nakama/queue.ts"
+  lang="ts"
+  highlight="8,13-15"
+/>
+
+### Una paleta, comprobada antes de aplicarse
+
+Todo lo que llega, en la dirección o en un mensaje, pasa por una sola función antes de dibujar nada. La paleta se aplica como una única hoja de estilos inyectada, con una regla para claro y otra para oscuro, así que `sanitizeTokens` conserva solo los 25 tokens que una marca puede definir y descarta cualquier valor que pudiera salirse de su declaración: puntos y coma, llaves, comillas, barras invertidas, aperturas de comentario, corchetes angulares o cualquier cosa de más de 64 caracteres. Cada superficie viene emparejada con su color de texto, y una pareja que llega a medias se descarta entera, para que un fondo de marca nunca quede bajo el texto por defecto. Un acento solo también define el anillo de foco y elige texto blanco o casi negro para los botones según lo claro que sea.
+
+<CodeBlock
+  code={`export function composeTheme(intent: ThemeIntent): ComposedTheme {
+    const rawLight = sanitizeTokens(intent.light ?? {})
+    const rawDark = sanitizeTokens(intent.dark ?? {})
+    const hasPalette = Object.keys(rawLight).length > 0 || Object.keys(rawDark).length > 0
+    const palLight = lockUnpairedSurfaces(rawLight)
+    const palDark = lockUnpairedSurfaces(rawDark)
+    const accent = normalizeAccent(intent.accent)
+    let light: TokenMap = { ...palLight }
+    let dark: TokenMap = { ...palDark }
+    if (accent) {
+      const fg = accentForeground(accent)
+      const derived: TokenMap = {
+        "--primary": accent, "--ring": accent,
+        "--sidebar-primary": accent, "--sidebar-ring": accent,
+        "--primary-foreground": fg, "--sidebar-primary-foreground": fg,
+      }
+      light = { ...derived, ...light }
+      dark = { ...derived, ...dark }
+    }
+    const mode = hasPalette ? "full" : accent ? "accent" : null
+    return { mode, light, dark }
+  }`}
+  fileName="app/src/theme-tokens.ts"
+  lang="ts"
+  highlight="2-3,5-6,17-18"
+/>
+
+### Una sola imagen
+
+Una etiqueta con la forma `vYYYY.MM.NNN` inicia un workflow de GitHub Actions que construye la imagen y la sube al registro de contenedores de GitHub, y el servidor donde corre se actualiza descargándola. La imagen contiene los juegos compilados detrás de nginx, y Nakama con sus módulos de Lua, y supervisord mantiene en marcha a ambos. CockroachDB corre en su propio contenedor al lado, y su volumen conserva las clasificaciones y las salas a través de cada actualización. El binario de Nakama se copia de la imagen oficial de Heroic Labs sobre una base Debian, porque no funciona con la musl de Alpine. Abreviado:
+
+<CodeBlock
+  code={`FROM node:24-alpine AS build
+  WORKDIR /build
+  COPY app/package.json app/package-lock.json ./app/
+  RUN npm --prefix app ci --no-audit --no-fund
+  COPY app ./app
+  # Sentinel base — the container rewrites /__BASE__/ to BASE_PATH at start.
+  RUN VITE_BASE=/__BASE__/ npm --prefix app run build
+  # Debian (glibc) base — the Nakama binary is glibc-linked and won't run on musl.
+  FROM nginx:1.27 AS runtime
+  COPY --from=heroiclabs/nakama:3.22.0 /nakama/nakama /usr/local/bin/nakama
+  COPY nakama/modules /nakama/data/modules
+  COPY --from=build /build/app/dist /opt/spa`}
+  fileName="production.Dockerfile"
+  lang="dockerfile"
+  highlight="7,10-11"
+/>
+
+El build no puede saber bajo qué ruta se servirán los juegos, así que compila contra un marcador de posición que el contenedor reescribe con la ruta real al arrancar. En cada arranque reconstruye los archivos servidos a partir de una copia intacta, así que un reinicio nunca los reescribe dos veces. El mismo arranque escribe los ajustes para el navegador —la dirección de Nakama y los dos interruptores— en un pequeño `config.js`, espera a la base de datos, ejecuta las migraciones de Nakama y cede el control a supervisord. Así, una sola imagen sirve cualquier ruta con cualquier combinación de interruptores sin recompilar, y su comprobación de estado pregunta tanto a Nakama como a nginx si están activos.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/dark-battleship.webp",
+      frame: "iphone",
+      alt: "Batalla naval contra el ordenador en el tema oscuro: las aguas enemigas arriba, con los impactos en naranja y los fallos como anillos, y la propia flota del jugador abajo con los impactos del ordenador",
+      caption: "Batalla naval, en oscuro.",
+    },
+    {
+      src: "/projects/game-server/dark-bumble.webp",
+      frame: "iphone",
+      alt: "La pantalla de inicio del juego de vuelo en el tema oscuro: una tarjeta oscura sobre un jardín en pixel art, con una abeja en un marco redondo, la mejor puntuación, el nombre del jugador, la abeja elegida y un botón verde Play",
+      caption: "El juego de vuelo.",
+    },
+    {
+      src: "/projects/game-server/dark-trail.webp",
+      frame: "iphone",
+      alt: "La pantalla de inicio del puzle de unir números en el tema oscuro: un camino trazado a través de los números 1, 2 y 3, la línea Connect the numbers. Fill every cell., Puzzle 1 y un botón Play",
+      caption: "El puzle de unir números.",
+    },
+  ]}
+  columns={3}
+/>

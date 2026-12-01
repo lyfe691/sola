@@ -1,0 +1,353 @@
+export const source = "2657f3c7fd5d";
+
+# 17 本の小さなゲームと、それらが共有するサーバー
+
+私がインターンシップをしている、バーデンのウェブ制作会社 nadlo で、あるクライアントのモバイルアプリに入るゲームと、その裏側のサーバーを作りました。チェスや四目並べから、マインスイーパー、2048、3D の道路横断ゲームまで、17 本の小さなゲームです。アプリはゲームを 1 本ずつ、それぞれ専用のアドレスで、アプリ自身の配色のまま開きます。ランキングとオンラインのルームは、オープンソースのゲームサーバー Nakama の上で動き、そこに私の書いた 2 つの Lua モジュールと、その後ろの CockroachDB が加わります。17 本のうち 16 本は、遊ぶだけなら Nakama を必要としません。ゲームと Nakama は、ひとつの Docker イメージにまとめて配布されます。制作したのは 2026 年の 5 月と 6 月です。
+
+ゲームは縦向きでも横向きでも使えるタブレット向けに作りましたが、どの画面にも収まるので、ここではスマートフォンの大きさで見せています。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/chess.webp",
+      frame: "iphone",
+      alt: "ミディアムでの、コンピューターとのチェス。クイーンズ・ギャンビットで数手進んだところです：白の e ポーンが選択され、動ける e3 と e4 に点が付き、コンピューターのパネルはポーン 1 つぶんリードしていることを示しています",
+      caption: "コンピューターとのチェス。",
+    },
+    {
+      src: "/projects/game-server/crossy.webp",
+      video: "/projects/game-server/crossy.mp4",
+      frame: "iphone",
+      alt: "3D の道路横断ゲーム：白いニワトリがスタートから跳ねて進み、木々の間を抜け、両方向から車が来る道路を渡っていき、スコアが 0 から 16 へ上がっていきます",
+      caption: "道路横断ゲーム。",
+    },
+    {
+      src: "/projects/game-server/2048.webp",
+      frame: "iphone",
+      alt: "盤面に 64、32、16 がある 2048。66 手で 520 点です",
+      caption: "2048。",
+    },
+  ]}
+  columns={3}
+/>
+
+## ゲームごとに、ひとつのアドレス
+
+アプリは、`/chess` や `/2048` のようなゲームのアドレスを指す iframe の中にゲームを表示します。17 本は 5 つの種類に分かれます。
+
+| 種類                       | ゲーム                                                                   | オンライン                           |
+| -------------------------- | ------------------------------------------------------------------------ | ------------------------------------ |
+| ボードゲームとカードゲーム | チェス、四目並べ、リバーシ、海戦ゲーム、4 人用のカードゲーム             | ルーム、またはコンピューターとの対戦 |
+| お絵描き                   | 2 人で遊ぶお絵描き当てゲーム                                             | ルームのみ                           |
+| パズル                     | 数独、マインスイーパー、2048、言葉のゲーム、数字をつなぐパズル、神経衰弱 | ランキング                           |
+| アーケード                 | スネーク、落ちものパズル、道路横断ゲーム、空を飛ぶゲーム                 | ランキング                           |
+| サイコロ                   | 最大 4 人で遊べるサイコロゲーム                                          | ランキング                           |
+
+同じアドレスがゲームの見た目も伝えるので、アプリはほかに何も用意しなくてもゲームを始められます。
+
+| アドレス内の指定 | 設定するもの                                       | 例                         |
+| ---------------- | -------------------------------------------------- | -------------------------- |
+| `lang`           | 4 つの言語のうちの 1 つ                            | `?lang=en`                 |
+| `accent`         | ブランドカラー 1 色                                | `?accent=0f766e`           |
+| `theme`          | ライトとダークのパレット一式を、エンコードしたもの | 下のカタログが書き出します |
+| `scheme`         | ライト、ダーク、または端末に合わせて両方           | `?scheme=dark`             |
+| `room`           | 開いたときに参加するルーム                         | `?room=K7M2Q`              |
+
+最初からひとつのアプリだったわけではありません。はじめは、どのゲームもすべてをインライン化した 1 つの HTML ファイルで、クライアントのアプリはそれをマークアップとして貼り付けて埋め込んでいました。それが、最初のオンラインのルームで行き詰まりました。チェスのルーム一覧には四目並べで開かれたルームも表示され、それをタップしたら、ルームのコードをもう一方のゲームへ引き継がなければなりません。貼り付けたファイルは自分のオリジンを持たずに動くので、コードを渡すことができませんでした。そこで、ゲームを、それぞれのルートを持つ 1 つのウェブアプリに移しました。マルチプレイヤーのゲームを先に、残りをそのあとにです。いまでは、別のゲームのルームをタップすると同じ iframe の中でルートが変わり、そのゲームは開くと同時にルームに参加します。それでもゲームはそれぞれ別々にダウンロードされ、アドレスが開かれたときに取得されるので、チェスが 3D エンジンを待つことはありません。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/minesweeper.webp",
+      frame: "iphone",
+      alt: "始めて 12 秒のマインスイーパー：盤面の中央から開けた空き地と、数字から地雷だと分かるマスに立てた 5 本の旗があり、下端には Tap to reveal · long-press to flag というヒントがあります",
+      caption: "マインスイーパー。",
+    },
+    {
+      src: "/projects/game-server/pairs.webp",
+      frame: "iphone",
+      alt: "8 組のうち 5 組（山、太陽、星、魚、月）が見つかり、6 枚のカードがまだ伏せられている神経衰弱。13 秒で 8 手です",
+      caption: "神経衰弱。",
+    },
+    {
+      src: "/projects/game-server/tetris.webp",
+      frame: "iphone",
+      alt: "プレイ中の落ちものパズル：暗い井戸の底に色とりどりのピースが積み重なり、右側に次の 4 つのピースが並び、スコアは 288 です",
+      caption: "落ちものパズル。",
+    },
+  ]}
+  columns={3}
+/>
+
+## アプリの配色で
+
+アプリは自分のブランドを、2 つの大きさのどちらかで渡せます。アクセントカラー 1 色か、ライト用とダーク用の 1 組ずつからなる、shadcn のカラートークンのパレット一式です。それはゲームを開くときにアドレスで届くか、すでに開いているゲームへのメッセージとして届き、その場合ゲームは再読み込みせずに、その場で変わります。
+
+<IPhone
+  src="/projects/game-server/theme.webp"
+  video="/projects/game-server/theme.mp4"
+  alt="プレイ中の 2048：タイルがスライドする間に、ページ、盤面の空きマス、リスタートボタンが、既定の白黒からティール、続いてバイオレット、そしてアンバーに変わり、アンバーのパレットがダーク用の組に切り替わります"
+  caption="ゲームの途中で送られるパレット。"
+/>
+
+どのゲームも、ページ、カード、ボタン、枠線を同じトークンから描くので、1 つのパレットが 17 本すべてに行き渡ります。選択したマスや直前の手を示す色合いは、パレットのメインカラーから混ぜて作るので、これも追随します。それぞれのゲームらしさを作るものは、そのまま残ります。2048 のタイル、四目並べの円盤、3D のゲームの風景です。canvas や WebGL で描くゲームは、パレットやライト・ダークのモードが変わるたびに、色を読み直します。scheme にライトかダークを指定するとモードが固定され、ゲーム自身のモード切り替えは隠れます。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/palette-dice.webp",
+      frame: "iphone",
+      alt: "ティールのパレットのサイコロゲーム：最初に振ったあとの 5 個のサイコロ、残り 2 回と表示されたティールの Roll again ボタン、2 人用のスコアカードがあり、Player 1 の列がティールに色づいています",
+      caption: "サイコロゲーム。",
+    },
+    {
+      src: "/projects/game-server/palette-connect4.webp",
+      frame: "iphone",
+      alt: "同じティールのパレットでの、コンピューターとの四目並べ：ページと空いた穴はティールに色づき、赤と黄の円盤はそのままです",
+      caption: "四目並べ。",
+    },
+    {
+      src: "/projects/game-server/palette-sudoku.webp",
+      frame: "iphone",
+      alt: "同じティールのパレットの数独：選択したマスと、その行、列、ボックスが色づき、数字キーは淡いティール、リスタートボタンはティールです",
+      caption: "数独。",
+    },
+  ]}
+  columns={3}
+/>
+
+リンクを手で書く必要はありません。サーバーには、プレイヤーの目には触れないカタログページがあります。言語、scheme、アクセントを選ぶか、shadcn のテーマを貼り付けると、操作パネルの横のプレビューでゲームにどう映るかを確かめられ、パレット全体を中に含んだ各ゲームのリンクをコピーできます。ウィザードを使えば、1〜2 色のブランドカラーを ChatGPT 向けのプロンプトにすることもでき、その返答はそのまま貼り戻せます。
+
+## Nakama なしで遊ぶ
+
+ゲームは一度読み込まれると完全に端末の上で動き、17 本のうち 16 本は、遊ぶのにそれ以上何も必要としません。ルームのない 11 本はスコアを端末に保存し、ボードゲームとカードゲームにはどれもコンピューターの対戦相手がいて、オンラインでもう 1 人を必要とするのはお絵描き当てゲームだけです。
+
+ゲームが終わると、スコアがそのゲームのランキングに送られます。Nakama に届かないときはスコアが端末で待ち、次にどれかのゲームが Nakama につながったときに、待っていたスコアもあわせて送られます。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/offline-gameover.webp",
+      frame: "iphone",
+      alt: "積み上がったブロックが上端に届いたあとの落ちものパズル：「A new best.」「You raised your high score.」と書かれたカードに、286 のスコアとベスト、Play again と Leaderboard のボタンがあります",
+      caption: "スコアは待ちます。",
+    },
+    {
+      src: "/projects/game-server/offline-leaderboard.webp",
+      frame: "iphone",
+      alt: "Couldn't reach the leaderboard. と表示されたランキングのダイアログに Try again ボタンがあり、下端にはプレイヤー Player_4F2A と、名前を変えるボタンとプレイヤーを切り替えるボタンがあります",
+      caption: "ランキングがそれを伝えます。",
+    },
+  ]}
+  columns={2}
+/>
+
+誰もログインはしません。1 台の端末を何人かで、それぞれ自分の名前で共有でき、名前ごとにその端末上で専用の ID があって、Nakama はそれをデバイスログインとして受け付けます。そのため、どのプレイヤーにも自分のアカウントと、ランキング上の自分の位置があります。名前を変えると、そのゲームのランキングにある記録が新しい名前に移り、Nakama がその名前は使われていると返すと、元の名前に戻ります。
+
+同じイメージは、Nakama の一部をオフにしても動きます。ランキングなし、あるいはルームなしでゲームを使いたい導入先のためです。コンテナは起動時に 2 つのスイッチを読み、3 つ目のスイッチで両方を一度にオフにできます。
+
+| オフにするもの   | 変わること                                                                                               |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
+| ランキング       | 1 人用のゲームから、ハイスコアのボタンとランキングがなくなります                                         |
+| マルチプレイヤー | ボードゲームとカードゲームはコンピューターとの対戦だけになり、お絵描き当てゲームは利用不可と表示されます |
+| 両方             | プレイヤー名と名簿もなくなります                                                                         |
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/offline-lobby.webp",
+      frame: "iphone",
+      alt: "ルームをオフにしたチェス：Play against the computer. と書かれたゲームのカードに Vs computer ボタンが 1 つだけあり、ルーム一覧もルームを作る手段もありません",
+      caption: "コンピューター対戦だけのチェス。",
+    },
+    {
+      src: "/projects/game-server/offline-drawguess.webp",
+      frame: "iphone",
+      alt: "ルームをオフにしたお絵描き当てゲーム：斜線の入った電波のアイコンと、Not available in this deployment、This game needs online features, which are turned off here. というメッセージがあります",
+      caption: "利用できないお絵描き当てゲーム。",
+    },
+  ]}
+  columns={2}
+/>
+
+## コンピューターとの対戦
+
+チェス、四目並べ、リバーシには、それぞれ独自の探索があります。探索は Web Worker で動くので、コンピューターが考えている間も、盤面はタップに反応し続けます。探索は、決められた深さに達するか時間切れになるまで 1 手ずつ深く読んでいき、難易度がその両方を決めます。
+
+| ゲーム   | イージー           | ミディアム         | ハード                   |
+| -------- | ------------------ | ------------------ | ------------------------ |
+| チェス   | 2 手の深さ、250 ms | 4 手の深さ、700 ms | 2.2 秒で読めるところまで |
+| 四目並べ | 2 手の深さ、150 ms | 6 手の深さ、500 ms | 10 手の深さ、1.2 秒      |
+| リバーシ | 2 手の深さ、200 ms | 5 手の深さ、600 ms | 8 手の深さ、1.5 秒       |
+
+ここでいう 1 手は、片方の番 1 回ぶんです。易しいレベルでは、偶然の入る余地も残しています。イージーのチェスは、最善手から 80 センチポーン（ポーン 1 つぶんに満たない差）以内の手の中から選び、四目並べとリバーシは、イージーとミディアムで各手の評価にランダムな揺らぎを加えます。四目並べは中央の列から、リバーシは隅から先に調べるので、探索はより多くの枝を刈り込めます。
+
+<IPhone
+  src="/projects/game-server/connect4.webp"
+  video="/projects/game-server/connect4.mp4"
+  alt="ミディアムでの、コンピューターとの四目並べ：赤い円盤を 1 列ずつ落としていくと、コンピューターが少し遅れて、それぞれに黄色い円盤で応じ、下の段が埋まっていきます"
+  caption="ミディアムの四目並べ。"
+/>
+
+海戦ゲームのコンピューターは探索をしません。イージーではランダムに撃ち、ミディアムでは命中したら船の並びに沿って追い、ハードではさらに市松模様に狙って探し、沈めた船の周りの海域は飛ばします。ルール上、そこにほかの船は置けないからです。カードゲームでは、空いた席をコンピューターのプレイヤーが埋めます。
+
+## 実装
+
+ゲームは React 19 と strict な TypeScript で書いた 1 つの Vite アプリで、共通部分には Base UI 上の shadcn と Tailwind を使っています。ゲームはそれぞれ専用のフォルダーにあり、小さなマニフェストを持っています。ロゴ、色、そしてゲームを読み込む関数です。ゲームを 1 本追加するのに必要なのは、そのフォルダーと、レジストリへの 1 行、4 つの言語での名前とキャッチフレーズで、ランキングかルームがあるなら、サーバーにも 1 行加えます。1 人用のゲームに共通するものは、共有のキットにまとめています。ゲームループ、オーバーレイ、設定、ランキング、プレイヤーの名簿です。その中で、各ゲームは自分に合った方法で描きます。盤面やカードには DOM、スネーク、落ちものパズル、空を飛ぶゲーム、お絵描きのボードには 2D の canvas、道路横断ゲームには three.js です。音はすべてブラウザの中で合成しているので、ゲームに音声ファイルは含まれていません。143 個の Vitest のテストが、ゲームエンジン、パレットの扱い、オンライン機能のスイッチをカバーしています。
+
+### すべてのゲームにまたがるルーム
+
+Nakama はマッチをメモリに保持してそのメッセージを中継するので、どのゲームにも専用のサーバーコードはありません。私の側で必要だったのは、どのゲームからも読める、募集中のルームの一覧 1 つでした。`mp_lobby.lua` はそれを、サーバーだけが読み書きできる Nakama のストレージの行として保持し、ゲームはすべての項目を検査する 5 つの呼び出しを通じてそこにアクセスします。ルームの登録、コードによる検索、埋まった席の数の更新、削除、そして一覧の取得です。
+
+ルームのコードは、読み間違えやすい 0、O、1、I、B を除いた文字から選んだ 5 文字です。一覧には、30 分より古いルーム、知らないゲームのルーム、満員のルームは載りません。マッチそのものを渡すこともありません。参加は検索を通して行われ、検索はその時点でルームの古さをもう一度確かめます。一覧を返す呼び出しから抜粋：
+
+<CodeBlock
+  code={`for _, entry in ipairs(results) do
+    local raw = entry.value
+    local val = (type(raw) == "table") and raw or {}
+    local seats = sanitize_seats(val.seats)
+    local filled = sanitize_filled(val.filled, seats)
+    if type(val.match_id) == "string"
+      and type(val.ts) == "number"
+      and (now - val.ts) <= MP_ROOMS_TTL_MS
+      and val.game and ALLOWED_GAMES[val.game]
+      and filled < seats then
+      out[#out + 1] = {
+        game = val.game,
+        code = entry.key,
+        tc = val.tc or "",
+        host = val.host or "",
+        ts = val.ts,
+        seats = seats,
+        filled = filled,
+      }
+    end
+  end`}
+  fileName="nakama/modules/mp_lobby.lua"
+  lang="lua"
+  highlight="8-10"
+/>
+
+各ロビーは、画面に表示されている間 4 秒ごとに一覧を問い合わせ、自分のゲームのルームか、すべてのゲームのルームを表示します。
+
+### 手を決めるのは誰か
+
+Nakama は中継するだけなので、誰の判断を正とするかはゲーム同士で決めます。それは、各プレイヤーが何を見てよいかによって変わります。
+
+| ゲーム                     | 決めるのは                                             | 理由                                                                                                                   |
+| -------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| チェス、四目並べ、リバーシ | 両プレイヤーのゲーム。それぞれがすべての手を検査します | どちらも盤面全体が見えるので、それぞれが自分のエンジンを動かします                                                     |
+| 海戦ゲーム                 | 撃たれている側のプレイヤー                             | 艦隊の配置は送られないので、命中したかどうかは守る側のゲームにしか分かりません                                         |
+| お絵描き当てゲーム         | 描いている人                                           | お題の言葉を知っているのは描く人のゲームだけなので、そのゲームが回答の判定、ヒントの公開、採点、ターンの終了を行います |
+| 4 人用のカードゲーム       | ルームを開いたプレイヤー                               | そのゲームがカードを配ってルールを進め、各プレイヤーに、そのプレイヤーの手札だけを含む画面を送ります                   |
+
+先手を決めるメッセージはありません。両方のゲームが 2 人のプレイヤーの ID を比べ、小さいほうが先手になるので、互いに尋ねなくても一致します。接続が切れて戻ってきたプレイヤーは、それまでの対局を相手側に求めて組み立て直し、時間制限のあるゲームでは持ち時間も復元します。
+
+### Nakama を待つスコア
+
+スコアを書き込めないときは、ローカルストレージのキューに入り、キューは直近の 50 件を保持します。各エントリーは、自分のランキングと、そのランキングがどちら向きに数えるかを持っているので、どのゲームもほかのゲームのスコアを送れます。キューを空にするときは、ランキングごとに、待っているスコアのうち最良のものだけを送ります。8 つのランキングは大きいほうが上位で、3 つは小さいほうが上位です。神経衰弱は手数の少なさ、マインスイーパーと数独はタイムの速さで競い、神経衰弱で手数が同じときはタイムで順位を決めます。
+
+<CodeBlock
+  code={`export function drainQueue(): Entry[] {
+    const q = readQueue();
+    if (q.length === 0) return [];
+    writeQueue([]);
+    const optimal = new Map<string, Entry>();
+    for (const e of q) {
+      const prev = optimal.get(e.leaderboardId);
+      if (!prev || isBetter(e, prev)) optimal.set(e.leaderboardId, e);
+    }
+    return Array.from(optimal.values());
+  }
+  function isBetter(a: Entry, b: Entry): boolean {
+    if (a.sort === 'asc') {
+      if (a.score !== b.score) return a.score < b.score;
+      return a.subscore < b.subscore;
+    }
+    if (a.score !== b.score) return a.score > b.score;
+    return a.subscore > b.subscore;
+  }`}
+  fileName="app/src/nakama/queue.ts"
+  lang="ts"
+  highlight="8,13-15"
+/>
+
+### 適用する前に検査するパレット
+
+アドレスで届いたものも、メッセージで届いたものも、何かが描画される前に 1 つの関数を通ります。パレットは、ライト用とダーク用のルールを 1 つずつ持つ、注入した 1 枚のスタイルシートとして適用されるので、`sanitizeTokens` はブランドが設定してよい 25 個のトークンだけを残し、宣言の外へはみ出すおそれのある値を捨てます。セミコロン、波括弧、引用符、バックスラッシュ、コメントの開始記号、山括弧を含むもの、あるいは 64 文字より長いものです。各サーフェスは文字色と対になっていて、片方しか設定されていない対はまるごと捨てられるので、ブランドの背景の上に既定の文字色が載ることはありません。アクセントだけが届いた場合は、フォーカスリングもその色にし、その明るさに応じて、ボタンの文字を白かほぼ黒のどちらかにします。
+
+<CodeBlock
+  code={`export function composeTheme(intent: ThemeIntent): ComposedTheme {
+    const rawLight = sanitizeTokens(intent.light ?? {})
+    const rawDark = sanitizeTokens(intent.dark ?? {})
+    const hasPalette = Object.keys(rawLight).length > 0 || Object.keys(rawDark).length > 0
+    const palLight = lockUnpairedSurfaces(rawLight)
+    const palDark = lockUnpairedSurfaces(rawDark)
+    const accent = normalizeAccent(intent.accent)
+    let light: TokenMap = { ...palLight }
+    let dark: TokenMap = { ...palDark }
+    if (accent) {
+      const fg = accentForeground(accent)
+      const derived: TokenMap = {
+        "--primary": accent, "--ring": accent,
+        "--sidebar-primary": accent, "--sidebar-ring": accent,
+        "--primary-foreground": fg, "--sidebar-primary-foreground": fg,
+      }
+      light = { ...derived, ...light }
+      dark = { ...derived, ...dark }
+    }
+    const mode = hasPalette ? "full" : accent ? "accent" : null
+    return { mode, light, dark }
+  }`}
+  fileName="app/src/theme-tokens.ts"
+  lang="ts"
+  highlight="2-3,5-6,17-18"
+/>
+
+### ひとつのイメージ
+
+`vYYYY.MM.NNN` の形式のタグを打つと GitHub Actions のワークフローが始まり、イメージをビルドして GitHub のコンテナレジストリにプッシュします。ホスト側は、それをプルして更新します。イメージには、nginx の後ろに置いたビルド済みのゲームと、Lua モジュールを載せた Nakama が入っていて、どちらも supervisord が動かし続けます。CockroachDB は隣の専用コンテナで動き、そのボリュームが、どの更新を経てもランキングとルームを保持します。Nakama のバイナリは、Heroic Labs の公式イメージから Debian ベースのイメージへコピーしています。Alpine の musl では動かないからです。抜粋：
+
+<CodeBlock
+  code={`FROM node:24-alpine AS build
+  WORKDIR /build
+  COPY app/package.json app/package-lock.json ./app/
+  RUN npm --prefix app ci --no-audit --no-fund
+  COPY app ./app
+  # Sentinel base — the container rewrites /__BASE__/ to BASE_PATH at start.
+  RUN VITE_BASE=/__BASE__/ npm --prefix app run build
+  # Debian (glibc) base — the Nakama binary is glibc-linked and won't run on musl.
+  FROM nginx:1.27 AS runtime
+  COPY --from=heroiclabs/nakama:3.22.0 /nakama/nakama /usr/local/bin/nakama
+  COPY nakama/modules /nakama/data/modules
+  COPY --from=build /build/app/dist /opt/spa`}
+  fileName="production.Dockerfile"
+  lang="dockerfile"
+  highlight="7,10-11"
+/>
+
+ビルドの時点では、ゲームがどのパスで配信されるかが分からないので、プレースホルダーに対してビルドし、コンテナが起動時にそれを実際のパスへ書き換えます。起動のたびに、手を付けていないコピーから配信用のファイルを作り直すので、再起動で二重に書き換えられることはありません。同じ起動処理が、ブラウザ向けの設定、つまり Nakama のアドレスと 2 つのスイッチを小さな `config.js` に書き出し、データベースを待ち、Nakama のマイグレーションを実行してから、supervisord に引き継ぎます。そのため 1 つのイメージが、再ビルドなしで、どのパスでも、どのスイッチの組み合わせでも配信でき、そのヘルスチェックは Nakama と nginx の両方に、動いているかを問い合わせます。
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/dark-battleship.webp",
+      frame: "iphone",
+      alt: "ダークテーマでの、コンピューターとの海戦ゲーム：上は敵の海域で、命中はオレンジ、外れは輪で示され、下はプレイヤー自身の艦隊で、コンピューターの命中弾が記されています",
+      caption: "日が暮れてからの海戦ゲーム。",
+    },
+    {
+      src: "/projects/game-server/dark-bumble.webp",
+      frame: "iphone",
+      alt: "ダークテーマでの、空を飛ぶゲームのスタート画面：ピクセルアートの庭の上の暗いカードに、丸い枠の中のハチ、ベストスコア、プレイヤーの名前、選んだハチ、緑の Play ボタンがあります",
+      caption: "空を飛ぶゲーム。",
+    },
+    {
+      src: "/projects/game-server/dark-trail.webp",
+      frame: "iphone",
+      alt: "ダークテーマでの、数字をつなぐパズルのスタート画面：数字の 1、2、3 を通って引かれた道筋、Connect the numbers. Fill every cell. という行、Puzzle 1、Play ボタンがあります",
+      caption: "数字をつなぐパズル。",
+    },
+  ]}
+  columns={3}
+/>

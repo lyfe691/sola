@@ -1,0 +1,248 @@
+export const source = "0d1ea7638752";
+
+# Ein Dezemberspiel, in dem eine Agentur wächst, ein Türchen pro Tag
+
+Ship It by Christmas ist die Weihnachtskampagne von nadlo, der Webagentur in Baden, bei der ich mein Praktikum mache: ein Spiel im Browser, in dem man eine kleine Digitalagentur durch den Dezember führt. Man beginnt in einer Garage mit einem Laptop, nimmt Aufträge von einer Pinnwand aus Kork, stellt ein Team ein und zieht in grössere Büros, und jeden Tag vom 1. bis zum 24. öffnet sich ein Adventstürchen, hinter dem etwas für die Agentur steckt. Ich habe es bei nadlo gebaut, und am 1. Dezember 2026 ging es unter [shipit.nadlo.ch](https://shipit.nadlo.ch) online, auf Englisch, Deutsch, Französisch und Italienisch.
+
+Das Spiel hält sich an den echten Kalender. Ein Tag im Spiel ist ein Tag im Dezember, und das Team arbeitet weiter, während niemand hinschaut, sodass ein Besuch eine Minute bei einem Kaffee sein kann oder ein Abend an der Pinnwand. Wer sich mit LinkedIn oder Google anmeldet, tritt auf einer öffentlichen Rangliste gegen die anderen an, und an Weihnachten schickt nadlo den ersten drei eine kleine Belohnung per Post.
+
+<ProjectImage
+  src="/projects/ship-it/hero.webp"
+  video="/projects/ship-it/hero.mp4"
+  alt="Das Loft am 9. Dezember, ein Team von neun Leuten an den Schreibtischen unter Lichterketten: Ein Klick auf die Pinnwand lässt die Kamera zu ihr gleiten, ein Klick auf den kleinen Auftrag Wolkenschlitten öffnet sein Angebot auf dem Klemmbrett, Take the job heftet ihn unter Small jobs an, und eine Reihe von Klicks giesst Tassen hinein, während der Kaffeezähler sinkt, bis der Auftrag in einem Konfettiregen ausgeliefert wird und das Geld auf dem Zähler landet"
+  caption="Einen kleinen Auftrag annehmen und Kaffee hineingiessen, bis er ausgeliefert ist."
+  size="full"
+/>
+
+Die Bilder auf dieser Seite stammen aus einer lokalen Kopie des Spiels, aus seinem Quellcode gebaut. Ausser der Namensgebung, mit der eine neue Agentur beginnt, zeigen sie Agenturen, die die spieleigene Saisonsimulation bis zu diesem Tag gespielt hatte. Die Startbildschirme am Ende stammen von der Live-Website.
+
+## Die Agentur taufen
+
+Der erste Bildschirm liegt über der Garage an einer verschneiten Strasse, und als Erstes gibt man der Agentur einen Namen. Das Spiel schlägt einen vor, etwa «Scope Creep & Sons» oder «Final_v7_REAL», und **Another one** zieht den nächsten. **Open the garage** lässt die Kamera zur Haustür gleiten, wo sich der Name Zeichen für Zeichen in Tinte auf ein Papierschild schreibt, und zurück in der Garage treffen die Möbel ein. Dann führen sechs Leute von nadlo, als Sticker gezeichnet, den neuen Chef durch die ersten Aufträge.
+
+<ProjectImage
+  src="/projects/ship-it/naming.webp"
+  video="/projects/ship-it/naming.mp4"
+  alt="Das Namensblatt auf dem Klemmbrett über der Garage, darauf Mulled Pixels; Open the garage lässt die Kamera zur grünen Haustür gleiten, wo sich der Name unter dem Kranz in Tinte auf ein Papierschild schreibt, dann fährt sie zurück zur Garage, während die Schreibtische, der Kalender, der Baum und die Pinnwand erscheinen"
+  caption="Der Name kommt an die Tür."
+  size="full"
+/>
+
+## Die Pinnwand und der Kaffee
+
+Die Arbeit kommt über die Pinnwand herein. Angebote gibt es in drei Grössen, jedes mit seinem Honorar, und jeder Auftrag enthält zwei Arten von Arbeit: Entwicklung, den blauen Balken, und Design, den grünen. Entwickler sind beim ersten schneller und Designer beim zweiten, und beide helfen beim jeweils anderen mit halbem Tempo. Ein kleiner Auftrag ist auf etwa drei Minuten Arbeit des Teams bemessen und ein mittlerer auf fünfzehn, sodass, wer dranbleibt, alle paar Minuten etwas ausliefert, während ein grosser Auftrag Stunden dauern kann.
+
+Das Team arbeitet von selbst, und Kaffee macht es schneller. In der Nahansicht der Pinnwand giesst ein Klick auf einen laufenden Auftrag eine Tasse hinein, jede Tasse eine Zehntelminute Arbeit des ganzen Teams, und die Maschine füllt eine Tasse pro Minute nach. Die Maschine selbst lässt sich über zehn Stufen ausbauen, und jede brüht eine stärkere Tasse.
+
+Einen mittleren oder grossen Auftrag kann man auch auf eine Uhrzeit zusagen. Die angebotene Zeit liegt ein Zehntel früher, als das Team es allein schaffen würde, also braucht es zum Einhalten Kaffee, eine Weiterbildung oder eine Neueinstellung, und auf dem Blatt steht, was davon. Eingehalten bringt die restliche Arbeit die Hälfte mehr ein, und der Kunde kommt als Stammkunde wieder; verspätet bringt sie ein Fünftel weniger. Solange jemand im Raum ist, kommt ab und zu ein Kurier mit einem Eilauftrag an die Haustür, für den das Team alles stehen und liegen lässt, und geht wieder, wenn niemand aufmacht.
+
+<IPhone
+  src="/projects/ship-it/phone-offer.webp"
+  alt="Ein Angebot auf einem Handy: das Klemmbrett, von unten über die Pinnwand des Studios hochgefahren, für Leihtanne, Weihnachtsbäume zur Miete, im Januar abgeholt, für CHF 1274, 42 Reputation und 16 Minuten Arbeit, mit Promise 17:14 für CHF 1911 in Rot, Just take it für CHF 1274 und einer Bleistiftnotiz, die Pays more on time, less when late sagt"
+  caption="Ein Angebot mit einer Zeit, die man zusagen kann."
+/>
+
+## Ein Team und grössere Büros
+
+Ein leerer Schreibtisch ist eine offene Stelle. Entwickler und Designer erledigen die Arbeit; ein Account-Manager bringt ein Angebot mehr an die Pinnwand und erhöht das Honorar jedes neuen, und ein Marketing-Manager bringt stattdessen Reputation. Alle lassen sich bis Stufe 10 weiterbilden, und die letzten fünf Stufen bringen weniger und kosten weit mehr. Jede reguläre Neueinstellung ist eine von siebzehn Personen von nadlo, die zugestimmt haben, im Spiel vorzukommen, per Zufall gezogen, bis alle siebzehn im Team sind, und nach ihnen kommen erfundene Figuren. Wer neu eingestellt ist, kommt durch die Haustür herein, hängt den Mantel auf und setzt sich an den Schreibtisch, auf den geklickt wurde.
+
+Unterwegs schaltet Reputation neue Arten von Kunden frei, von lokalen Läden und Startups über Scale-ups und Konzerne bis zuletzt zum Nordpol, und jede neue Art öffnet das nächste Büro:
+
+| Büro         | Schreibtische und Slots   | Für den Einzug                       |
+| ------------ | ------------------------- | ------------------------------------ |
+| Garage       | 2 Schreibtische, 1 Slot   | Hier beginnt jede Agentur            |
+| Studio       | 4 Schreibtische, 2 Slots  | 30 Reputation und CHF 1000           |
+| Loft         | 8 Schreibtische, 3 Slots  | 16'000 Reputation und CHF 15'000     |
+| Agenturetage | 14 Schreibtische, 4 Slots | 125'000 Reputation und CHF 300'000   |
+| nadlo-Büro   | 20 Schreibtische, 5 Slots | 440'000 Reputation und CHF 1'000'000 |
+
+Neueinstellungen und Weiterbildungen kosten in jedem Büro fünfmal so viel wie im vorherigen. Jedes Büro steht an seiner eigenen Strasse: die Garage neben einem Haus mit Gartenzaun, das Studio in einem Dachgeschoss über zwei Läden, das Loft an einem Hof voller Lichterketten und die Agenturetage über einer Bäckerei und einer Buchhandlung, gegenüber den Marktständen.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/ship-it/garage.webp",
+      alt: "Die Garage am Abend des 1. Dezember: zwei Leute an Schreibtischen zwischen Kisten, ein Velo an der Wand, die Pinnwand, der Kalender und ein kleiner Baum, neben einem Haus mit Gartenzaun im Schnee; die Notiz unter den Zählern lautet The studio is ready: click the moving flyer",
+      caption: "Die Garage an Tag 1.",
+    },
+    {
+      src: "/projects/ship-it/studio.webp",
+      alt: "Das Studio am 3. Dezember: ein Dachbüro mit vier Leuten an ihren Schreibtischen, über zwei Läden mit gestreiften Markisen an einer verschneiten Strasse; die Notiz unter den Zählern lautet To the loft, 6,157 of 16,000 reputation",
+      caption: "Das Studio an Tag 3.",
+    },
+    {
+      src: "/projects/ship-it/loft.webp",
+      alt: "Das Loft am 9. Dezember: ein Büro mit Backsteinwänden, neun Leuten an einer Reihe von Schreibtischen, einer Sofaecke und einem Baum, an einem Hof voller Lichterketten",
+      caption: "Das Loft an Tag 9.",
+    },
+    {
+      src: "/projects/ship-it/agency-floor.webp",
+      alt: "Die Agenturetage am 14. Dezember: sechzehn Leute an ihren Schreibtischen, ein gläsernes Sitzungszimmer und ein Tischtennistisch, über einer Bäckerei und einer Buchhandlung, auf der anderen Strassenseite Marktstände",
+      caption: "Die Agenturetage an Tag 14.",
+    },
+  ]}
+  columns={2}
+/>
+
+Der Umzugsflyer an der Pinnwand zeigt, wann das nächste Büro bereit ist. **Pack the boxes** zieht die Kamera vom alten Büro zurück, das neue baut sich aus der Nacht auf, und das Team geht an seine Schreibtische. Der letzte Umzug führt ins nadlo-Büro, neben einem Uhrturm mit gemalten Bergen dahinter.
+
+<ProjectImage
+  src="/projects/ship-it/move.webp"
+  video="/projects/ship-it/move.mp4"
+  alt="Die Pinnwand der Agenturetage mit dem leuchtenden Umzugsflyer für das nadlo-Büro; sein Blatt nennt 20 Schreibtische und 5 Projekt-Slots, Nordpol erledigt und CHF 1'000'000; Pack the boxes zieht die Kamera von der Agenturetage zurück, das nadlo-Büro baut sich, der Boden zuerst, aus der Nacht auf, und das Team geht an seine Schreibtische, unter einem Uhrturm mit Bergen dahinter"
+  caption="Der Umzug ins nadlo-Büro."
+  size="full"
+/>
+
+## Vierundzwanzig Türchen
+
+Der Adventskalender hängt an der Bürowand, die Türchen durcheinander wie bei einem echten, und das Türchen von heute leuchtet rot. Hinter jedem steckt eines von sechs Dingen:
+
+| Hinter dem Türchen    | Türchen              | Was es bringt                                                                          |
+| --------------------- | -------------------- | -------------------------------------------------------------------------------------- |
+| Ein Geschenk          | 1, 6, 13, 20         | Geld im Wert von zwei Stunden Arbeit des Teams                                         |
+| Eine Dekoration       | 2, 9, 19             | Lichterketten, eine Schneekugel und ein Bürohund, von da an im Raum                    |
+| Ein besonderer Kunde  | 3, 7, 11, 14, 17, 22 | Ein Auftrag, der die Hälfte mehr einbringt, für einen Kunden mit einer eigenen Website |
+| Ein Dilemma           | 4, 8, 12, 15, 18, 23 | Eine Wahl zwischen Geld und Reputation                                                 |
+| Eine Festtagsaushilfe | 5, 10, 16, 21        | Ein Entwickler oder Designer auf Stufe 3, der den eigenen Schreibtisch mitbringt       |
+| Heiligabend           | 24                   | Die Saisonbilanz mit dem Rang der Agentur                                              |
+
+Ein verpasstes Türchen lässt sich später noch öffnen, mit dem Wert, den es an seinem Tag hatte, und jedes Türchen, das an seinem Tag geöffnet wird, hängt einen Anhänger an den Baum im Büro.
+
+<ProjectImage
+  src="/projects/ship-it/holiday-hire.webp"
+  video="/projects/ship-it/holiday-hire.mp4"
+  alt="Das Loft am Morgen des 10. Dezember, mit Open door 10 auf der Notiz unter den Zählern; ein Klick auf den Adventskalender lässt die Kamera zu ihm gleiten, Türchen 10 leuchtet rot und schwingt auf, dahinter eine Festtagsaushilfe, ein Entwickler auf Stufe 3, beschrieben als pensionierter Seilbahningenieur, der jede Zeile Code kommentiert, und zurück im Raum kommt der Neue durch die Haustür herein und geht quer durchs Büro"
+  caption="Türchen 10: eine Festtagsaushilfe, die einen Schreibtisch mitbringt."
+  size="full"
+/>
+
+Die Dilemmas sind kleine Geschichten aus dem Agenturalltag, jede mit einer Antwort für Geld und einer für Reputation. An Tag 12 entpuppt sich die kleine Änderung eines Kunden vor dem Launch als ganz neuer Checkout: als Change Request verrechnen oder die kleine Änderung darin finden.
+
+<IPhone
+  src="/projects/ship-it/dilemma.webp"
+  alt="Auf einem Handy der Adventskalender des Lofts mit dem eben geöffneten Türchen 12, darüber das hochgefahrene Klemmbrett mit dem Dilemma Just one small change: A tweak before launch, the client says. It turns out to be a whole new checkout. Seine Antworten sind Bill it as a change request für CHF 78'447 und Find the small change in it für 1307 Reputation, darunter Decide later"
+  caption="Das Dilemma hinter Türchen 12, auf dem Handy."
+/>
+
+## Kunden, die zurückschreiben
+
+Jeder ausgelieferte Auftrag hängt als gerahmte Webseite an der Kundenwand, der neueste zuerst. Der Kunde eines mittleren oder grossen Auftrags schreibt ausserdem eine Dankeskarte, die als Umschlag im Rahmen steckt, bis sie gelesen ist. Die Karten werden ausgewählt, nicht spontan geschrieben: 170 davon sind im Spiel enthalten, jede mit den Umständen getaggt, zu denen sie passt, etwa der Grösse des Auftrags, ob er nachts oder am Wochenende live ging, ob der Kunde Stammkunde ist und ob eine Zusage eingehalten wurde, und der Seed der Agentur wählt eine der passenden aus. Jedes Wort, das ein Spieler liest, ist im Spiel enthalten; nichts davon wird generiert, während es läuft.
+
+<ProjectImage
+  src="/projects/ship-it/thank-you-card.webp"
+  alt="Die Kundenwand in der Nahansicht, der Rahmen von Docht & Söhne mit einem goldenen Stern markiert und auf dem Klemmbrett geöffnet: ein Onlineshop für handgezogene Kerzen, ausgeliefert am 7. Dezember, mit der handschriftlichen Karte des Kunden, On time, as promised. Reto lit a candle for it, which in our shop is the highest honour, unterschrieben von Margrit und mit dem Stempel On time, über CHF 69'255 und 3375 Reputation und den Buttons Open the site und Save card"
+  caption="Der Rahmen eines besonderen Kunden, mit seiner Dankeskarte."
+  size="full"
+/>
+
+Die sechs besonderen Kunden aus dem Kalender bekommen mehr. Ihre Rahmen tragen einen goldenen Stern, und **Open the site** öffnet die Website des Kunden in einem Browserfenster über dem Büro: eine ganze Website, eigens für das Spiel geschrieben, vom Shop der Kerzenmacher bis zu den Reservationen der Fonduehütte, signiert mit dem Namen der Agentur.
+
+<ProjectImage
+  src="/projects/ship-it/client-site.webp"
+  alt="Die Website von Docht & Söhne in einem Browserfenster über dem Büro: Hand-dipped candles from Kerzlingen since 1931, die Überschrift Candles dipped thirty times, by hand, since 1931, ein Button Shop the candles und eine Zeichnung von vier brennenden Kerzen, mit Built by Mulled Pixels in der Ecke"
+  caption="Die Website der Kerzenmacher, gebaut von der Agentur."
+  size="full"
+/>
+
+## Zurückkommen
+
+Das Team arbeitet nach dem letzten Besuch bis zu einem Tag weiter, und wenn eine Viertelstunde lang niemand etwas getan hat und ein Slot frei ist, nimmt es sich den Auftrag mit der meisten Reputation selbst von der Pinnwand. Was in der Zwischenzeit ausgeliefert wurde, landet nicht gleich auf den Zählern: Es wartet als Pakete an der Haustür, eines pro Auftrag, unter einer Notiz, die sagt, was hereingekommen ist, und **Unpack** bucht es auf die Zähler.
+
+<ProjectImage
+  src="/projects/ship-it/away.webp"
+  alt="Das Loft nach einer Nacht Abwesenheit, mit Paketen an der Haustür und der Notiz While you were away: sieben Kunden haben zurückgeschrieben, sieben Projekte wurden für CHF 237'006 und 11'550 Reputation ausgeliefert, das Team hat sieben Aufträge angenommen, und ein roter Button Unpack für CHF 237'006"
+  caption="Zurück nach einer Nacht Abwesenheit."
+  size="full"
+/>
+
+## So ist es gebaut
+
+Das Spiel ist eine Next.js-App. Das Büro ist eine Three.js-Szene, gezeichnet mit React Three Fiber, und alles darüber, von den Zählern bis zum Klemmbrett, ist HTML, das wie Papier aussieht. Jede Regel des Spiels ist eine reine TypeScript-Funktion des Zustands der Agentur, der Zeit und eines Seeds, in einem Modul ohne Browsercode, das Browser und Server beide aufrufen. Supabase hält die Konten und die Rangliste, und GitHub Actions deployt jeden Push auf main, der die Prüfungen besteht.
+
+### Ein Raum ohne Modelldateien
+
+Nichts im Büro wird aus einem Modell oder einer Textur geladen. Jeder Schreibtisch, jedes Auto, jeder Baum und jede Person ist in Code aus einfachen Formen gebaut, etwa abgerundeten Quadern und Kapseln, und die Leute sind alle dieselbe Figur, für jede Person anders angezogen. Jedes Büro ist ein eigenes Modul, das beim Einzug der Agentur geladen und einen Moment nach dem Auszug aus dem Speicher geräumt wird. Die Einstellungen haben einen Qualitätsschalter von niedrig bis hoch, und auf Auto stuft ein Wächter über die Bildrate den Raum auf einem Gerät herunter, das nicht mithält. Auf dem Handy füllt der Raum den Bildschirm, das Klemmbrett steigt vom unteren Rand auf, und die Kamera hält das Angetippte darüber im Bild; die beiden Layouts sind getrennt komponiert, statt dass das eine zum anderen gestreckt wird.
+
+Die Geräusche, vom Eingiessen einer Tasse bis zum Schnappen eines Türriegels, entstehen im Browser mit der Web Audio API, und die einzige Aufnahme ist eine lizenzierte Bossa-Nova-Platte, die leise darunter läuft.
+
+### Dieselben Regeln auf beiden Seiten
+
+Eine Rangliste für ein Spiel, das im Browser läuft, ist nur so gut wie ihre Ergebnisse, und einen Browser kann man alles behaupten lassen. Deshalb zeichnet die Seite eines angemeldeten Spielers jeden Aufruf der Regeln mit seiner Zeit auf, von einer Tasse Kaffee bis zu einem geöffneten Türchen, und lädt die Aufrufe hoch. Eine Route auf dem Server spielt sie mit demselben Regelmodul aus demselben Build nach, ausgehend vom letzten Zustand, den sie geprüft hat, und vergleicht, wo das Nachspielen endet, mit dem, was die Seite zu haben angibt. Nur das Ergebnis des Servers kommt auf die Rangliste. Für das Vergehen der Zeit braucht es keinen Eintrag, denn die Regeln spielen die Minuten zwischen zwei Aufrufen exakt durch.
+
+Damit ein Nachspielen auf denselben Zahlen landet, dürfen die Regeln nichts verwenden, das sich zwischen JavaScript-Engines unterscheidet. `Math.pow` ist so etwas: Die Spezifikation erlaubt, dass es nur angenähert rechnet, also potenzieren die Regeln mit einfacher Multiplikation.
+
+<CodeBlock
+  code={`/**
+   * base * mult^n by repeated multiplication. Math.pow is only approximated by
+   * the spec and may differ by one ulp between engines (Safari's and the
+   * server's); plain multiplication is exact everywhere, so a replay on the
+   * server lands on the same numbers as the player's browser.
+   */
+  function repeatMul(base: number, mult: number, n: number): number {
+    let v = base;
+    for (let i = 0; i < n; i++) v *= mult;
+    return v;
+  }
+  /** LEVEL_MULT for every level up to SENIOR_LEVEL, SENIOR_MULT for every one above it. */
+  function levelOutput(level: number): number {
+    const junior = repeatMul(BASE_OUTPUT, LEVEL_MULT, Math.min(level, SENIOR_LEVEL) - 1);
+    return repeatMul(junior, SENIOR_MULT, level - SENIOR_LEVEL);
+  }`}
+  fileName="src/rules/queries.ts"
+  lang="ts"
+  highlight="9"
+/>
+
+Was mit einem Upload auf dem Server passieren kann:
+
+| Der Upload                                              | Was der Server tut                                                  |
+| ------------------------------------------------------- | ------------------------------------------------------------------- |
+| Seine Aufrufe ergeben nachgespielt, was die Seite zeigt | Das geprüfte Ergebnis kommt auf die Rangliste                       |
+| Das Nachspielen endet woanders                          | Der Zustand des Servers geht zurück an die Seite, die ihn übernimmt |
+| Ein Aufruf, den das Spiel nie hätte aufzeichnen können  | Abgelehnt                                                           |
+| Eine Agentur, die schon ein anderes Konto hält          | Abgelehnt: Der Seed ist das ganze Spiel, eine Agentur pro Seed      |
+| Eine zweite Agentur auf demselben Konto                 | Der Spieler wählt, welche bleibt                                    |
+
+Die Ranglisten schliessen am 24. Dezember um 18 Uhr, und die Saisonbilanz hinter Türchen 24 zeigt den endgültigen Rang, sobald der Server ihn ausgezählt hat.
+
+### Mit Simulation austariert
+
+Ein Spiel, das man einmal am Tag oder einen ganzen Abend lang spielen kann, muss beiden gerecht werden. `pnpm sim` spielt mit den Regeln ganze Saisons durch, mit simulierten Spielern, die feste Gewohnheiten haben, auf Worker-Threads und über 30 Seeds, und prüft jede Änderung daran, was die Regeln auszahlen, gegen diese Ziele:
+
+| Simulierter Spieler                                 | Ziel über die Saison                                             |
+| --------------------------------------------------- | ---------------------------------------------------------------- |
+| Ein Besuch von zehn Minuten am Tag, um 8 Uhr        | Umzüge an den Tagen 2, 6, 12 und 19, jeweils auf einen Tag genau |
+| Vier Besuche von fünf Minuten am Tag                | Das 1.3- bis 1.5-Fache der Reputation des Einmal-am-Tag-Spielers |
+| Dieselben vier Besuche, einer davon zwanzig Minuten | Höchstens das Doppelte des Einmal-am-Tag-Spielers                |
+| Den ganzen Tag dabei                                | Höchstens das Doppelte des Einmal-am-Tag-Spielers                |
+| Ein Autoclicker                                     | Höchstens das 1.1-Fache des Zwanzig-Minuten-Spielers             |
+
+Dieselbe Simulation zieht die Aufhollinie. Eine Agentur, die unter 70 Prozent dessen steht, was der Einmal-am-Tag-Spieler zur selben Stunde hat, weil sie spät angefangen hat, bekommt den Startup-Boost: Ihr Team arbeitet doppelt so schnell und verdient doppelte Reputation, bis sie wieder auf der Linie ist, sodass auch, wer Mitte Dezember einsteigt, noch vorne mitspielen kann.
+
+Typprüfung, ESLint und die Unit-Tests mit Vitest laufen bei jedem Push. Geskriptete Durchläufe in Headless Chromium, mit Playwright geschrieben, spielen die ersten zwei Minuten so, wie ein neuer Besucher sie spielt, eine ganze Saison durch alle fünf Büros, einen späten Start an Tag 20, die Rückkehr nach einer Abwesenheit und Zusagen, und prüfen bei jedem Schritt, was der Bildschirm zeigt.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/ship-it/intro-desktop.webp",
+      frame: "browser",
+      url: "shipit.nadlo.ch",
+      alt: "Der Startbildschirm live auf shipit.nadlo.ch: die Garage an ihrer Winterstrasse, und auf dem Klemmbrett A December game by nadlo, Ship It by Christmas, One garage, one laptop and twenty-four days to grow an agency, ein roter Button Start und Already playing? Sign in",
+      caption: "Der Startbildschirm, live.",
+    },
+    {
+      src: "/projects/ship-it/intro-phone.webp",
+      frame: "iphone",
+      alt: "Derselbe Startbildschirm auf einem Handy, das Klemmbrett vom unteren Rand unter der Garage hochgefahren",
+      caption: "Live, auf dem Handy.",
+    },
+    {
+      src: "/projects/ship-it/phone-office.webp",
+      frame: "iphone",
+      alt: "Das nadlo-Büro auf einem Handy, darüber der Uhrturm, und die Zähler zeigen CHF 2M, 1.1M Reputation und 250 Tassen",
+      caption: "Tag 22, auf dem Handy.",
+    },
+  ]}
+  columns={3}
+/>

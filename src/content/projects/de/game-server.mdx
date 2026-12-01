@@ -1,0 +1,353 @@
+export const source = "2657f3c7fd5d";
+
+# Siebzehn kleine Spiele und der Server, den sie teilen
+
+Bei nadlo, der Webagentur in Baden, bei der ich mein Praktikum mache, habe ich die Spiele in der Mobile-App eines Kunden gebaut und den Server dahinter: siebzehn kleine Spiele, von Schach und Vier gewinnt bis zu Minesweeper, 2048 und einem Spiel in 3D, in dem man Strassen überquert. Die App öffnet jeweils ein Spiel, jedes unter seiner eigenen Adresse und in den Farben der App. Ranglisten und Online-Räume laufen auf Nakama, einem Open-Source-Game-Server, mit zwei Lua-Modulen von mir und CockroachDB dahinter, und sechzehn der Spiele brauchen ihn zum Spielen nicht. Die Spiele und Nakama werden zusammen als ein Docker-Image ausgeliefert. Gebaut habe ich das im Mai und Juni 2026.
+
+Die Spiele sind für Tablets gemacht, hochkant oder quer, und passen auf jeden Bildschirm, deshalb zeigen die Abbildungen hier sie in Handygrösse.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/chess.webp",
+      frame: "iphone",
+      alt: "Schach gegen den Computer auf Mittel, ein paar Züge in ein Damengambit hinein: Der e-Bauer von Weiss ist ausgewählt, mit Punkten auf e3 und e4, wohin er ziehen kann, und die Anzeige des Computers zeigt ihn einen Bauern vorn",
+      caption: "Schach gegen den Computer.",
+    },
+    {
+      src: "/projects/game-server/crossy.webp",
+      video: "/projects/game-server/crossy.mp4",
+      frame: "iphone",
+      alt: "Das Strassenspiel in 3D: Ein weisses Huhn hüpft vom Start nach oben, zwischen Bäumen hindurch und über Strassen mit Autos aus beiden Richtungen, während der Punktestand von 0 auf 16 steigt",
+      caption: "Das Strassenspiel.",
+    },
+    {
+      src: "/projects/game-server/2048.webp",
+      frame: "iphone",
+      alt: "2048 mit einer 64, einer 32 und einer 16 auf dem Brett, bei 520 Punkten nach 66 Zügen",
+      caption: "2048.",
+    },
+  ]}
+  columns={3}
+/>
+
+## Eine Adresse pro Spiel
+
+Die App zeigt ein Spiel in einem iframe, das auf seine Adresse zeigt, etwa `/chess` oder `/2048`. Die siebzehn teilen sich in fünf Arten:
+
+| Art                     | Spiele                                                                               | Online                              |
+| ----------------------- | ------------------------------------------------------------------------------------ | ----------------------------------- |
+| Brett- und Kartenspiele | Schach, Vier gewinnt, Reversi, Schiffe versenken und ein Kartenspiel zu viert        | Räume oder Spiel gegen den Computer |
+| Zeichnen                | Zeichnen und Raten, zu zweit                                                         | Nur Räume                           |
+| Rätsel                  | Sudoku, Minesweeper, 2048, ein Wortspiel, ein Zahlenpfad-Rätsel und ein Memory-Spiel | Eine Rangliste                      |
+| Arcade                  | Snake, Fallende Blöcke, das Strassenspiel und ein Flugspiel                          | Eine Rangliste                      |
+| Würfel                  | Ein Würfelspiel für bis zu vier Spieler                                              | Eine Rangliste                      |
+
+Dieselbe Adresse sagt dem Spiel auch, wie es aussehen soll, sodass die App nichts weiter braucht, um eines zu starten:
+
+| In der Adresse | Legt fest                                       | Beispiel                             |
+| -------------- | ----------------------------------------------- | ------------------------------------ |
+| `lang`         | Eine von vier Sprachen                          | `?lang=en`                           |
+| `accent`       | Eine einzelne Markenfarbe                       | `?accent=0f766e`                     |
+| `theme`        | Eine ganze Palette für hell und dunkel, codiert | Vom Katalog weiter unten geschrieben |
+| `scheme`       | Hell, dunkel oder beides, dem Gerät folgend     | `?scheme=dark`                       |
+| `room`         | Einen Raum, dem das Spiel beim Öffnen beitritt  | `?room=K7M2Q`                        |
+
+Angefangen haben sie nicht als eine App. Zuerst war jedes Spiel eine einzelne HTML-Datei mit allem inline, die die App des Kunden als eingefügtes Markup einbettete. Das ging mit den ersten Online-Räumen nicht mehr: Die Raumliste von Schach zeigt auch Räume, die in Vier gewinnt eröffnet wurden, und ein Tippen auf einen davon muss den Raumcode ins andere Spiel mitnehmen. Eine eingefügte Datei läuft ohne eigenen Origin, also konnte sie den Code nicht weitergeben. Deshalb habe ich die Spiele in eine Web-App mit einer Route pro Spiel verschoben, zuerst die Multiplayer-Spiele und danach den Rest. Ein Tippen auf einen Raum aus einem anderen Spiel wechselt jetzt die Route im selben iframe, und dieses Spiel tritt dem Raum beim Öffnen bei. Jedes Spiel ist weiterhin ein eigener Download, der geladen wird, wenn seine Adresse geöffnet wird, sodass Schach nie auf die 3D-Engine wartet.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/minesweeper.webp",
+      frame: "iphone",
+      alt: "Minesweeper nach zwölf Sekunden: eine freigelegte Fläche in der Mitte des Felds, fünf Flaggen auf Zellen, die laut den Zahlen sicher Minen sind, und unten der Hinweis Tap to reveal · long-press to flag",
+      caption: "Minesweeper.",
+    },
+    {
+      src: "/projects/game-server/pairs.webp",
+      frame: "iphone",
+      alt: "Das Memory-Spiel mit fünf von acht gefundenen Paaren, Berge, Sonnen, Sterne, Fische und Monde, und sechs Karten noch verdeckt, nach 8 Zügen in 13 Sekunden",
+      caption: "Das Memory-Spiel.",
+    },
+    {
+      src: "/projects/game-server/tetris.webp",
+      frame: "iphone",
+      alt: "Fallende Blöcke im Spiel: ein Stapel farbiger Teile am Grund eines dunklen Schachts, rechts die nächsten vier Teile aufgereiht und ein Punktestand von 288",
+      caption: "Fallende Blöcke.",
+    },
+  ]}
+  columns={3}
+/>
+
+## In den Farben der App
+
+Die App kann ihre Marke in einer von zwei Grössen mitgeben: als eine Akzentfarbe oder als ganze Palette aus den Farb-Tokens von shadcn, mit einem Satz für hell und einem für dunkel. Sie kommt in der Adresse, wenn ein Spiel öffnet, oder als Nachricht an ein Spiel, das schon offen ist, und das ändert sich dann an Ort und Stelle, ohne neu zu laden.
+
+<IPhone
+  src="/projects/game-server/theme.webp"
+  video="/projects/game-server/theme.mp4"
+  alt="2048 mitten im Spiel: Während die Kacheln gleiten, wechseln die Seite, die leeren Felder des Bretts und der Neustart-Button vom Standard in Schwarz und Weiss zu Petrol, dann Violett, dann Bernstein, und die bernsteinfarbene Palette wechselt zu ihrem dunklen Satz"
+  caption="Paletten, mitten im Spiel geschickt."
+/>
+
+Jedes Spiel nimmt Seite, Karten, Buttons und Rahmen aus denselben Tokens, sodass eine Palette alle siebzehn erreicht. Die Tönungen, die ein ausgewähltes Feld oder den letzten Zug markieren, werden aus der Hauptfarbe der Palette gemischt und ziehen deshalb mit. Was jedes Spiel ausmacht, bleibt, wie es ist: die Kacheln in 2048, die Steine in Vier gewinnt, die Landschaft des 3D-Spiels. Die Spiele, die auf ein Canvas oder in WebGL zeichnen, lesen die Farben neu ein, sobald die Palette oder der Hell- oder Dunkelmodus wechselt. Ist das Schema auf hell oder dunkel gesetzt, ist der Modus fixiert und der eigene Schalter des Spiels dafür ausgeblendet.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/palette-dice.webp",
+      frame: "iphone",
+      alt: "Das Würfelspiel in einer Petrol-Palette: fünf Würfel nach dem ersten Wurf, ein petrolfarbener Button Roll again mit noch 2 Würfen und die Punktetabelle für zwei Spieler, die Spalte von Player 1 in Petrol getönt",
+      caption: "Das Würfelspiel.",
+    },
+    {
+      src: "/projects/game-server/palette-connect4.webp",
+      frame: "iphone",
+      alt: "Vier gewinnt gegen den Computer in derselben Petrol-Palette: die Seite und die leeren Löcher in Petrol getönt, die roten und gelben Steine unverändert",
+      caption: "Vier gewinnt.",
+    },
+    {
+      src: "/projects/game-server/palette-sudoku.webp",
+      frame: "iphone",
+      alt: "Sudoku in derselben Petrol-Palette: die ausgewählte Zelle samt Zeile, Spalte und Block getönt, die Zahlentasten in blassem Petrol und der Neustart-Button in Petrol",
+      caption: "Sudoku.",
+    },
+  ]}
+  columns={3}
+/>
+
+Die Links muss niemand von Hand schreiben. Der Server hat eine Katalogseite, die Spieler nie zu sehen bekommen: Man wählt eine Sprache, ein Schema und einen Akzent oder fügt ein shadcn-Theme ein, sieht es in einer Vorschau neben den Einstellungen an einem Spiel und kopiert den Link jedes Spiels, der die ganze Palette in sich trägt. Ein Assistent kann ausserdem aus einer oder zwei Markenfarben einen Prompt für ChatGPT machen, dessen Antwort sich direkt wieder einfügen lässt.
+
+## Spielen ohne Nakama
+
+Ist ein Spiel einmal geladen, läuft es ganz auf dem Gerät, und sechzehn der siebzehn brauchen zum Spielen nichts weiter. Die elf ohne Räume speichern ihre Punkte auf dem Gerät, die Brett- und Kartenspiele haben alle einen Computergegner, und nur Zeichnen und Raten braucht eine zweite Person online.
+
+Ein beendetes Spiel schickt seinen Punktestand an die Rangliste dieses Spiels. Ist Nakama nicht erreichbar, wartet der Punktestand auf dem Gerät, und sobald irgendeines der Spiele Nakama das nächste Mal erreicht, werden die wartenden Punktestände mitgeschickt.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/offline-gameover.webp",
+      frame: "iphone",
+      alt: "Fallende Blöcke, nachdem der Stapel oben angekommen ist: eine Karte mit A new best., You raised your high score., einem Punktestand und Bestwert von 286 und den Buttons Play again und Leaderboard",
+      caption: "Der Punktestand wartet.",
+    },
+    {
+      src: "/projects/game-server/offline-leaderboard.webp",
+      frame: "iphone",
+      alt: "Der Ranglisten-Dialog mit Couldn't reach the leaderboard. und einem Button Try again, unten der Spieler Player_4F2A mit Buttons zum Umbenennen und zum Wechseln des Spielers",
+      caption: "Die Rangliste sagt es.",
+    },
+  ]}
+  columns={2}
+/>
+
+Anmelden muss sich niemand. Mehrere Personen können ein Gerät teilen, jede unter ihrem eigenen Namen, und jeder Name hat auf diesem Gerät eine eigene ID, die Nakama als Geräte-Login akzeptiert. So bekommt jeder Spieler sein eigenes Konto und seinen eigenen Platz auf den Ranglisten. Wer sich umbenennt, nimmt seinen Eintrag auf der Rangliste des Spiels zum neuen Namen mit, und meldet Nakama, dass der Name vergeben ist, kommt der alte zurück.
+
+Das eine Image läuft auch mit abgeschalteten Teilen von Nakama, für eine Installation, die die Spiele ohne Ranglisten oder ohne Räume will. Der Container liest beim Start zwei Schalter, und ein dritter schaltet beide auf einmal aus:
+
+| Abgeschaltet | Was sich ändert                                                                                                    |
+| ------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Ranglisten   | Die Highscore-Buttons und die Ranglisten verschwinden aus den Einzelspieler-Spielen                                |
+| Multiplayer  | Die Brett- und Kartenspiele laufen nur gegen den Computer, und Zeichnen und Raten ist als nicht verfügbar markiert |
+| Beides       | Auch die Spielernamen und die Spielerliste verschwinden                                                            |
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/offline-lobby.webp",
+      frame: "iphone",
+      alt: "Schach mit abgeschalteten Räumen: die Karte des Spiels mit Play against the computer. und einem einzigen Button Vs computer, ohne Raumliste und ohne Möglichkeit, einen Raum zu eröffnen",
+      caption: "Schach, nur gegen den Computer.",
+    },
+    {
+      src: "/projects/game-server/offline-drawguess.webp",
+      frame: "iphone",
+      alt: "Zeichnen und Raten mit abgeschalteten Räumen: ein durchgestrichenes Signal-Symbol und die Meldung Not available in this deployment, This game needs online features, which are turned off here.",
+      caption: "Zeichnen und Raten, nicht verfügbar.",
+    },
+  ]}
+  columns={2}
+/>
+
+## Gegen den Computer
+
+Schach, Vier gewinnt und Reversi haben je eine eigene Suche, die in einem Web Worker läuft, damit das Brett weiter auf Tippen reagiert, während der Computer nachdenkt. Sie geht jeweils einen Zug tiefer, bis sie ihre Tiefe erreicht oder ihre Zeit abläuft, und die Schwierigkeit legt beides fest:
+
+| Spiel        | Leicht              | Mittel              | Schwer                      |
+| ------------ | ------------------- | ------------------- | --------------------------- |
+| Schach       | 2 Züge tief, 250 ms | 4 Züge tief, 700 ms | So tief, wie 2.2 s erlauben |
+| Vier gewinnt | 2 Züge tief, 150 ms | 6 Züge tief, 500 ms | 10 Züge tief, 1.2 s         |
+| Reversi      | 2 Züge tief, 200 ms | 5 Züge tief, 600 ms | 8 Züge tief, 1.5 s          |
+
+Ein Zug ist hier ein Halbzug, also der Zug einer einzigen Seite. Die leichteren Stufen lassen auch dem Zufall Raum: Leichtes Schach wählt unter den Zügen, die höchstens 80 Centipawns, also weniger als einen Bauern, hinter dem besten liegen, und Vier gewinnt und Reversi geben auf Leicht und Mittel der Bewertung jedes Zugs einen zufälligen Schubs. Vier gewinnt schaut zuerst auf die mittleren Spalten und Reversi auf die Ecken, wodurch die Suche mehr Äste abschneiden kann.
+
+<IPhone
+  src="/projects/game-server/connect4.webp"
+  video="/projects/game-server/connect4.mp4"
+  alt="Vier gewinnt gegen den Computer auf Mittel: Rote Steine werden nacheinander in Spalten eingeworfen, der Computer antwortet auf jeden einen Moment später mit einem gelben, und die unteren Reihen füllen sich"
+  caption="Vier gewinnt auf Mittel."
+/>
+
+Der Computer bei Schiffe versenken sucht nicht. Auf Leicht schiesst er zufällig, auf Mittel verfolgt er einen Treffer entlang der Linie des Schiffs, und auf Schwer sucht er zusätzlich in einem Schachbrettmuster und lässt das Wasser um versenkte Schiffe aus, wo die Regeln kein anderes Schiff erlauben. Im Kartenspiel besetzen Computerspieler die leeren Plätze.
+
+## So ist es gebaut
+
+Die Spiele sind eine Vite-App in React 19 und striktem TypeScript, mit shadcn auf Base UI und Tailwind für die gemeinsamen Teile. Jedes Spiel liegt in einem eigenen Ordner mit einem kleinen Manifest: seinem Logo, seiner Farbe und einer Funktion, die es lädt. Ein neues Spiel ist dieser Ordner, eine Zeile in der Registry und sein Name und seine Tagline in den vier Sprachen, dazu eine Zeile auf dem Server, wenn es eine Rangliste oder Räume hat. Ein gemeinsames Kit enthält, was die Einzelspieler-Spiele gemeinsam haben: den Game Loop, die Overlays, die Einstellungen, die Rangliste und die Spielerliste. Darin zeichnet jedes Spiel so, wie es ihm passt: im DOM für Bretter und Karten, auf einem 2D-Canvas für Snake, Fallende Blöcke, das Flugspiel und das Zeichenbrett und mit three.js für das Strassenspiel. Jeder Ton wird im Browser synthetisiert, die Spiele liefern also keine Audiodateien aus. 143 Vitest-Tests decken die Spiel-Engines, die Behandlung der Paletten und die Online-Schalter ab.
+
+### Räume über alle Spiele hinweg
+
+Nakama hält eine Partie im Speicher und leitet ihre Nachrichten weiter, sodass kein Spiel eigenen Servercode hat. Was es von mir brauchte, war eine einzige Liste offener Räume, die jedes Spiel lesen kann. `mp_lobby.lua` führt sie als Zeilen in Nakamas Storage, die nur der Server lesen oder schreiben kann, und die Spiele erreichen sie über fünf Aufrufe, die jedes Feld prüfen: einen Raum registrieren, einen über seinen Code nachschlagen, aktualisieren, wie viele Plätze besetzt sind, ihn entfernen und alle auflisten.
+
+Ein Raumcode besteht aus fünf Zeichen aus einem Satz ohne 0, O, 1, I und B, die man leicht verwechselt. Die Liste lässt Räume aus, die älter als dreissig Minuten sind, Räume von Spielen, die sie nicht kennt, und volle Räume. Die Partie selbst gibt sie auch nie heraus: Der Beitritt läuft über das Nachschlagen, das in diesem Moment das Alter des Raums erneut prüft. Gekürzt aus dem Aufruf, der die Liste liefert:
+
+<CodeBlock
+  code={`for _, entry in ipairs(results) do
+    local raw = entry.value
+    local val = (type(raw) == "table") and raw or {}
+    local seats = sanitize_seats(val.seats)
+    local filled = sanitize_filled(val.filled, seats)
+    if type(val.match_id) == "string"
+      and type(val.ts) == "number"
+      and (now - val.ts) <= MP_ROOMS_TTL_MS
+      and val.game and ALLOWED_GAMES[val.game]
+      and filled < seats then
+      out[#out + 1] = {
+        game = val.game,
+        code = entry.key,
+        tc = val.tc or "",
+        host = val.host or "",
+        ts = val.ts,
+        seats = seats,
+        filled = filled,
+      }
+    end
+  end`}
+  fileName="nakama/modules/mp_lobby.lua"
+  lang="lua"
+  highlight="8-10"
+/>
+
+Jede Lobby fragt die Liste alle vier Sekunden ab, solange sie auf dem Bildschirm ist, und zeigt die Räume ihres eigenen Spiels oder die aller Spiele.
+
+### Wer über einen Zug entscheidet
+
+Weil Nakama nur weiterleitet, machen die Spiele unter sich aus, wessen Wort gilt, und das hängt davon ab, was jeder Spieler sehen darf:
+
+| Spiel                         | Wer entscheidet                                      | Warum                                                                                                                                |
+| ----------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Schach, Vier gewinnt, Reversi | Die Spiele beider Spieler, und jedes prüft jeden Zug | Beide sehen das ganze Brett, also lässt jedes seine eigene Engine laufen                                                             |
+| Schiffe versenken             | Der Spieler, auf den geschossen wird                 | Flotten werden nie verschickt, also weiss nur das Spiel des Verteidigers, ob ein Schuss trifft                                       |
+| Zeichnen und Raten            | Wer gerade zeichnet                                  | Nur das Spiel des Zeichners kennt das Wort, also prüft es die Rateversuche, deckt Hinweise auf, vergibt Punkte und beendet die Runde |
+| Das Kartenspiel zu viert      | Der Spieler, der den Raum eröffnet hat               | Sein Spiel teilt aus, wendet die Regeln an und schickt jedem Spieler eine Ansicht, die nur dessen eigene Hand enthält                |
+
+Wer anfängt, regelt keine Nachricht: Beide Spiele vergleichen die IDs der beiden Spieler, und die kleinere beginnt, sodass sie sich einig sind, ohne einander zu fragen. Ein Spieler, dessen Verbindung abbricht und der zurückkommt, fragt die Gegenseite nach dem bisherigen Spielverlauf und baut ihn wieder auf, samt den Uhren in den Spielen mit Zeitlimit.
+
+### Punktestände, die auf Nakama warten
+
+Lässt sich ein Punktestand nicht schreiben, kommt er in eine Warteschlange im Local Storage, die die letzten fünfzig behält. Jeder Eintrag trägt seine Rangliste mit und in welche Richtung sie zählt, sodass jedes Spiel die Punktestände jedes anderen Spiels senden kann. Beim Leeren der Warteschlange wird pro Rangliste nur der beste wartende Punktestand gesendet: Acht Ranglisten zählen aufwärts und drei abwärts, die wenigsten Züge im Memory-Spiel und die schnellste Zeit bei Minesweeper und Sudoku, wobei im Memory-Spiel bei gleicher Zahl von Zügen die Zeit entscheidet.
+
+<CodeBlock
+  code={`export function drainQueue(): Entry[] {
+    const q = readQueue();
+    if (q.length === 0) return [];
+    writeQueue([]);
+    const optimal = new Map<string, Entry>();
+    for (const e of q) {
+      const prev = optimal.get(e.leaderboardId);
+      if (!prev || isBetter(e, prev)) optimal.set(e.leaderboardId, e);
+    }
+    return Array.from(optimal.values());
+  }
+  function isBetter(a: Entry, b: Entry): boolean {
+    if (a.sort === 'asc') {
+      if (a.score !== b.score) return a.score < b.score;
+      return a.subscore < b.subscore;
+    }
+    if (a.score !== b.score) return a.score > b.score;
+    return a.subscore > b.subscore;
+  }`}
+  fileName="app/src/nakama/queue.ts"
+  lang="ts"
+  highlight="8,13-15"
+/>
+
+### Eine Palette, geprüft, bevor sie greift
+
+Was auch ankommt, in der Adresse oder in einer Nachricht, geht durch eine einzige Funktion, bevor irgendetwas gezeichnet wird. Die Palette wird als ein eingefügtes Stylesheet angewendet, mit einer Regel für hell und einer für dunkel, deshalb behält `sanitizeTokens` nur die 25 Tokens, die eine Marke setzen darf, und verwirft jeden Wert, der aus seiner Deklaration ausbrechen könnte: Semikolons, geschweifte Klammern, Anführungszeichen, Backslashes, Kommentaranfänge, spitze Klammern oder alles, was länger als 64 Zeichen ist. Jede Fläche kommt gepaart mit ihrer Textfarbe, und ein Paar, das nur halb gesetzt ankommt, wird ganz verworfen, sodass ein Markenhintergrund nie unter dem Standardtext liegt. Ein Akzent allein setzt ausserdem den Fokusring und wählt je nach seiner Helligkeit weissen oder fast schwarzen Text für Buttons.
+
+<CodeBlock
+  code={`export function composeTheme(intent: ThemeIntent): ComposedTheme {
+    const rawLight = sanitizeTokens(intent.light ?? {})
+    const rawDark = sanitizeTokens(intent.dark ?? {})
+    const hasPalette = Object.keys(rawLight).length > 0 || Object.keys(rawDark).length > 0
+    const palLight = lockUnpairedSurfaces(rawLight)
+    const palDark = lockUnpairedSurfaces(rawDark)
+    const accent = normalizeAccent(intent.accent)
+    let light: TokenMap = { ...palLight }
+    let dark: TokenMap = { ...palDark }
+    if (accent) {
+      const fg = accentForeground(accent)
+      const derived: TokenMap = {
+        "--primary": accent, "--ring": accent,
+        "--sidebar-primary": accent, "--sidebar-ring": accent,
+        "--primary-foreground": fg, "--sidebar-primary-foreground": fg,
+      }
+      light = { ...derived, ...light }
+      dark = { ...derived, ...dark }
+    }
+    const mode = hasPalette ? "full" : accent ? "accent" : null
+    return { mode, light, dark }
+  }`}
+  fileName="app/src/theme-tokens.ts"
+  lang="ts"
+  highlight="2-3,5-6,17-18"
+/>
+
+### Ein Image
+
+Ein Versions-Tag in der Form `vYYYY.MM.NNN` startet einen GitHub-Actions-Workflow, der das Image baut und in die Container Registry von GitHub pusht, und der Host aktualisiert, indem er es zieht. Das Image enthält die gebauten Spiele hinter nginx und Nakama mit seinen Lua-Modulen, beide von supervisord am Laufen gehalten. CockroachDB läuft in einem eigenen Container daneben, und sein Volume behält die Ranglisten und Räume über jedes Update hinweg. Das Nakama-Binary wird aus dem offiziellen Image von Heroic Labs auf eine Debian-Basis kopiert, weil es auf der musl von Alpine nicht läuft. Gekürzt:
+
+<CodeBlock
+  code={`FROM node:24-alpine AS build
+  WORKDIR /build
+  COPY app/package.json app/package-lock.json ./app/
+  RUN npm --prefix app ci --no-audit --no-fund
+  COPY app ./app
+  # Sentinel base — the container rewrites /__BASE__/ to BASE_PATH at start.
+  RUN VITE_BASE=/__BASE__/ npm --prefix app run build
+  # Debian (glibc) base — the Nakama binary is glibc-linked and won't run on musl.
+  FROM nginx:1.27 AS runtime
+  COPY --from=heroiclabs/nakama:3.22.0 /nakama/nakama /usr/local/bin/nakama
+  COPY nakama/modules /nakama/data/modules
+  COPY --from=build /build/app/dist /opt/spa`}
+  fileName="production.Dockerfile"
+  lang="dockerfile"
+  highlight="7,10-11"
+/>
+
+Der Build kann nicht wissen, unter welchem Pfad die Spiele ausgeliefert werden, also baut er gegen einen Platzhalter, den der Container beim Start auf den echten Pfad umschreibt. Bei jedem Start baut er die ausgelieferten Dateien aus einer unberührten Kopie neu auf, sodass ein Neustart sie nie zweimal umschreibt. Derselbe Start schreibt die Einstellungen für den Browser, Nakamas Adresse und die beiden Schalter, in eine kleine `config.js`, wartet auf die Datenbank, führt Nakamas Migrationen aus und übergibt an supervisord. Das eine Image bedient deshalb jeden Pfad mit beliebigen Schaltern und ohne neuen Build, und sein Healthcheck fragt sowohl Nakama als auch nginx, ob sie laufen.
+
+<ProjectGallery
+  images={[
+    {
+      src: "/projects/game-server/dark-battleship.webp",
+      frame: "iphone",
+      alt: "Schiffe versenken gegen den Computer im dunklen Design: oben die gegnerischen Gewässer, mit Treffern in Orange und Fehlschüssen als Ringen, unten die eigene Flotte des Spielers mit den Treffern des Computers darauf",
+      caption: "Schiffe versenken bei Nacht.",
+    },
+    {
+      src: "/projects/game-server/dark-bumble.webp",
+      frame: "iphone",
+      alt: "Der Startbildschirm des Flugspiels im dunklen Design: eine dunkle Karte über einem Garten in Pixel-Art, mit einer Biene in einem runden Rahmen, dem Bestwert, dem Namen des Spielers, der gewählten Biene und einem grünen Button Play",
+      caption: "Das Flugspiel.",
+    },
+    {
+      src: "/projects/game-server/dark-trail.webp",
+      frame: "iphone",
+      alt: "Der Startbildschirm des Zahlenpfad-Rätsels im dunklen Design: ein Pfad durch die Zahlen 1, 2 und 3, die Zeile Connect the numbers. Fill every cell., Puzzle 1 und ein Button Play",
+      caption: "Das Zahlenpfad-Rätsel.",
+    },
+  ]}
+  columns={3}
+/>
