@@ -578,7 +578,26 @@ export const es = {
     },
     interests: {
       title: "Intereses",
-      text: "Veo muchas películas y series, y así nació [Kinoa](/projects/kinoa). Cuando no estoy viendo algo, suelo estar dando un paseo largo con música o cocinando. También juego al ajedrez, y mi juego favorito es Breath of the Wild.",
+      nature: {
+        title: "Aire libre",
+        description:
+          "Intento salir con regularidad: sobre todo senderismo, a veces solo caminatas largas sin destino. Vivir en Suiza lo pone fácil; los Alpes están cerca, y unas horas en un sendero siguen siendo de las mejores formas que conozco de despejar la cabeza después de demasiadas horas delante de una pantalla.",
+      },
+      tech: {
+        title: "Open source",
+        description:
+          "Contribuyo a open source cuando un proyecto me interesa de verdad, no como un ítem de lista. Suele ser trabajo de rendimiento, accesibilidad o pequeñas mejoras en herramientas que ya uso a diario.",
+      },
+      learning: {
+        title: "Aprendizaje",
+        description:
+          "Fuera de clase sigo aprendiendo con una mezcla de libros, documentación y algún curso cuando algo es nuevo para mí. Últimamente me he centrado en sistemas y en cómo funcionan los navegadores por dentro, y eso vuelve directo a los proyectos que saco.",
+      },
+      workspace: {
+        title: "Setup",
+        description:
+          "Mi escritorio es simple a propósito: dos monitores, un teclado mecánico y poco desorden. Me importa más un setup que no estorbe que coleccionar gadgets, para poder sentarme a trabajar sin reordenar media habitación antes.",
+      },
     },
     testimonials: {
       title: "Testimonios",
