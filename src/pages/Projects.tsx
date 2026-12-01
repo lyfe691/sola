@@ -65,6 +65,7 @@ import {
   type ProjectOrigin,
 } from "@/config/projects";
 import { Link } from "@/lib/locale-router";
+import { ProjectRoleCredit } from "@/components/project-role";
 
 interface Project extends ProjectMeta {
   title: string;
@@ -210,6 +211,17 @@ const ProjectActions = ({
 const ProjectBody = ({ project, t }: { project: Project; t: Translation }) => (
   <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
     <p className="flex-1 text-sm text-foreground/60">
+      {project.role && (
+        <>
+          <ProjectRoleCredit
+            role={project.role}
+            className="font-medium text-foreground"
+          />
+          <span aria-hidden="true" className="mr-1 ml-2">
+            ·
+          </span>{" "}
+        </>
+      )}
       <RichText text={project.description} />
     </p>
     {project.technologies.length > 0 && <TagRow tags={project.technologies} />}

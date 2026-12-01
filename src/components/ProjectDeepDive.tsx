@@ -47,7 +47,8 @@ import { DiffHintContent } from "@/components/deploy-diff/diff-hint";
 import { useDeepDiveBarPinned } from "@/hooks/use-deep-dive-bar-pinned";
 import { useTranslation } from "@/lib/language-provider";
 import { cn } from "@/lib/utils";
-import type { ProjectArt } from "@/config/projects";
+import type { ProjectArt, ProjectRole } from "@/config/projects";
+import { ProjectRoleCredit } from "@/components/project-role";
 import { ArtField } from "@/components/stipple-gradient/ArtField";
 import { Link } from "@/lib/locale-router";
 
@@ -190,11 +191,13 @@ function DeepDiveHero({
   title,
   subtitle,
   art,
+  role,
   source,
 }: {
   title: string;
   subtitle: string;
   art: ProjectArt;
+  role?: ProjectRole;
   source: string;
 }) {
   const [artReady, setArtReady] = useState(false);
@@ -221,8 +224,16 @@ function DeepDiveHero({
     <div className="relative mb-6 h-[60vh] min-h-[400px] overflow-hidden rounded-3xl border-4 border-border shadow-lg shadow-black/5">
       <ArtField art={art} paused={folding} onReady={onArtReady} />
 
-      <div className="absolute inset-x-0 top-0 z-10 px-5 pt-4 sm:px-7 sm:pt-5">
+      <div className="absolute inset-x-0 top-0 z-10 flex flex-col gap-2 px-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 pt-4 sm:px-7 sm:pt-5">
         <DeepDiveTrail title={title} tone="hero" />
+        {role && (
+          <Link
+            to="/experience"
+            className="shrink-0 self-start rounded-sm text-xs text-white/75 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-ring/40 sm:self-auto"
+          >
+            <ProjectRoleCredit role={role} />
+          </Link>
+        )}
       </div>
 
       <div className="absolute right-5 bottom-4 z-10 sm:right-7 sm:bottom-5">
@@ -292,6 +303,8 @@ interface ProjectDeepDiveProps {
   /** The localized description: the page's meta description only. */
   description: string;
   art: ProjectArt;
+  /** Built in this role: the hero says so and links to Experience. */
+  role?: ProjectRole;
   /** The file this page is, which the code view diffs (e.g. `ura.mdx`). */
   source: string;
   /** expanding section menu rendered under the docked bar's row (the
@@ -305,6 +318,7 @@ export function ProjectDeepDive({
   subtitle,
   description,
   art,
+  role,
   source,
   sectionNav,
   children,
@@ -320,6 +334,7 @@ export function ProjectDeepDive({
         title={title}
         subtitle={subtitle}
         art={art}
+        role={role}
         source={source}
       />
 
