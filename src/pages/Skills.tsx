@@ -180,7 +180,7 @@ const Skills = () => {
     <div className="flex w-full flex-col">
       <meta name="description" content={t.seo.skills.description} />
 
-      <PageIntro title={t.skills.title} className="mb-12 text-foreground/60">
+      <PageIntro title={t.skills.title} className="mb-12">
         {t.skills.subtitle}
       </PageIntro>
 

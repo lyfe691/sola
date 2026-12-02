@@ -54,9 +54,7 @@ export default function Changelog() {
     <div className="flex w-full min-w-0 max-w-3xl flex-col">
       <meta name="description" content={t.seo.changelog.description} />
 
-      <PageIntro title={copy.title} className="text-foreground/60">
-        {copy.subtitle}
-      </PageIntro>
+      <PageIntro title={copy.title}>{copy.subtitle}</PageIntro>
 
       {failed && commits.length === 0 ? (
         <Reveal className="space-y-4">
