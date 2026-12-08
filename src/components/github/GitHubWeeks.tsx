@@ -14,6 +14,7 @@ import {
   Fragment,
   useState,
   type CSSProperties,
+  type KeyboardEvent,
   type PointerEvent,
 } from "react";
 import { useQueries, type UseQueryResult } from "@tanstack/react-query";
@@ -36,6 +37,8 @@ import { RecentCommits } from "./RecentCommits";
 const FIRST_YEAR = 2024;
 // a year this short of the drawing's width has no room for its label
 const MIN_LABEL_SHARE = 0.07;
+// Page Up and Page Down move about a month
+const PAGE_WEEKS = 4;
 
 const yearOf = (date: string) => toUtc(date).getUTCFullYear();
 
@@ -114,16 +117,16 @@ export default function GitHubWeeks() {
   const swapIn = useSwapIn(loading);
   const model = typeof state === "string" ? null : state;
 
-  const bars = model ? toBars(model.weeks, isMobile ? 2 : 1) : [];
+  const size = isMobile ? 2 : 1;
+  const bars = model ? toBars(model.weeks, size) : [];
   const tallest = Math.max(1, ...bars.map((bar) => bar.count));
   const gap = isMobile ? 0.2 : 0.14;
-  const found =
-    activeWeek === null
-      ? -1
-      : bars.findIndex(
-          (bar) => activeWeek >= bar.from && activeWeek < bar.from + bar.span,
-        );
+  const barOf = (week: number) =>
+    bars.findIndex((bar) => week >= bar.from && week < bar.from + bar.span);
+  const found = activeWeek === null ? -1 : barOf(activeWeek);
   const active = found >= 0 ? found : null;
+  // with nothing read, keys step on from the busiest week the readout names
+  const current = active ?? (model ? barOf(model.peak) : 0);
 
   const number = new Intl.NumberFormat(locale);
   const since = model
@@ -141,6 +144,24 @@ export default function GitHubWeeks() {
       ((event.clientX - box.left) / box.width) * model.weeks.length,
     );
     setActiveWeek(Math.min(model.weeks.length - 1, Math.max(0, at)));
+  };
+
+  const step = (event: KeyboardEvent<HTMLDivElement>) => {
+    const page = PAGE_WEEKS / size;
+    const to: Partial<Record<string, number>> = {
+      ArrowLeft: current - 1,
+      ArrowDown: current - 1,
+      ArrowRight: current + 1,
+      ArrowUp: current + 1,
+      PageDown: current - page,
+      PageUp: current + page,
+      Home: 0,
+      End: bars.length - 1,
+    };
+    const next = to[event.key];
+    if (next === undefined || !model) return;
+    event.preventDefault();
+    setActiveWeek(bars[Math.min(bars.length - 1, Math.max(0, next))].from);
   };
 
   const shown = model
@@ -211,7 +232,16 @@ export default function GitHubWeeks() {
         {failed || (!loading && !model) ? null : (
           <>
             <div
-              role="img"
+              role={model ? "slider" : undefined}
+              tabIndex={model ? 0 : undefined}
+              aria-valuemin={model ? 0 : undefined}
+              aria-valuemax={model ? bars.length - 1 : undefined}
+              aria-valuenow={model ? current : undefined}
+              aria-valuetext={
+                shown
+                  ? `${formatRange(shown.start, shown.end, locale)}: ${number.format(shown.count)}`
+                  : undefined
+              }
               aria-label={
                 model
                   ? `${t.alt.replace("{since}", since)} ${model.spans
@@ -221,13 +251,15 @@ export default function GitHubWeeks() {
                       .join(", ")}`
                   : undefined
               }
-              className="h-48 touch-pan-y border-b border-border lg:h-56"
+              className="h-48 touch-pan-y border-b border-border outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-4 focus-visible:ring-offset-background lg:h-56"
               onPointerMove={scrub}
               onPointerDown={scrub}
               onPointerLeave={(event) => {
                 // a tap's reading stays; only a mouse takes it away on leaving
                 if (event.pointerType === "mouse") setActiveWeek(null);
               }}
+              onKeyDown={step}
+              onBlur={() => setActiveWeek(null)}
             >
               {model ? (
                 <svg
