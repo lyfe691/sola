@@ -5,9 +5,10 @@
  * Unauthorized copying, modification, or distribution is strictly prohibited.
  * Refer to LICENSE for details or contact yanis.sebastian.zuercher@gmail.com for permissions.
  *
- * Thin client for the GitHub activity feed. The actual GitHub calls (and the
- * token) live in the serverless function at /api/github-activity, so no token
- * ever reaches the browser. This module is just the request + the shared shape.
+ * Thin client for the GitHub activity behind the commit list on About. The
+ * actual GitHub calls (and the token) live in the serverless function at
+ * /api/github-activity, so no token ever reaches the browser. This module is
+ * just the request + the shared shape.
  */
 
 // processed activity for display (the API contract — kept in sync with the

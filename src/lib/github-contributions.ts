@@ -8,41 +8,30 @@
 
 import { queryOptions } from "@tanstack/react-query";
 
-export type ContributionActivity = {
+// mirrors api/github-contributions.ts
+export type ContributionDay = {
   date: string;
   count: number;
   level: 0 | 1 | 2 | 3 | 4;
 };
 
-export type ContributionYear = number | "last";
-
-export type ContributionResponse = {
-  contributions: ContributionActivity[];
-  total: Record<string, number> & { lastYear: number };
+export type ContributionCalendar = {
+  total: number;
+  private: number;
+  days: ContributionDay[];
 };
 
-const API_URL = "https://github-contributions-api.jogruber.de/v4/";
+export type ContributionYear = number | "last";
 
 export async function fetchGitHubContributions(
   username: string,
   year: ContributionYear,
-): Promise<ContributionResponse> {
+): Promise<ContributionCalendar> {
   const res = await fetch(
-    `${API_URL}${encodeURIComponent(username)}?y=${String(year)}`,
+    `/api/github-contributions?username=${encodeURIComponent(username)}&year=${String(year)}`,
   );
-  if (!res.ok) {
-    // a 502/504 may hand back an HTML gateway page — only trust the body as
-    // JSON once we know it's an API error, and fall back to the status
-    let message = `Failed to fetch contributions (${res.status})`;
-    try {
-      const body = (await res.json()) as { error?: string };
-      if (body.error) message = body.error;
-    } catch {
-      /* non-JSON error body — keep the status message */
-    }
-    throw new Error(message);
-  }
-  return (await res.json()) as ContributionResponse;
+  if (!res.ok) throw new Error(`github-contributions ${res.status}`);
+  return (await res.json()) as ContributionCalendar;
 }
 
 // Contributions don't change within a session — cache forever, like the
@@ -63,14 +52,3 @@ export const githubContributionsQuery = (
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
   });
-
-export function getContributionTotal(
-  data: ContributionResponse,
-  year: ContributionYear,
-): number {
-  if (year === "last") return data.total.lastYear;
-  return (
-    data.total[String(year)] ??
-    data.contributions.reduce((sum, d) => sum + d.count, 0)
-  );
-}

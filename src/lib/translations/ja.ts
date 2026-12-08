@@ -166,8 +166,6 @@ export const ja = {
     play: "再生",
     pause: "一時停止",
     videoPosition: "再生位置",
-    moreOnGithub: "GitHub で見る",
-    view: "表示",
     update: {
       title: "ちょっと更新しました",
       description: "ページを再読み込みしてね。",
@@ -175,16 +173,6 @@ export const ja = {
       refresh: "更新",
       dismiss: "閉じる",
     },
-  },
-  feed: {
-    recentActivity: "最近のアクティビティ",
-    lastEvents: "直近{count}件",
-    noActivity: "最近のアクティビティはありません",
-    loadError: "最近のアクティビティを読み込めませんでした",
-    checkBack: "後でもう一度ご確認ください",
-    moreSuffix: "件",
-    commit: "{count}件のコミット",
-    commits: "{count}件のコミット",
   },
   nav: {
     viewAll: "すべて見る",
@@ -662,14 +650,18 @@ export const ja = {
       failed: "ここでは表示できませんでした。代わりにPDFを開いてください。",
     },
     github: {
-      title: "GitHub アクティビティ",
-      overview: "概要",
-      totalCount: "{{year}}年のコントリビューション {{count}} 件",
-      totalCountLastYear: "過去1年のコントリビューション {{count}} 件",
-      legendLess: "少",
-      legendMore: "多",
-      dayTooltip: "{date}: {count} 件",
-      loadError: "コントリビューションデータを読み込めませんでした。",
+      title: "GitHub",
+      lead: "1本のバーが1週間。{since}から GitHub で{total}件のコントリビューションがあります。そのうち{private}件はプライベートリポジトリのもので、バーには数えられますが、コミットはこのページには載りません。",
+      leadPublic:
+        "1本のバーが1週間。{since}から GitHub で{total}件のコントリビューションがあります。",
+      alt: "{since}以降の週ごとのコントリビューション。",
+      busiestWeek: "最も多かった週",
+      commits: "最新の公開コミット",
+      commitsEmpty: "ここ数週間、公開されたものはありません。",
+      commitsError: "GitHub から最近のコミットを取得できませんでした。",
+      loadError:
+        "GitHub から応答がなかったため、いまはグラフを表示できません。",
+      empty: "まだ何も記録されていません。",
     },
     philosophyLabels: {
       clean: "読めるコード",

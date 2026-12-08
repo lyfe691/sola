@@ -8,24 +8,16 @@
 
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { useReducedMotion } from "motion/react";
-import { useQueryClient } from "@tanstack/react-query";
-import { Card } from "@/components/ui/card";
 import { MorphArrow } from "@/components/ui/custom/morph-arrow";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import ContributionActivityFeed from "@/components/ContributionActivityFeed";
-import GitHubContributionCalendar from "@/components/github/GitHubContributionCalendar";
+import GitHubWeeks from "@/components/github/GitHubWeeks";
 import ResumeDialog from "@/components/ResumeDialog";
 import { Reveal } from "@/components/Reveal";
 import { RichText } from "@/components/i18n/RichText";
-import { LinkPreview } from "@/components/ui/custom/link-preview";
 import TestimonialCard from "@/components/testimonials/TestimonialCard";
 import { testimonials } from "@/config/testimonials";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTranslation } from "@/lib/language-provider";
 import type { Translation } from "@/lib/translations";
-import { githubContributionsQuery } from "@/lib/github-contributions";
-import { userActivityQuery } from "@/lib/github-activity";
-import { GITHUB_USER } from "@/lib/github";
 import { whenIdle } from "@/lib/idle";
 import { fillAge } from "@/lib/age";
 import { cn } from "@/lib/utils";
@@ -39,13 +31,6 @@ const ParticleImage = lazy(() =>
 
 const PORTRAIT_PARTICLES = 120_000;
 const PORTRAIT_PARTICLES_COARSE = 56_000;
-// newest first, extending itself each January (the account dates from March 2024)
-const FIRST_CONTRIBUTION_YEAR = 2024;
-const CONTRIBUTION_YEARS = Array.from(
-  { length: new Date().getFullYear() - FIRST_CONTRIBUTION_YEAR + 1 },
-  (_, i) => new Date().getFullYear() - i,
-);
-
 type InterestKey = keyof Omit<Translation["about"]["interests"], "title">;
 type ApproachKey = keyof Translation["about"]["philosophyLabels"];
 
@@ -204,39 +189,10 @@ function ApproachPanel({
 const About = () => {
   const t = useTranslation();
   const about = t.about;
-  const [contributionTab, setContributionTab] = useState("last");
-  const queryClient = useQueryClient();
-
-  const contributionTabs = [
-    { value: "last", label: about.github.overview, year: "last" as const },
-    ...CONTRIBUTION_YEARS.map((year) => ({
-      value: String(year),
-      label: String(year),
-      year,
-    })),
-  ];
-
-  const selectedContributionYear =
-    contributionTab === "last"
-      ? "last"
-      : (Number(contributionTab) as (typeof CONTRIBUTION_YEARS)[number]);
-
   const approachItems = APPROACH_KEYS.map((key) => ({
     label: about.philosophyLabels[key],
     text: about.philosophy[key],
   }));
-
-  useEffect(() => {
-    void queryClient.prefetchQuery(
-      githubContributionsQuery(GITHUB_USER, "last"),
-    );
-    for (const year of CONTRIBUTION_YEARS) {
-      void queryClient.prefetchQuery(
-        githubContributionsQuery(GITHUB_USER, year),
-      );
-    }
-    void queryClient.prefetchQuery(userActivityQuery(GITHUB_USER));
-  }, [queryClient]);
 
   return (
     <div className="flex w-full flex-col">
@@ -271,52 +227,7 @@ const About = () => {
         </Reveal>
       </div>
 
-      <section className="mb-16 md:mb-20">
-        <Reveal>
-          <SectionHeading
-            trailing={
-              <LinkPreview
-                href={`https://github.com/${GITHUB_USER}`}
-                className="pb-0.5 text-sm text-muted-foreground transition-colors hover:text-primary"
-              >
-                @{GITHUB_USER}
-              </LinkPreview>
-            }
-          >
-            {about.github.title}
-          </SectionHeading>
-        </Reveal>
-
-        <Reveal>
-          <Card className="gap-0 overflow-hidden p-0">
-            <Tabs
-              value={contributionTab}
-              onValueChange={setContributionTab}
-              className="gap-0"
-            >
-              <div className="px-4 py-3">
-                <TabsList>
-                  {contributionTabs.map(({ value, label }) => (
-                    <TabsTrigger key={value} value={value}>
-                      {label}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-              </div>
-              <TabsContent
-                value={contributionTab}
-                className="overflow-hidden p-4 sm:p-5"
-              >
-                <GitHubContributionCalendar year={selectedContributionYear} />
-              </TabsContent>
-            </Tabs>
-          </Card>
-        </Reveal>
-
-        <Reveal>
-          <ContributionActivityFeed />
-        </Reveal>
-      </section>
+      <GitHubWeeks />
 
       <section className="mb-16 md:mb-20">
         <Reveal>

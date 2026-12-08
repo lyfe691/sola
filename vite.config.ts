@@ -82,7 +82,6 @@ export default defineConfig({
       "three",
       "@react-three/fiber",
       "gsap",
-      "react-activity-calendar",
       "pdfjs-dist/legacy/build/pdf.mjs",
     ],
   },

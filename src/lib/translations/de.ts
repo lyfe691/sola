@@ -167,8 +167,6 @@ export const de = {
     play: "Abspielen",
     pause: "Pausieren",
     videoPosition: "Wiedergabeposition",
-    moreOnGithub: "Mehr auf GitHub",
-    view: "Ansehen",
     update: {
       title: "Kleines Update",
       description: "Seite neu laden – dann sehen Sie, was neu ist.",
@@ -176,16 +174,6 @@ export const de = {
       refresh: "Aktualisieren",
       dismiss: "Schliessen",
     },
-  },
-  feed: {
-    recentActivity: "Aktuelle Aktivitäten",
-    lastEvents: "Letzte {count} Aktivitäten",
-    noActivity: "Keine aktuellen Aktivitäten",
-    loadError: "Aktuelle Aktivitäten konnten nicht geladen werden",
-    checkBack: "Schauen Sie später noch einmal vorbei",
-    moreSuffix: "mehr",
-    commit: "{count} Commit",
-    commits: "{count} Commits",
   },
   nav: {
     viewAll: "Alle ansehen",
@@ -667,14 +655,18 @@ export const de = {
         "Liess sich hier nicht darstellen. Öffnen Sie stattdessen das PDF.",
     },
     github: {
-      title: "GitHub-Aktivität",
-      overview: "Übersicht",
-      totalCount: "{{count}} Beiträge in {{year}}",
-      totalCountLastYear: "{{count}} Beiträge im letzten Jahr",
-      legendLess: "Weniger",
-      legendMore: "Mehr",
-      dayTooltip: "{count} Beiträge am {date}",
-      loadError: "Beitragsdaten konnten gerade nicht geladen werden.",
+      title: "GitHub",
+      lead: "Jeder Balken ist eine Woche auf GitHub seit {since}, insgesamt {total} Beiträge. {private} davon liegen in privaten Repositories, deshalb zählen sie in den Balken mit, aber ihre Commits erscheinen nicht auf dieser Seite.",
+      leadPublic:
+        "Jeder Balken ist eine Woche auf GitHub seit {since}, insgesamt {total} Beiträge.",
+      alt: "Beiträge pro Woche seit {since}.",
+      busiestWeek: "Stärkste Woche",
+      commits: "Neueste öffentliche Commits",
+      commitsEmpty: "In den letzten Wochen nichts Öffentliches.",
+      commitsError: "GitHub hat die letzten Commits nicht herausgegeben.",
+      loadError:
+        "GitHub hat nicht geantwortet, deshalb gibt es gerade keine Grafik.",
+      empty: "Noch nichts gezählt.",
     },
     philosophyLabels: {
       clean: "Lesbarer Code",

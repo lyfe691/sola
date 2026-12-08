@@ -2,10 +2,10 @@
 
 ---
 
-Local dev reads `GITHUB_TOKEN` from `.env.local` (see `.env.example`) to raise
-the GitHub API rate limit for the activity feed — a classic token with
-`public_repo` from <https://github.com/settings/tokens>. Without it the feed
-still works, just unauthenticated.
+Local dev reads `GITHUB_TOKEN` from `.env.local` (see `.env.example`) — a
+classic token with `public_repo` from <https://github.com/settings/tokens>. The
+About page's contribution graph needs it (GitHub's GraphQL API has no anonymous
+mode); the commit list and the changelog still work without it, unauthenticated.
 
 ```powershell
 'GITHUB_TOKEN=<your token>' | Out-File -Encoding UTF8 -NoNewline .env.local

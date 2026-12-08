@@ -2,6 +2,7 @@ import { loadEnv, type Connect, type Plugin } from "vite";
 import type { IncomingMessage, ServerResponse } from "http";
 import { getGitHubActivity } from "../api/github-activity.ts";
 import githubCommits from "../api/github-commits.ts";
+import githubContributions from "../api/github-contributions.ts";
 
 const OG_CARD = /^\/og\/([^/]+)\.png$/;
 
@@ -55,6 +56,29 @@ export function apiDevPlugin(): Plugin {
           res.setHeader("Content-Type", "application/json");
           res.setHeader("Cache-Control", "no-store");
           res.end(versionPayload);
+          return;
+        }
+
+        if (pathname === "/api/github-contributions" && req.method === "GET") {
+          const url = new URL(req.url ?? "/", "http://localhost");
+          await githubContributions(
+            {
+              query: {
+                username: url.searchParams.get("username") ?? undefined,
+                year: url.searchParams.get("year") ?? undefined,
+              },
+            },
+            {
+              setHeader: (key, value) => res.setHeader(key, value),
+              status: (code) => ({
+                json: (body: unknown) => {
+                  res.statusCode = code;
+                  res.setHeader("Content-Type", "application/json");
+                  res.end(JSON.stringify(body));
+                },
+              }),
+            },
+          );
           return;
         }
 

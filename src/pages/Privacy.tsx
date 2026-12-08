@@ -64,9 +64,9 @@ const Privacy = () => {
             , 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Vercel stores
             connection data (e.g., IP address, browser type, access time) in
             server logs to deliver the website securely and reliably. The
-            site&apos;s own server functions (the GitHub activity feed, the
-            changelog, the version check and the link-preview cards) run on
-            Vercel as well.
+            site&apos;s own server functions (the About page&apos;s GitHub
+            section, the changelog, the version check and the link-preview
+            cards) run on Vercel as well.
           </>
         ),
         legal:
@@ -112,9 +112,10 @@ const Privacy = () => {
             latest commit behind the label in the footer, requested from
             api.github.com when you hover, focus or open it. Your IP address is
             transmitted when these resources are requested. GitHub participates
-            in the EU–US Data Privacy Framework. The activity feed on the About
-            page and the changelog are fetched from GitHub by this site&apos;s
-            server, so your browser does not contact GitHub for them.
+            in the EU–US Data Privacy Framework. Everything in the GitHub
+            section of the About page, and the changelog, is fetched from GitHub
+            by this site&apos;s server, so your browser does not contact GitHub
+            for them.
           </>
         ),
         legal:
@@ -124,10 +125,6 @@ const Privacy = () => {
         title: "Other Third‑Party Requests",
         p1: "A few features load content from other services. Each request reaches the service with your IP address and browser details, as any web request does, plus what is listed here. None of them carries anything you typed into this site.",
         items: [
-          {
-            term: "github-contributions-api.jogruber.de",
-            text: "The contribution calendar on the About page is loaded from this independent service when the page opens. The request names my GitHub account and the years it covers.",
-          },
           {
             term: "unavatar.io",
             text: "Testimonial photos on the About page are loaded through this avatar service. The request names the testimonial author's LinkedIn handle.",
@@ -142,7 +139,7 @@ const Privacy = () => {
           },
         ],
         legal:
-          "Art. 6(1)(f) GDPR — legitimate interests in presenting GitHub activity, testimonials and link previews.",
+          "Art. 6(1)(f) GDPR — legitimate interests in presenting testimonials and link previews.",
       },
       storage: {
         title: "Browser Storage",
@@ -271,8 +268,8 @@ const Privacy = () => {
             , 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Vercel speichert
             Verbindungsdaten (z. B. IP‑Adresse, Browsertyp, Zugriffszeit) in
             Server‑Logs, um die Website sicher und zuverlässig bereitzustellen.
-            Auch die eigenen Serverfunktionen der Website (der
-            GitHub‑Aktivitätsfeed, das Changelog, die Versionsprüfung und die
+            Auch die eigenen Serverfunktionen der Website (der GitHub‑Abschnitt
+            der Seite „Über mich“, das Changelog, die Versionsprüfung und die
             Linkvorschau‑Karten) laufen auf Vercel.
           </>
         ),
@@ -321,7 +318,7 @@ const Privacy = () => {
             Beschriftung in der Fußzeile, der von api.github.com abgerufen wird,
             wenn Sie mit der Maus darauf zeigen, sie fokussieren oder öffnen.
             Dabei wird Ihre IP‑Adresse übermittelt. GitHub ist dem EU‑US Data
-            Privacy Framework beigetreten. Den Aktivitätsfeed auf der Seite
+            Privacy Framework beigetreten. Alles im GitHub‑Abschnitt der Seite
             „Über mich“ und das Changelog ruft der Server dieser Website bei
             GitHub ab; Ihr Browser kontaktiert GitHub dafür nicht.
           </>
@@ -333,10 +330,6 @@ const Privacy = () => {
         title: "Weitere Anfragen an Drittanbieter",
         p1: "Einige Funktionen laden Inhalte von anderen Diensten. Jede Anfrage übermittelt dem Dienst, wie jede Webanfrage, Ihre IP‑Adresse und Angaben zu Ihrem Browser sowie das, was hier aufgeführt ist. Keine davon enthält etwas, das Sie auf dieser Website eingegeben haben.",
         items: [
-          {
-            term: "github-contributions-api.jogruber.de",
-            text: "Der Beitragskalender auf der Seite „Über mich“ wird beim Öffnen der Seite von diesem unabhängigen Dienst geladen. Die Anfrage nennt mein GitHub‑Konto und die Jahre, die sie abdeckt.",
-          },
           {
             term: "unavatar.io",
             text: "Die Fotos bei den Referenzen auf der Seite „Über mich“ werden über diesen Avatar‑Dienst geladen. Die Anfrage nennt das LinkedIn‑Handle der Person, die die Referenz verfasst hat.",
@@ -351,7 +344,7 @@ const Privacy = () => {
           },
         ],
         legal:
-          "Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse an der Darstellung von GitHub‑Aktivität, Referenzen und Linkvorschauen.",
+          "Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse an der Darstellung von Referenzen und Linkvorschauen.",
       },
       storage: {
         title: "Browserspeicher",
@@ -478,9 +471,9 @@ const Privacy = () => {
             </LinkPreview>{" "}
             (EE. UU.). Vercel registra datos de conexión (IP, navegador, hora)
             para entregar el sitio de forma segura. Las funciones de servidor
-            propias del sitio (el feed de actividad de GitHub, el changelog, la
-            comprobación de versión y las tarjetas de vista previa de enlaces)
-            también se ejecutan en Vercel.
+            propias del sitio (la sección de GitHub de la página Sobre mí, el
+            changelog, la comprobación de versión y las tarjetas de vista previa
+            de enlaces) también se ejecutan en Vercel.
           </>
         ),
         legal:
@@ -528,9 +521,9 @@ const Privacy = () => {
             solicita a api.github.com cuando pasas el cursor por ella, la
             enfocas o la abres. Se transmite tu IP al solicitar dichos recursos.
             GitHub participa en el EU–US Data Privacy Framework. El servidor de
-            este sitio obtiene de GitHub el feed de actividad de la página Sobre
-            mí y el changelog, así que tu navegador no contacta con GitHub para
-            ellos.
+            este sitio obtiene de GitHub todo lo de la sección de GitHub de la
+            página Sobre mí y el changelog, así que tu navegador no contacta con
+            GitHub para ellos.
           </>
         ),
         legal:
@@ -540,10 +533,6 @@ const Privacy = () => {
         title: "Otras solicitudes a terceros",
         p1: "Algunas funciones cargan contenido de otros servicios. Cada solicitud llega al servicio con tu dirección IP y los datos de tu navegador, como cualquier solicitud web, además de lo que se indica aquí. Ninguna incluye nada de lo que hayas escrito en este sitio.",
         items: [
-          {
-            term: "github-contributions-api.jogruber.de",
-            text: "El calendario de contribuciones de la página Sobre mí se carga desde este servicio independiente al abrir la página. La solicitud indica mi cuenta de GitHub y los años que abarca.",
-          },
           {
             term: "unavatar.io",
             text: "Las fotos de los testimonios de la página Sobre mí se cargan a través de este servicio de avatares. La solicitud indica el usuario de LinkedIn del autor del testimonio.",
@@ -558,7 +547,7 @@ const Privacy = () => {
           },
         ],
         legal:
-          "art. 6.1.f RGPD — interés legítimo en mostrar actividad de GitHub, testimonios y vistas previas de enlaces.",
+          "art. 6.1.f RGPD — interés legítimo en mostrar testimonios y vistas previas de enlaces.",
       },
       storage: {
         title: "Almacenamiento del navegador",
@@ -684,8 +673,9 @@ const Privacy = () => {
               Vercel Inc.
             </LinkPreview>{" "}
             でホスティングされています。安全で安定した配信のため、Vercel
-            は接続データ（IPアドレス、ブラウザ種別、アクセス時刻等）をサーバーログに保存します。本サイト独自のサーバー機能（GitHub
-            アクティビティフィード、Changelog、バージョン確認、リンクプレビューカード）も
+            は接続データ（IPアドレス、ブラウザ種別、アクセス時刻等）をサーバーログに保存します。本サイト独自のサーバー機能（「私について」ページの
+            GitHub
+            セクション、Changelog、バージョン確認、リンクプレビューカード）も
             Vercel 上で動作しています。
           </>
         ),
@@ -728,9 +718,8 @@ const Privacy = () => {
             （米国）から読み込まれます。「私について」ページとコマンドパレットに表示される私のポートレート、推薦の声の写真1枚（avatars.githubusercontent.com）、そしてフッターのラベルの裏にある最新コミットです。最新コミットは、ラベルにカーソルを合わせる、フォーカスする、または開いたときに
             api.github.com
             から取得されます。取得時にIPアドレスが送信されます。GitHub は EU–US
-            Data Privacy Framework
-            に参加しています。「私について」ページのアクティビティフィードと
-            Changelog は本サイトのサーバーが GitHub
+            Data Privacy Framework に参加しています。「私について」ページの
+            GitHub セクションの内容と Changelog は本サイトのサーバーが GitHub
             から取得するため、これらのためにお使いのブラウザが GitHub
             に接続することはありません。
           </>
@@ -741,10 +730,6 @@ const Privacy = () => {
         title: "その他の第三者へのリクエスト",
         p1: "一部の機能は、他のサービスからコンテンツを読み込みます。各リクエストは、通常のウェブリクエストと同様に IPアドレスとブラウザ情報をサービスに届けるほか、以下に記載する内容を含みます。いずれのリクエストにも、本サイトに入力された内容は含まれません。",
         items: [
-          {
-            term: "github-contributions-api.jogruber.de",
-            text: "「私について」ページのコントリビューションカレンダーは、ページを開いたときにこの独立したサービスから読み込まれます。リクエストには、私の GitHub アカウントと対象となる年が含まれます。",
-          },
           {
             term: "unavatar.io",
             text: "「私について」ページの推薦の声の写真は、このアバターサービスを通じて読み込まれます。リクエストには、推薦者の LinkedIn ハンドルが含まれます。",
@@ -759,7 +744,7 @@ const Privacy = () => {
           },
         ],
         legal:
-          "GDPR第6条1項(f) — GitHub の活動、推薦の声、リンクプレビューの提示に関する正当な利益。",
+          "GDPR第6条1項(f) — 推薦の声とリンクプレビューの提示に関する正当な利益。",
       },
       storage: {
         title: "ブラウザストレージ",
@@ -885,8 +870,9 @@ const Privacy = () => {
             </LinkPreview>
             （美国）。为安全稳定提供网站，Vercel
             会在服务器日志中保存连接数据（如
-            IP、浏览器类型、访问时间）。本站自己的服务器函数（GitHub
-            动态、更新日志、版本检查和链接预览卡片）同样运行在 Vercel 上。
+            IP、浏览器类型、访问时间）。本站自己的服务器函数（“关于我”页面的
+            GitHub 部分、更新日志、版本检查和链接预览卡片）同样运行在 Vercel
+            上。
           </>
         ),
         legal: "GDPR 第6条1款(f)——基于运营与安全的合法利益。",
@@ -926,8 +912,9 @@ const Privacy = () => {
             </LinkPreview>
             （美国）加载：“关于我”页面和命令面板中我的肖像照、一张推荐照片（avatars.githubusercontent.com），以及页脚标签背后的最新提交——当你将鼠标悬停在该标签上、聚焦或打开它时，会从
             api.github.com 请求。请求时会传输你的 IP。GitHub 参与 EU–US Data
-            Privacy Framework。“关于我”页面上的动态和更新日志由本站服务器从
-            GitHub 获取，因此你的浏览器不会为此访问 GitHub。
+            Privacy Framework。“关于我”页面 GitHub
+            部分的全部内容和更新日志由本站服务器从 GitHub
+            获取，因此你的浏览器不会为此访问 GitHub。
           </>
         ),
         legal: "GDPR 第6条1款(f)——展示开源活动的合法利益。",
@@ -936,10 +923,6 @@ const Privacy = () => {
         title: "其他第三方请求",
         p1: "部分功能会从其他服务加载内容。与任何网络请求一样，每个请求都会把你的 IP 地址和浏览器信息发送给该服务，此外还包括下面列出的内容。这些请求都不包含你在本站输入的任何内容。",
         items: [
-          {
-            term: "github-contributions-api.jogruber.de",
-            text: "“关于我”页面上的贡献日历会在页面打开时从这个独立服务加载。请求中包含我的 GitHub 账号及其涵盖的年份。",
-          },
           {
             term: "unavatar.io",
             text: "“关于我”页面上的推荐照片通过这个头像服务加载。请求中包含推荐作者的 LinkedIn 用户名。",
@@ -953,7 +936,7 @@ const Privacy = () => {
             text: "在项目详情页中，将鼠标悬停在外部链接上或聚焦该链接时，还会从这个服务加载被链接页面的截图。请求中包含链接的完整地址，且发送时不带 referrer。",
           },
         ],
-        legal: "GDPR 第6条1款(f)——展示 GitHub 动态、推荐和链接预览的合法利益。",
+        legal: "GDPR 第6条1款(f)——展示推荐和链接预览的合法利益。",
       },
       storage: {
         title: "浏览器存储",
@@ -1080,8 +1063,8 @@ const Privacy = () => {
             (미국 캘리포니아주 Walnut, 340 S Lemon Ave #4133, CA 91789)에서
             호스팅됩니다. Vercel은 웹사이트를 안전하고 안정적으로 제공하기 위해
             서버 로그에 연결 데이터(예: IP 주소, 브라우저 유형, 접속 시각)를
-            저장합니다. 사이트 자체의 서버 기능(GitHub 활동 피드, Changelog,
-            버전 확인, 링크 미리보기 카드)도 Vercel에서 실행됩니다.
+            저장합니다. 사이트 자체의 서버 기능(소개 페이지의 GitHub 섹션,
+            Changelog, 버전 확인, 링크 미리보기 카드)도 Vercel에서 실행됩니다.
           </>
         ),
         legal: "GDPR 제6조 1항 (f) — 사이트 운영 및 보호에 대한 정당한 이익.",
@@ -1126,7 +1109,7 @@ const Privacy = () => {
             뒤에 있는 최신 커밋입니다. 최신 커밋은 귀하가 라벨에 마우스를
             올리거나 포커스하거나 열 때 api.github.com에서 요청됩니다. 이러한
             리소스를 요청할 때 귀하의 IP 주소가 전송됩니다. GitHub은 EU–US Data
-            Privacy Framework에 참여합니다. 소개 페이지의 활동 피드와
+            Privacy Framework에 참여합니다. 소개 페이지의 GitHub 섹션 전체와
             Changelog는 이 사이트의 서버가 GitHub에서 가져오므로, 귀하의
             브라우저는 이를 위해 GitHub에 접속하지 않습니다.
           </>
@@ -1138,10 +1121,6 @@ const Privacy = () => {
         title: "기타 제3자 요청",
         p1: "일부 기능은 다른 서비스에서 콘텐츠를 불러옵니다. 각 요청은 여느 웹 요청과 마찬가지로 귀하의 IP 주소와 브라우저 정보를 서비스에 전달하며, 여기에 적힌 내용도 함께 전달합니다. 어떤 요청에도 귀하가 이 사이트에 입력한 내용은 포함되지 않습니다.",
         items: [
-          {
-            term: "github-contributions-api.jogruber.de",
-            text: "소개 페이지의 기여 캘린더는 페이지가 열릴 때 이 독립 서비스에서 불러옵니다. 요청에는 제 GitHub 계정과 해당 연도가 포함됩니다.",
-          },
           {
             term: "unavatar.io",
             text: "소개 페이지의 추천사 사진은 이 아바타 서비스를 통해 불러옵니다. 요청에는 추천사 작성자의 LinkedIn 핸들이 포함됩니다.",
@@ -1156,7 +1135,7 @@ const Privacy = () => {
           },
         ],
         legal:
-          "GDPR 제6조 1항 (f) — GitHub 활동, 추천사, 링크 미리보기를 보여 주기 위한 정당한 이익.",
+          "GDPR 제6조 1항 (f) — 추천사와 링크 미리보기를 보여 주기 위한 정당한 이익.",
       },
       storage: {
         title: "브라우저 저장소",
@@ -1257,7 +1236,7 @@ const Privacy = () => {
   const privacyLanguage = language;
 
   // last updated utilities
-  const LAST_UPDATED_ISO = "2026-11-30"; // update when content meaningfully changes
+  const LAST_UPDATED_ISO = "2026-12-08"; // update when content meaningfully changes
   const updatedDate = new Date(LAST_UPDATED_ISO);
   const formattedUpdated = updatedDate.toLocaleDateString(
     INTL_LOCALE[language],
